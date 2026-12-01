@@ -1,0 +1,14 @@
+# backups and scratch
+*_backup.js
+*_backup.html
+*.bak
+ge/
+bak_trees*/
+*.pkl
+*_feat.json
+*_bld.json
+# screenshots from test runs
+/*.png
+# raw imagery tiles (assets/ holds the shipped photos)
+aerial/
+__pycache__/

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Real Course Golf</title>
+<style>
+:root{--ink:#1f1c16;--panel:rgba(28,25,19,.72);--sand:#efe3c4;--accent:#e0612f;--sage:#9cab58;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#d9d3c4;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;color:#fff;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.panel{background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:14px}
+#hudTop{position:fixed;left:0;right:0;top:calc(var(--top) + 10px);display:flex;justify-content:space-between;align-items:flex-start;padding:0 10px;pointer-events:none;gap:8px}
+#holeInfo{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px}
+#holeInfo b{font-size:22px;width:38px;height:38px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-weight:800}
+#holeInfo span{display:block;font-weight:650;font-size:14px}
+#holeInfo small{display:block;opacity:.8;font-size:12px;margin-top:2px}
+#wind{padding:8px 12px;text-align:center;min-width:72px}
+#windArrow{width:30px;height:30px;margin:0 auto;display:block;transition:transform .3s}
+#windTxt{font-size:12px;font-weight:650;margin-top:2px;display:block}
+#dist{position:fixed;left:10px;top:calc(var(--top) + 66px);padding:7px 12px;pointer-events:none}
+#dist b{font-size:20px;font-weight:800;display:block}
+#dist span{font-size:12px;opacity:.85}
+#side{position:fixed;right:10px;top:calc(var(--top) + 76px);display:flex;flex-direction:column;gap:8px}
+.ib{width:48px;height:48px;border-radius:14px;border:0;background:var(--panel);color:#fff;font-size:11px;font-weight:650;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ib svg{width:20px;height:20px}
+.ib.on{background:var(--accent)}
+#bottom{position:fixed;left:0;right:0;bottom:calc(var(--bot) + 10px);padding:0 10px;display:flex;flex-direction:column;gap:8px}
+#clubRow{display:flex;align-items:stretch;gap:6px}
+#shapeRow{display:flex;align-self:center;gap:2px;padding:3px;border-radius:12px;background:var(--panel)}
+#shapeRow button{border:0;background:transparent;color:#e8e4da;font:700 12px/1 inherit;padding:7px 10px;border-radius:9px}
+#shapeRow button.on{background:#fff;color:#1d1b16}
+#clubRow button.arr{width:48px;border:0;border-radius:14px;background:var(--panel);color:#fff;font-size:22px;font-weight:700}
+#clubName{flex:1;border:0;border-radius:14px;background:var(--panel);color:#fff;font-size:17px;font-weight:750;padding:8px 6px;text-align:center}
+#clubName small{display:block;font-size:12px;font-weight:500;opacity:.82;margin-top:1px}
+#meter{position:relative;height:34px;border-radius:12px;background:rgba(20,18,13,.75);overflow:hidden;border:1px solid rgba(255,255,255,.18)}
+#meterFill{position:absolute;top:0;bottom:0;left:12%;width:0;background:linear-gradient(90deg,#e8b54a,#e0612f)}
+#meterZone{position:absolute;top:0;bottom:0;left:calc(12.28% - 2px);width:4px;background:#fff;box-shadow:0 0 6px #fff}
+#meterMark{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1px;background:#fff;left:12.28%}
+#meterPow{position:absolute;top:0;bottom:0;width:2px;background:#ffe6a0;display:none}
+.tick{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.25)}
+.tick i{position:absolute;bottom:2px;left:3px;font-size:9px;font-style:normal;opacity:.6}
+#swingBtn{height:60px;border:0;border-radius:16px;background:var(--accent);color:#fff;font-size:20px;font-weight:800;letter-spacing:.3px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#swingBtn:disabled{opacity:.5}
+#pinLabel{position:fixed;transform:translate(-50%,-120%);background:rgba(28,25,19,.8);padding:3px 8px;border-radius:8px;font-size:13px;font-weight:750;pointer-events:none;display:none;white-space:nowrap}
+#toast{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.9);background:rgba(28,25,19,.82);padding:10px 18px;border-radius:14px;font-weight:700;font-size:16px;opacity:0;transition:all .25s;pointer-events:none;text-align:center;max-width:86vw}
+#toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#toast.big{font-size:30px;padding:16px 26px;background:var(--accent)}
+.overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:calc(var(--top) + 16px) 14px calc(var(--bot) + 16px);background:rgba(20,18,13,.55);z-index:10}
+.overlay.show{display:flex}
+.sheet{background:#f6efdd;color:var(--ink);border-radius:20px;padding:18px;max-width:520px;width:100%;max-height:100%;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.sheet h1{margin:0;font-size:26px;letter-spacing:-.3px}
+.sheet h2{margin:0 0 10px;font-size:20px}
+.sheet p.lead{margin:6px 0 14px;font-size:14px;line-height:1.45;color:#5a5245}
+.btn{border:0;border-radius:14px;padding:14px 16px;font-size:16px;font-weight:750;background:var(--accent);color:#fff;width:100%}
+.btn.alt{background:#e6dcc3;color:var(--ink)}
+#holeGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0 4px}
+#holeGrid button{position:relative;border:0;border-radius:12px;background:#e6dcc3;color:var(--ink);padding:8px 2px;display:flex;flex-direction:column;align-items:center}
+#holeGrid b{font-size:18px}
+#holeGrid span,#holeGrid small{font-size:10px;opacity:.75}
+#holeGrid i{position:absolute;top:3px;right:5px;font-style:normal;font-size:10px;font-weight:800;color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px;background:#e6dcc3;padding:4px;border-radius:14px}
+.tabs button{flex:1 1 30%;border:0;border-radius:11px;padding:9px 4px;font-size:13px;font-weight:750;background:transparent;color:#5a5245}
+#teeRow button{flex:1 1 22%}
+.tabs button small{display:block;font-size:10px;font-weight:600;opacity:.7}
+.csec{margin-bottom:6px}
+.csh{display:flex;width:100%;align-items:center;border:0;background:#efe7d3;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:800;color:#5a5245;text-align:left}
+.csh small{margin-left:auto;font-size:11px;font-weight:700;opacity:.6}
+.csh::after{content:'\203A';margin-left:8px;font-size:16px;line-height:1;transition:transform .15s}
+.csec.open .csh::after{transform:rotate(90deg)}
+.csec.open .csh{background:transparent;padding-bottom:4px}
+.csec .tabs{margin-bottom:4px}
+#courseTabs{margin-bottom:12px}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+#holeInfo small.cn{opacity:.7;font-size:11px;margin-top:0}
+.how{font-size:13px;line-height:1.5;color:#5a5245;margin:12px 0 0;padding-left:18px}
+.src{font-size:11px;color:#8a7f6a;margin-top:12px;line-height:1.4}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:8px;text-align:center}
+th,td{padding:5px 2px;border-bottom:1px solid #e2d7bd}
+th{background:#2f2a20;color:#fff;font-weight:700}
+td:first-child{text-align:left;font-weight:700}
+td.u{color:#fff;background:#4f8a3a;border-radius:50%}
+td.o{color:#b2441d;font-weight:800}
+.tot{font-weight:800;text-align:center;margin:6px 0 12px}
+.row2{display:flex;gap:8px}
+.bagRow{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid rgba(0,0,0,.08)}
+.bagRow span{flex:1;font-weight:700;font-size:14px}
+.bagRow b{width:44px;text-align:center;font-size:16px}
+.bagRow button{border:0;background:#e7ddc6;border-radius:9px;min-width:38px;height:34px;font-weight:800;font-size:14px;color:#3d3628}
+#readBox{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 118px);transform:translateX(-50%);background:rgba(20,26,30,.78);color:#fff;border-radius:12px;padding:7px 12px;font:600 14px system-ui;text-align:center;display:none;z-index:5;pointer-events:none;backdrop-filter:blur(6px)}
+#readBox.show{display:block}#readBox span{display:block;font-weight:500;font-size:12px;opacity:.85;margin-top:2px}
+body.flying #readBox,body.mapping #readBox{display:none}
+#loading{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:20;background:rgba(20,18,13,.35);font-weight:750}
+#loading.show{display:flex}
+#flyCard{white-space:nowrap;position:fixed;left:50%;bottom:calc(var(--bot) + 30px);transform:translateX(-50%);padding:12px 20px;display:none;text-align:center;pointer-events:none;background:var(--panel);border-radius:16px}
+#flyCard.show{display:block}
+#flyCard b{display:block;font-size:24px}
+#flyCard span{display:block;font-size:14px;opacity:.9}
+#flyCard small{display:block;font-size:11px;opacity:.65;margin-top:4px}
+#hud{transition:opacity .2s}
+body.mapping #bottom,body.mapping #side .ib:not(#mapBtn),body.flying #bottom,body.flying #side,body.flying #dist{opacity:0;pointer-events:none}
+#vig{position:fixed;inset:0;pointer-events:none;z-index:0;display:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(30,18,6,0.38) 100%),linear-gradient(180deg,rgba(255,190,110,0.10) 0%,rgba(255,190,110,0) 45%)}
+body.hqgrade #vig{display:block}
+body.hqcool #vig{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 60%,rgba(20,24,30,0.28) 100%)}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="vig"></div>
+<div id="hud">
+  <div id="hudTop">
+    <div id="holeInfo" class="panel"></div>
+    <div id="wind" class="panel"><svg id="windArrow" viewBox="0 0 30 30"><path d="M15 3 L23 15 H18 V27 H12 V15 H7 Z" fill="#fff"/></svg><span id="windTxt"></span></div>
+  </div>
+  <div id="dist" class="panel"></div>
+  <div id="side">
+    <button class="ib" id="mapBtn" aria-label="Overhead map"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Map</button>
+    <button class="ib" id="aimPin" aria-label="Reset aim"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="#fff"/></svg>Aim</button>
+    <button class="ib" id="flyBtn" aria-label="Flyover"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M2 16l20-8-6 12-3-6z"/></svg>Fly</button>
+    <button class="ib" id="mullBtn" aria-label="Mulligan"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg>Redo</button>
+    <button class="ib" id="cardBtn" style="display:none" aria-label="Scorecard"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Card</button>
+    <button class="ib" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Menu</button>
+  </div>
+  <div id="bottom">
+    <div id="shapeRow"><button data-s="straight">Straight</button><button data-s="draw">Draw</button><button data-s="fade">Fade</button><button data-s="low">Low</button><button data-s="high">High</button></div>
+    <div id="clubRow"><button class="arr" id="clubPrev" aria-label="Previous club">‹</button><button id="clubName"></button><button class="arr" id="clubNext" aria-label="Next club">›</button></div>
+    <div id="meter">
+      <div id="meterFill"></div>
+      <div class="tick" style="left:34.2%"><i>25</i></div><div class="tick" style="left:56.1%"><i>50</i></div><div class="tick" style="left:78.1%"><i>75</i></div><div class="tick" style="left:99.6%"></div>
+      <div id="meterZone"></div><div id="meterPow"></div><div id="meterMark"></div>
+    </div>
+    <button id="swingBtn">Swing</button>
+  </div>
+</div>
+<div id="pinLabel"></div>
+<div id="toast"></div>
+<div id="flyCard"></div>
+<div id="readBox"></div>
+<div id="loading">Building the hole…</div>
+
+<div class="overlay" id="menu"><div class="sheet">
+  <div id="courseTabs"></div>
+  <h1 id="courseTitle"></h1>
+  <p class="lead" id="courseLead"></p>
+  <div id="teeRow" class="tabs" style="display:none"></div>
+  <button class="btn" id="resumeBtn" style="display:none;margin-bottom:8px"></button>
+  <div class="row2"><button class="btn" id="play18">Play 18</button><button class="btn" id="playBack">Start on 10</button></div>
+  <div class="row2" style="margin-top:8px"><button class="btn alt" id="menuClose">Back to game</button><button class="btn alt" id="soundBtn">Sound: on</button></div>
+  <div class="row2" style="margin-top:8px"><button class="btn alt" id="seasonBtn" style="display:none">Season</button><button class="btn alt" id="gfxBtn" style="display:none">Graphics</button></div>
+  <button class="btn alt" id="bagBtn" style="margin-top:8px;width:100%">My bag: club distances</button>
+  <div id="holeGrid"></div>
+  <ol class="how">
+    <li>Drag left or right to aim. The dashed arc shows a full, straight shot with no wind.</li>
+    <li>Tap <b>Swing</b>, tap again to set power, then tap when the marker returns to the white line. Early fades right, late draws left.</li>
+    <li><b>Map</b> gives an overhead view; tap a spot to aim there. <b>Redo</b> replays the last shot, handy for scouting.</li>
+  </ol>
+  <p class="src">Course layouts © OpenStreetMap contributors (ODbL). Ground and mountain imagery: USDA NAIP aerial photography (public domain); Fuji Classic imagery from the Geospatial Information Authority of Japan (GSI), with holes traced by hand from the aerial and published hole maps, so treat its greens and bunkers as approximate. Elevation: USGS 3DEP via AWS Terrain Tiles. Trees are placed from the aerial photos. Green contours are approximated from roughly 10 m elevation data, so read the breaks loosely.</p>
+</div></div>
+
+<div class="overlay" id="bag"><div class="sheet"><h2>My bag</h2><p class="lead">Your full-swing carry for each club, in yards. Saved on this device and used on every course.</p><div id="bagList"></div><div class="row2" style="margin-top:12px"><button class="btn alt" id="bagReset">Reset to default</button><button class="btn" id="bagClose">Done</button></div></div></div>
+<div class="overlay" id="card"><div class="sheet"><h2>Scorecard</h2><div id="cardBody"></div><button class="btn alt" id="cardClose">Close</button></div></div>
+<div class="overlay" id="done"><div class="sheet"><h2 id="doneTitle">Scorecard</h2><div id="doneBody"></div><div class="row2"><button class="btn alt" id="doneReplay">Replay hole</button><button class="btn" id="doneNext">Next hole</button></div><button class="btn alt" id="doneMenu" style="margin-top:8px">Menu</button></div></div>
+
+<script src="__THREE__"></script>
+__DATA__
+<script>
+__GAME__
+</script>
+</body>
+</html>
