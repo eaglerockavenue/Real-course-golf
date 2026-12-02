@@ -64,7 +64,7 @@ const COURSE_SECTIONS = [
   ['Central Coast & Ojai', ['soule', 'sand']],
   ['Orange County', ['ch']],
   ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'mad']],
-  ['Northern California & Oregon', ['nw', 'bd', 'bt']],
+  ['Northern California & Oregon', ['nw', 'bd', 'pd', 'bt']],
   ['Thailand, Japan & New Zealand', ['pv', 'bm', 'fuji', 'kw', 'jp']]];
 // a section is open when the player opened it, or by default when it holds the selected course
 const SEC_STATE = {}; const secOpen = (t, hasSel) => (t in SEC_STATE ? SEC_STATE[t] : hasSel);
@@ -226,6 +226,14 @@ const COURSES = {
       [332, 136, 467, 340, 374, 126, 332, 321, 510, 302, 315, 129, 498, 320, 113, 301, 329, 471]] },
     extras: { all: [{ type: 'lodge', chimney: 1, parts: [[333, -240, 46, 24, 9, 117], [322, -196, 22, 18, 8, 100], [336, -86, 28, 13, 7, 99], [340, -116, 28, 13, 7, 99], [344, -147, 28, 13, 7, 99]] }] },
     name: 'Bandon Dunes', place: 'Bandon, OR', by: 'David McLay Kidd (1999)', hazard: 'Penalty area', aerial: [-600, 600, -760, 760] },
+  pd: { hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c8d4dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 0.9, shore: 1 },
+    tees: { names: ['Black', 'Green', 'Gold'], def: 0, yards: [
+      [370, 368, 499, 463, 199, 316, 464, 400, 406, 206, 148, 529, 444, 145, 539, 338, 208, 591],
+      [304, 335, 476, 449, 181, 288, 436, 369, 379, 163, 131, 507, 390, 128, 504, 338, 189, 575],
+      [287, 335, 476, 410, 163, 288, 377, 349, 356, 149, 114, 476, 371, 119, 492, 301, 164, 548]] },
+    bunkerGrass: [],
+    extras: { all: [{ type: 'lodge', parts: [[290, -742, 23, 22, 6, -95], [531, -780, 25, 17, 6, 171], [-120, 291, 15, 10, 3, 80], [270, -34, 13, 7, 3, -69]] }] },
+    name: 'Pacific Dunes', place: 'Bandon, OR', by: 'Tom Doak (2001)', hazard: 'Penalty area', aerial: [-470, 650, -800, 840] },
   bt: { hq: 1, mid: 1, forest: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#bcc8ce', turf: ['rgba(92,126,62,0.4)', 'rgba(204,214,176,1)'], flag: 0xf2c81e,
     treeStyle: { pine: 0.9, euc: 0, oak: 0.1, hMul: 1.1, redwood: 1, firH: [24, 16], shore: 1, shoreZone: [[[-720, 820], [-330, 820], [-330, 250], [-470, 150], [-720, 150]]] },
     tees: { names: ['Black', 'Green', 'Gold'], def: 0, yards: [

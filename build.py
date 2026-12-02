@@ -4,7 +4,7 @@ data = []; meta = {}
 import os
 for k in ['sc', 'mp']:
     elev = open(f'elev_{k}.txt').read().strip(); data.append(f'<script type="text/plain" id="elev_{k}">\n{elev}\n</script>')
-for k in ['rc', 'an', 'scv', 'scd', 'scm', 'mpr', 'mpc', 'mpk', 'lv', 'tr', 'av', 'bm', 'pv', 'ike', 'lcf', 'cc', 'mad', 'soule', 'sand', 'oak', 'deb', 'mar', 'eat', 'fuji', 'nw', 'bd', 'gc', 'ch', 'jp', 'kw', 'bt']:
+for k in ['rc', 'an', 'scv', 'scd', 'scm', 'mpr', 'mpc', 'mpk', 'lv', 'tr', 'av', 'bm', 'pv', 'ike', 'lcf', 'cc', 'mad', 'soule', 'sand', 'oak', 'deb', 'mar', 'eat', 'fuji', 'nw', 'bd', 'gc', 'ch', 'jp', 'kw', 'bt', 'pd']:
     geo = open(f'geo_{k}.txt').read().strip()
     data.append(f'<script type="text/plain" id="geo_{k}">\n{geo}\n</script>')
     if os.path.exists(f'elev_{k}.txt') and k != 'sc' and not k.startswith('sc') and k != 'mp':
