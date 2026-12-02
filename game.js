@@ -64,7 +64,7 @@ const COURSE_SECTIONS = [
   ['Central Coast & Ojai', ['soule', 'sand']],
   ['Orange County', ['ch']],
   ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'mad']],
-  ['Northern California & Oregon', ['nw', 'bd', 'pd', 'bt']],
+  ['Northern California & Oregon', ['nw', 'bd', 'pd', 'bt']], ['Washington', ['cb', 'gs']],
   ['Thailand, Japan & New Zealand', ['pv', 'bm', 'fuji', 'kw', 'jp']]];
 // a section is open when the player opened it, or by default when it holds the selected course
 const SEC_STATE = {}; const secOpen = (t, hasSel) => (t in SEC_STATE ? SEC_STATE[t] : hasSel);
@@ -226,6 +226,22 @@ const COURSES = {
       [332, 136, 467, 340, 374, 126, 332, 321, 510, 302, 315, 129, 498, 320, 113, 301, 329, 471]] },
     extras: { all: [{ type: 'lodge', chimney: 1, parts: [[333, -240, 46, 24, 9, 117], [322, -196, 22, 18, 8, 100], [336, -86, 28, 13, 7, 99], [340, -116, 28, 13, 7, 99], [344, -147, 28, 13, 7, 99]] }] },
     name: 'Bandon Dunes', place: 'Bandon, OR', by: 'David McLay Kidd (1999)', hazard: 'Penalty area', aerial: [-600, 600, -760, 760] },
+  cb: { hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(150,150,96,0.8)', haze: '#c4ccd4', turf: ['rgba(150,140,84,0.42)', 'rgba(214,206,160,1)'], treeStyle: { pine: 0.85, euc: 0, oak: 0.15, hMul: 1.15 },
+    tees: { names: ['Black',  'Blue',  'Sand',  'White'], def: 0, yards: [
+      [494,  415,  167,  522,  457,  452,  467,  558,  197,  394,  460,  295,  519,  455,  171,  396,  200,  539],
+      [487,  403,  160,  484,  429,  422,  437,  521,  194,  380,  424,  270,  500,  423,  159,  355,  186,  514],
+      [460,  372,  141,  471,  415,  380,  423,  487,  164,  364,  402,  252,  482,  406,  143,  329,  168,  486],
+      [432,  346,  128,  416,  383,  318,  406,  440,  138,  331,  383,  233,  451,  387,  116,  319,  133,  462]] },
+    extras: { all: [{ type: 'lodge', parts: [[356, -652, 34, 20, 6, -126], [342, -701, 31, 13, 4, -74], [367, -720, 21, 12, 4, 3]] }, { type: 'trees', kind: 'pine', pts: [[-273, 339, 22]] }] },
+    name: 'Chambers Bay', place: 'University Place, WA', by: 'Robert Trent Jones Jr. (2007)', hazard: 'Penalty area', aerial: [-650, 650, -800, 800] },
+  gs: { hq: 1, mid: 1, scrub: 1, chaparral: 1, teePaint: 'rgba(110,140,64,0.82)', haze: '#d6d2c4', treeStyle: { pine: 0.2, euc: 0, oak: 0.8, hMul: 0.7 },
+    tees: { names: ['Medal',  'Back',  'Sands',  'Regular'], def: 0, yards: [
+      [430,  340,  632,  165,  501,  264,  493,  310,  421,  147,  426,  327,  562,  445,  470,  220,  420,  578],
+      [397,  297,  623,  161,  483,  230,  456,  305,  380,  132,  402,  296,  538,  393,  453,  193,  411,  514],
+      [397,  297,  519,  161,  483,  216,  456,  305,  354,  132,  372,  306,  538,  385,  368,  193,  393,  514],
+      [364,  258,  519,  142,  456,  216,  439,  280,  354,  119,  372,  306,  507,  385,  368,  166,  393,  469]] },
+    extras: { all: [{ type: 'lodge', wall: 0x6e3a2e, roof: 0x3a3a3a, parts: [[-13, 978, 24, 24, 6, 163], [-21, 1044, 23, 15, 5, -68], [-47, 1147, 35, 12, 5, 178], [-254, 1136, 21, 12, 4, 63], [-270, 1111, 21, 11, 4, 62], [-286, 1084, 22, 12, 4, 62], [-300, 1058, 22, 12, 4, 62], [-316, 1033, 21, 10, 4, 62]] }] },
+    name: 'Gamble Sands', place: 'Brewster, WA', by: 'David McLay Kidd (2014)', hazard: 'Penalty area', aerial: [-900, 600, -1050, 1000] },
   pd: { hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c8d4dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 0.9, shore: 1 },
     tees: { names: ['Black', 'Green', 'Gold'], def: 0, yards: [
       [370, 368, 499, 463, 199, 316, 464, 400, 406, 206, 148, 529, 444, 145, 539, 338, 208, 591],
@@ -298,6 +314,9 @@ function buildFeatures(key) {
     let green = greens[0], bd = 1e9; for (const g of greens) { const d = dist2(g.c, end); if (d < bd) { bd = d; green = g; } }
     let pin = D.pins[0]; bd = 1e9; for (const p of D.pins) { const d = dist2(p, end); if (d < bd) { bd = d; pin = p; } }
     if (!pin || !pip(pin[0], pin[1], green.poly)) pin = green.c.slice();
+    // a curved green's centroid can fall outside it: use the hole-line end, or the inside point nearest the centroid
+    if (!pip(pin[0], pin[1], green.poly)) { if (pip(end[0], end[1], green.poly)) pin = end.slice(0, 2); else { const bb = bboxOf(green.poly, 0); let bq = 1e9;
+      for (let i = 1; i < 24; i++) for (let j = 1; j < 24; j++) { const x = bb.x0 + (bb.x1 - bb.x0) * i / 24, y = bb.y0 + (bb.y1 - bb.y0) * j / 24; if (!pip(x, y, green.poly)) continue; const d = dist2([x, y], green.c); if (d < bq) { bq = d; pin = [x, y]; } } } }
     const hw = h.par === 3 ? 13 : 23;
     const LUSH = !D.fairways.length && (COURSES[key].lush || COURSES[key].forest); const s0 = h.par === 3 ? Math.max(0, L - 50) : LUSH ? Math.min(55, L * 0.15) : Math.min(150, L * 0.4), s1 = L - green.rad * 0.5;
     const corr = subLine(h.line, s0, s1);
