@@ -279,9 +279,13 @@ const COURSES = {
       [370, 155, 363, 520, 148, 340, 492, 345, 159, 340, 165, 500, 405, 310, 398, 200, 503, 435]] },
     extras: { all: [{ type: 'palms', h: 17, pts: [[508,552],[507,517],[497,465],[472,367],[452,293],[340,226],[293,133],[221,190],[202,289],[118,287],[136,344],[-38,456],[43,385],[136,363],[259,309],[-171,-112],[44,-25],[395,349],[348,459]] }, { type: 'building', c: [-161, 88], w: 26, d: 22, h: 6 }, { type: 'building', c: [-179, 121], w: 25, d: 16, h: 5, low: 1 }, { type: 'building', c: [-156, 105], w: 11, d: 8, h: 4, low: 1 }] },
     name: 'Goose Creek', place: 'Jurupa Valley, CA', by: 'Lee Schmidt & Brian Curley (1999)', hazard: 'Penalty area', aerial: [-640, 640, -640, 640] },
-  ch: { hq: 1, mid: 1, scrub: 1, haze: '#c9cfd2', treeStyle: { pine: 0.3, euc: 0.26, oak: 0.3, pepper: 0.14, hMul: 1.05 },
+  ch: { hq: 1, mid: 1, scrub: 1, treeFix: [{ at: [-268, 40], r0: 12, remove: 1 }, { at: [706, -294], r0: 6, remove: 1 }], teeMarkers: 'paw', flag: 0xf2d21e, haze: '#c9cfd2', teePaint: 'rgba(104,140,62,0.85)', treeStyle: { pine: 0.3, euc: 0.1, oak: 0.22, pepper: 0.3, syc: 0.08, hMul: 1.05 },
     tees: { names: ['Gold'], def: 0, yards: [[415, 381, 150, 396, 386, 366, 403, 205, 414, 395, 506, 420, 392, 215, 526, 360, 161, 419]] },
-    extras: { all: [{ type: 'clubhouse', c: [-212, 338], w: 52, d: 26, h: 6, rot: 8 }] },
+    extras: { all: [{ type: 'clubhouse', c: [-212, 338], w: 52, d: 26, h: 6, rot: 8, wall: 0xe8d49a, roof: 0x3f8a80 }, { type: 'stones', color: 0xb4594f, pts: [[40.0,371.0,0.75],[366.4,255.5,0.75],[802.4,200.7,0.75],[816.4,-41.9,0.75],[1033.8,-331.4,0.75],[609.0,-295.0,0.75],[664.0,123.0,0.75],[270.0,70.6,0.75],[69.3,-53.8,0.75],[-322.2,367.4,0.75],[-282.8,-68.9,0.75],[-630.1,-371.5,0.75],[-1032.7,-290.1,0.75],[-677.5,-237.5,0.75],[-363.2,-105.9,0.75],[-827.1,-42.9,0.75],[-480.2,-6.5,0.75],[-246.8,-96.4,0.75]] }] ,
+      5: [{ type: 'stones', color: 0xd8d2c4, pts: [[816.9,-293.3,0.58],[816.9,-289.6,0.63],[816.8,-291.6,0.37],[816.1,-293.2,0.32],[815.7,-289.9,0.49],[814.8,-292.5,0.39],[815.1,-289.4,0.34],[814.1,-292.5,0.33],[814.3,-289.9,0.36],[814.1,-290.6,0.35],[813.4,-292.4,0.48],[813.0,-289.3,0.64],[812.5,-292.8,0.39],[812.1,-289.4,0.34],[812.3,-291.1,0.3],[811.5,-291.9,0.41],[811.5,-289.3,0.46],[811.3,-290.7,0.32],[810.7,-291.8,0.29],[810.6,-288.8,0.29],[809.6,-291.9,0.28],[809.3,-289.2,0.64],[809.5,-290.1,0.37],[808.5,-292.2,0.41],[808.8,-288.6,0.32],[807.9,-291.9,0.29],[807.5,-288.1,0.41],[806.7,-291.9,0.63],[806.7,-288.3,0.4],[806.8,-290.5,0.21],[806.2,-291.6,0.34],[806.2,-288.6,0.48],[805.0,-291.0,0.59],[804.9,-288.1,0.3],[804.1,-290.7,0.6],[804.2,-288.2,0.64],[802.9,-291.2,0.45],[803.4,-288.0,0.39],[802.5,-291.2,0.65],[802.3,-287.6,0.56],[801.3,-290.5,0.34],[801.7,-287.5,0.64],[800.4,-290.5,0.31],[800.6,-287.5,0.61],[799.7,-290.6,0.54],[799.7,-287.0,0.42],[798.6,-290.0,0.57],[798.5,-286.8,0.64],[797.4,-290.1,0.49],[797.8,-287.0,0.46],[797.0,-290.0,0.41],[797.0,-286.6,0.59],[796.1,-290.0,0.54],[796.2,-286.2,0.48],[795.2,-289.3,0.64],[795.1,-286.4,0.55],[794.3,-289.3,0.5],[794.0,-286.2,0.52],[793.3,-289.6,0.29],[793.1,-286.6,0.53],[793.2,-287.7,0.31],[792.2,-289.1,0.37],[792.0,-286.6,0.4],[792.2,-288.2,0.19],[791.3,-289.4,0.51],[791.2,-286.1,0.62],[791.3,-287.9,0.24],[790.2,-289.3,0.6],[790.1,-286.3,0.51],[790.4,-287.7,0.25],[789.8,-289.4,0.59],[789.7,-286.2,0.52],[788.6,-289.0,0.49],[788.9,-285.7,0.51],[787.4,-289.5,0.32],[787.7,-285.9,0.33],[786.7,-289.5,0.44],[786.6,-286.2,0.65],[786.1,-289.5,0.51],[786.1,-286.1,0.47],[785.2,-288.9,0.47],[784.9,-286.0,0.33],[783.9,-289.0,0.58],[783.7,-285.5,0.48],[784.0,-286.9,0.34],[782.9,-288.7,0.34],[782.9,-285.4,0.51],[782.2,-289.0,0.56],[782.3,-286.0,0.39],[781.1,-288.7,0.48],[781.1,-285.7,0.56],[780.2,-288.4,0.45],[780.5,-285.3,0.49],[780.3,-286.9,0.27],[779.5,-288.8,0.52],[779.6,-285.6,0.43],[778.3,-289.0,0.39],[778.2,-285.2,0.6],[777.4,-288.6,0.58],[777.3,-285.1,0.46],[776.5,-288.6,0.34],[776.8,-285.3,0.31],[776.6,-286.6,0.34],[775.4,-288.7,0.55],[776.0,-285.0,0.55],[775.7,-286.5,0.22],[775.1,-288.6,0.55],[774.7,-285.6,0.63],[774.8,-286.8,0.26],[774.0,-288.3,0.3],[773.8,-285.7,0.31],[773.9,-286.9,0.33],[772.8,-288.9,0.44],[773.0,-285.6,0.47],[771.8,-288.6,0.54],[772.1,-285.8,0.47],[771.2,-288.8,0.38],[771.0,-285.5,0.57],[770.1,-288.5,0.42],[770.0,-285.4,0.55],[769.4,-288.6,0.31],[769.4,-286.0,0.37],[768.3,-288.9,0.58],[768.6,-286.1,0.3],[768.4,-286.8,0.32],[767.3,-288.8,0.65],[767.7,-285.7,0.33],[766.4,-289.0,0.41],[766.5,-285.8,0.43],[766.6,-287.1,0.31],[765.6,-289.4,0.6],[765.7,-285.9,0.5],[764.5,-289.1,0.29],[764.5,-286.2,0.62],[763.6,-289.5,0.46],[763.9,-285.8,0.44],[762.7,-289.0,0.34],[762.9,-286.2,0.61],[762.9,-288.0,0.24],[761.9,-289.1,0.37],[761.8,-286.2,0.63],[761.2,-289.8,0.54],[761.4,-286.3,0.32],[760.3,-289.4,0.56],[760.0,-286.6,0.29],[760.2,-288.4,0.26],[759.2,-290.0,0.4],[759.2,-286.4,0.56],[758.2,-289.4,0.54],[758.5,-286.1,0.44],[757.2,-289.3,0.58],[757.2,-286.6,0.49],[756.5,-289.8,0.32],[756.8,-286.9,0.47],[755.5,-289.5,0.3],[755.4,-286.7,0.38],[754.5,-289.8,0.29],[754.5,-286.3,0.47],[753.6,-290.0,0.4],[753.8,-287.1,0.63],[752.7,-290.3,0.29],[752.9,-286.8,0.5],[752.1,-290.2,0.63],[752.0,-287.1,0.59],[752.0,-289.0,0.24],[751.2,-289.8,0.59],[750.8,-287.1,0.31],[751.1,-289.0,0.27],[750.0,-290.2,0.3],[749.9,-286.8,0.36],[750.1,-288.7,0.2],[749.1,-290.2,0.57],[749.4,-287.0,0.53],[748.2,-290.3,0.59],[748.5,-286.9,0.56],[747.5,-290.1,0.43],[747.1,-287.4,0.34],[747.3,-288.5,0.24],[746.6,-290.0,0.49],[746.1,-287.5,0.33],[745.7,-290.7,0.51],[745.4,-287.4,0.42],[745.5,-289.4,0.3],[744.7,-290.7,0.32],[744.3,-287.2,0.55],[743.8,-290.8,0.32],[743.9,-287.4,0.46],[742.8,-290.5,0.64],[743.0,-287.3,0.51],[742.7,-288.5,0.26],[742.0,-290.2,0.29],[741.7,-287.3,0.62],[740.7,-290.4,0.36],[740.7,-287.3,0.57],[740.8,-289.2,0.23],[740.1,-291.0,0.6],[739.8,-287.3,0.33],[738.7,-290.7,0.34],[739.1,-287.8,0.62],[739.0,-288.7,0.24],[738.2,-290.8,0.52],[737.9,-287.3,0.28],[736.9,-290.8,0.43],[736.8,-287.7,0.4],[736.3,-290.8,0.43],[736.3,-287.2,0.63],[735.2,-291.0,0.58],[735.3,-287.7,0.54],[734.0,-290.7,0.31],[734.3,-287.8,0.57],[733.6,-290.7,0.38],[733.1,-287.5,0.57],[732.7,-291.3,0.54],[732.6,-287.5,0.51],[732.4,-289.3,0.36],[731.8,-290.8,0.49],[731.2,-287.9,0.43],[731.5,-289.2,0.36],[730.6,-291.3,0.43],[730.7,-288.1,0.49],[729.9,-291.0,0.36],[729.5,-288.0,0.52],[728.8,-290.8,0.57],[728.4,-288.1,0.5],[727.9,-291.6,0.44],[727.8,-288.1,0.62],[727.8,-289.9,0.3],[726.7,-291.8,0.29],[727.0,-288.5,0.51],[726.9,-290.2,0.3],[726.1,-291.7,0.56],[726.0,-288.8,0.6],[725.3,-291.6,0.53],[725.0,-288.2,0.54],[724.0,-291.9,0.35],[724.0,-289.0,0.34],[723.5,-291.8,0.56],[723.5,-288.6,0.55],[722.5,-292.6,0.65],[722.2,-289.4,0.3],[722.5,-290.8,0.27],[721.7,-292.6,0.31],[721.6,-289.3,0.42],[721.6,-290.7,0.25],[720.7,-292.7,0.65],[720.4,-289.0,0.57],[719.6,-292.6,0.46],[719.9,-289.7,0.63],[718.9,-292.8,0.54],[719.0,-289.5,0.39],[718.9,-290.9,0.28],[718.0,-292.7,0.37],[717.8,-289.8,0.38],[718.0,-291.5,0.38],[717.1,-293.3,0.63],[717.0,-290.4,0.59],[717.1,-291.3,0.25],[716.1,-293.0,0.45],[716.2,-290.3,0.3],[716.2,-291.3,0.27],[715.1,-293.6,0.39],[715.5,-290.0,0.47],[715.3,-292.1,0.34],[714.5,-293.7,0.62],[714.5,-290.5,0.29],[714.5,-291.8,0.26],[713.8,-294.2,0.63],[713.9,-290.8,0.57],[712.8,-293.8,0.44],[713.0,-290.5,0.36],[711.8,-294.1,0.39],[711.6,-290.9,0.34],[710.8,-294.1,0.62],[710.7,-290.9,0.29],[710.1,-295.0,0.33],[710.3,-291.6,0.64],[710.0,-293.4,0.27],[709.3,-294.8,0.42],[708.9,-291.5,0.48],[708.0,-295.5,0.32],[708.2,-292.0,0.42],[707.7,-295.7,0.37],[707.3,-292.4,0.49],[706.6,-295.7,0.55],[706.7,-293.2,0.44],[705.9,-296.5,0.3],[705.4,-293.2,0.43],[705.7,-295.4,0.24],[705.0,-296.7,0.63],[704.9,-293.6,0.55],[704.3,-297.5,0.39],[704.3,-294.2,0.31],[703.2,-297.6,0.43],[703.0,-293.9,0.49],[702.2,-297.5,0.47],[702.1,-294.6,0.45],[702.3,-296.7,0.25],[701.7,-297.9,0.38],[701.6,-295.2,0.56],[701.4,-296.2,0.31],[700.6,-298.4,0.37],[700.8,-295.5,0.45],[699.5,-298.6,0.3],[699.8,-295.5,0.28],[699.7,-296.9,0.28],[698.6,-299.5,0.5],[699.0,-296.3,0.51]] }, { type: 'bridge', at: [706, -294], ang: 0, len: 7, w: 2.2 }],
+      10: [{ type: 'pumpjack', at: [-272, 40], ang: 20, derrick: 1 }, { type: 'trees', kind: 'euc', pts: [[-338, 330, 20], [-340, 290, 22], [-338, 250, 19], [-336, 210, 21], [-334, 170, 20], [-333, 130, 22]] }, { type: 'trees', kind: 'pepper', pts: [[-282, 330, 10], [-280, 300, 11], [-279, 270, 10], [-276, 240, 11]] }, { type: 'plants', kind: ['wsage', 'csage', 'buck'], pts: [[-288, 340, 4], [-284, 318, 4], [-282, 292, 4]] }],
+      11: [{ type: 'pumpjack', at: [-272, 40], ang: 20, derrick: 1 }, { type: 'trees', kind: 'syc', pts: [[-300, -60, 15], [-312, -74, 16], [-296, -96, 14]] }],
+      9: [{ type: 'plants', kind: 'opuntia', r: 1.1, dense: 1.6, pts: [[-44, 5, 3], [-56, 20, 3], [-67, 34, 3], [-79, 49, 3], [-91, 64, 3]] }, { type: 'trees', kind: 'syc', pts: [[-71, 176, 15], [-85, 202, 16], [-96, 222, 14], [-112, 242, 15], [-140, 268, 16]] }] },
     name: 'Coyote Hills', place: 'Fullerton, CA', by: 'Cal Olson & Payne Stewart (1996)', hazard: 'Penalty area', aerial: [-1120, 1120, -460, 460] },
   jp: { hq: 1, hqLook: 'forest', mid: 1, scrub: 1, haze: '#c4ced8', treeStyle: { pine: 0.25, euc: 0, oak: 0.25, hMul: 0.8 },
     tees: { names: ['Black'], def: 0, yards: [[382, 410, 176, 376, 511, 348, 149, 538, 397, 355, 213, 453, 195, 553, 383, 463, 618, 467]] },
@@ -606,10 +610,10 @@ function overcastSky() {
 }
 function setSky(key) {
   if (HQ(key) && lookOf(key) && lookOf(key).cloudy) { skyDome.material.map = overcastSky(); skyDome.material.needsUpdate = true; skyDome.visible = true; return; }
-  const f = COURSES[key].sky; if (!f) { skyDome.visible = false; return; }
+  const f = COURSES[key].sky || 'sky_fair.jpg';
   const apply = t => { skyDome.material.map = t; skyDome.material.needsUpdate = true; skyDome.visible = true; };
   if (skyCache[f]) return apply(skyCache[f]);
-  new THREE.TextureLoader().load(`assets/${f}`, t => { t.wrapS = THREE.RepeatWrapping; t.repeat.set(4, 1); skyCache[f] = t; if (COURSES[S.course].sky === f) apply(t); });
+  new THREE.TextureLoader().load(`assets/${f}`, t => { t.wrapS = THREE.RepeatWrapping; t.repeat.set(f === 'sky_fair.jpg' ? 1 : 4, 1); t.anisotropy = 4; skyCache[f] = t; if ((COURSES[S.course].sky || 'sky_fair.jpg') === f) apply(t); });
 }
 const hemi = new THREE.HemisphereLight(0xe4eef7, 0x7d6a4c, 0.82); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff0d8, 0.85); sun.position.set(-600, 620, 250); scene.add(sun); scene.add(sun.target);
@@ -633,7 +637,7 @@ function setLight(key) {
   hemi.intensity = Lc ? Lc.hemi : 0.82; sun.intensity = Lc ? Lc.sun : 0.85; sun.color.set(Lc ? Lc.color : 0xfff0d8); if (HQ(key) && COURSES[key].bluff) { sun.color.set(0xffdcb4); sun.intensity = 1.75; }
   const hq = HQ(key), LK = hq ? lookOf(key) : null; hemi.color.set(hq ? Lc.sky : 0xe4eef7); hemi.groundColor.set(hq ? Lc.ground : 0x7d6a4c);
   // golden-hour grade: warmer, punchier picture with a soft vignette
-  canvas.style.filter = LK ? LK.grade : hq ? (COURSES[key].bluff ? 'contrast(1.14) saturate(1.05) sepia(0.06) brightness(1.08)' : 'contrast(1.14) saturate(1.1) sepia(0.12) brightness(1.1)') : ''; document.body.classList.toggle('hqgrade', hq); document.body.classList.toggle('hqcool', !!LK);
+  canvas.style.filter = LK ? LK.grade : hq ? (COURSES[key].bluff ? 'contrast(1.12) saturate(1.06) sepia(0.04) brightness(1.07)' : 'contrast(1.1) saturate(1.12) sepia(0.05) brightness(1.07)') : ''; document.body.classList.toggle('hqgrade', hq); document.body.classList.toggle('hqcool', !!LK);
   skyDome.material.color.set(LK ? LK.skyTint : hq ? 0xfff0e0 : 0xffffff);
   scene.traverse(o => { if (o.material) for (const m of [].concat(o.material)) m.needsUpdate = true; });
 }
@@ -654,7 +658,7 @@ function fitShadows(bb, terrain) {
 
 /* fine grass/soil detail so the photo stays crisp at ball level */
 const DETAIL = (function () {
-  const N = 256, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'); const r = seeded(4242);
+  const N = 1024, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'); const r = seeded(4242);
   g.fillStyle = '#808080'; g.fillRect(0, 0, N, N);
   for (let i = 0; i < 9000; i++) { const x = r() * N, y = r() * N, l = 2 + r() * 6, a = (r() - .5) * 0.9, v = 90 + r() * 80 | 0; g.strokeStyle = `rgba(${v},${v},${v},${0.25 + r() * 0.35})`; g.lineWidth = 0.6 + r() * 0.8; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.sin(a) * l, y - Math.cos(a) * l); g.stroke(); }
   for (let i = 0; i < 2500; i++) { const v = 60 + r() * 140 | 0; g.fillStyle = `rgba(${v},${v},${v},0.35)`; g.fillRect(r() * N, r() * N, 1 + r() * 1.5, 1 + r() * 1.5); }
@@ -931,6 +935,8 @@ function paintHole(hole, bb) {
     const TT = COURSES[S.course].turf || ['rgba(92,124,62,0.6)', 'rgba(214,224,196,1)'];
     o.globalCompositeOperation = 'color'; o.fillStyle = TT[0]; o.fillRect(0, 0, W, Hc);
     o.globalCompositeOperation = 'multiply'; o.fillStyle = TT[1]; o.fillRect(0, 0, W, Hc);
+    // tree shadows baked into the aerial read as black holes on the turf: lift them to a shaded-grass green
+    o.globalCompositeOperation = 'lighten'; o.fillStyle = COURSES[S.course].shadeLift || 'rgb(62,86,44)'; o.fillRect(0, 0, W, Hc);
     o.globalCompositeOperation = 'source-over';
     const r = seeded(hole.n * 13 + 5), area = (bb.x1 - bb.x0) * (bb.y1 - bb.y0);
     for (let k = 0; k < area / 90; k++) { const x = bb.x0 + r() * (bb.x1 - bb.x0), y = bb.y0 + r() * (bb.y1 - bb.y0), s = (3 + r() * 9) * ppm;
@@ -1275,6 +1281,20 @@ function buildExtras(hole) {
       for (let k = 0; k < 9; k++) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.16, 4), crown); const az = k * 2.4; c.position.set(Math.cos(az) * 0.03, 0.31, Math.sin(az) * 0.03); c.rotation.set(Math.sin(az) * 0.5, 0, -Math.cos(az) * 0.5); G.add(c); }
       G.traverse(o => { if (o.isMesh) o.castShadow = true; }); holeGroup.add(G); }
   }
+  if (COURSES[S.course].teeMarkers === 'paw') {
+    // white cut-out coyote paw prints on short stakes, one each side of the tee
+    if (!window.__pawTex) { const c = document.createElement('canvas'); c.width = 200; c.height = 240; const g = c.getContext('2d'); g.fillStyle = '#ffffff';
+      g.beginPath(); g.ellipse(100, 112, 92, 104, 0, 0, 7); g.fill(); g.fillRect(70, 200, 60, 40);
+      g.globalCompositeOperation = 'destination-out';
+      g.beginPath(); g.moveTo(100, 112); g.bezierCurveTo(52, 118, 46, 178, 76, 190); g.bezierCurveTo(92, 196, 108, 196, 124, 190); g.bezierCurveTo(154, 178, 148, 118, 100, 112); g.fill();
+      for (const [x, y, rx, ry, a] of [[52, 88, 15, 26, -0.35], [82, 52, 15, 30, -0.1], [118, 52, 15, 30, 0.1], [148, 88, 15, 26, 0.35]]) { g.beginPath(); g.ellipse(x, y, rx, ry, a, 0, 7); g.fill();
+        g.beginPath(); g.moveTo(x - 5, y - ry + 4); g.lineTo(x + Math.sin(a) * 30, y - ry - 18); g.lineTo(x + 5, y - ry + 4); g.fill(); }
+      window.__pawTex = new THREE.CanvasTexture(c); }
+    const t0 = hole.line[0], t1 = pointAt(hole.line, 6), dx = t1[0] - t0[0], dy = t1[1] - t0[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+    const pm = new THREE.MeshLambertMaterial({ map: window.__pawTex, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide });
+    for (const sd of [-1, 1]) { const x = t0[0] + ux * 2.4 - uy * sd * 2.0, y = t0[1] + uy * 2.4 + ux * sd * 2.0, m = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.36), pm);
+      m.position.set(x, height(x, y) - ZB + 0.17, -y); m.rotation.y = Math.atan2(uy, ux) - Math.PI / 2; m.castShadow = true; holeGroup.add(m); }
+  }
   if (COURSES[S.course].teeMarkers === 'roadrunner') {
     // lilac cut-metal roadrunner silhouettes on weathered wood wedges, facing down the hole, one each side of the tee
     if (!window.__rrTex) { const c = document.createElement('canvas'); c.width = 320; c.height = 200; const g = c.getContext('2d'); g.fillStyle = '#ffffff';
@@ -1438,10 +1458,10 @@ function buildExtras(hole) {
     if (ex.type === 'clubhouse') {
       // Spanish-style clubhouse: cream stucco, dark windows, terracotta hip roof
       const [cx, cy] = ex.c, z = height(cx, cy) - ZB - 1, H = ex.h + 1, G = new THREE.Group(); G.position.set(cx, z, -cy); G.rotation.y = (ex.rot || 0) * Math.PI / 180;
-      const wall = new THREE.Mesh(new THREE.BoxGeometry(ex.w, H, ex.d), new THREE.MeshLambertMaterial({ color: 0xe6d8bd })); wall.position.y = H / 2; G.add(wall);
+      const wall = new THREE.Mesh(new THREE.BoxGeometry(ex.w, H, ex.d), new THREE.MeshLambertMaterial({ color: ex.wall || 0xe6d8bd })); wall.position.y = H / 2; G.add(wall);
       const win = new THREE.Mesh(new THREE.BoxGeometry(ex.w + 0.1, H * 0.32, ex.d + 0.1), new THREE.MeshLambertMaterial({ color: 0x3a3d40 })); win.position.y = H * 0.5; G.add(win);
-      for (let a = -ex.w / 2 + 2; a <= ex.w / 2 - 2; a += 4) for (const s of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.9, H * 0.4, 0.4), new THREE.MeshLambertMaterial({ color: 0xe6d8bd })); p.position.set(a, H * 0.5, s * (ex.d / 2 + 0.1)); G.add(p); }
-      const roof = new THREE.Mesh(new THREE.ConeGeometry(1, 1, 4, 1), new THREE.MeshLambertMaterial({ color: 0xa65a3c })); roof.rotation.y = Math.PI / 4; roof.scale.set(ex.w * 0.78, ex.h * 0.45, ex.d * 0.78); roof.position.y = H + ex.h * 0.22; G.add(roof);
+      for (let a = -ex.w / 2 + 2; a <= ex.w / 2 - 2; a += 4) for (const s of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.9, H * 0.4, 0.4), new THREE.MeshLambertMaterial({ color: ex.wall || 0xe6d8bd })); p.position.set(a, H * 0.5, s * (ex.d / 2 + 0.1)); G.add(p); }
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(1, 1, 4, 1), new THREE.MeshLambertMaterial({ color: ex.roof || 0xa65a3c })); roof.rotation.y = Math.PI / 4; roof.scale.set(ex.w * 0.78, ex.h * 0.45, ex.d * 0.78); roof.position.y = H + ex.h * 0.22; G.add(roof);
       holeGroup.add(G); flora.push({ x: cx, y: cy, r: Math.max(ex.w, ex.d) / 2, h0: 0, h1: H + ex.h * 0.4 });
     }
     if (ex.type === 'lodge') {
@@ -1519,6 +1539,31 @@ function buildExtras(hole) {
     // native plant clumps (pts [[x, y, r]], kind: wsage | csage | buck | opuntia | sage)
     if (ex.type === 'plants') { const r = seeded(71); addTreeCards(holeGroup, ex.pts.flatMap(([x, y, R]) => Array.from({ length: Math.max(1, Math.round(R * (ex.dense || 1.2))) }, () => { const a = r() * 6.283, q = Math.sqrt(r()) * R * 0.8;
       return { x: x + Math.cos(a) * q, y: y + Math.sin(a) * q, r: (ex.r || 0.9) * (0.75 + r() * 0.5), kind: Array.isArray(ex.kind) ? ex.kind[Math.floor(r() * ex.kind.length)] : ex.kind, shrub: true }; })), seeded(72)); }
+    // a small wooden footbridge (at, ang = degrees from north, len, w)
+    if (ex.type === 'bridge') { const [x, y] = ex.at, G = new THREE.Group(), wm = new THREE.MeshLambertMaterial({ color: 0x7a5a3e }), L = ex.len || 6, w = ex.w || 2;
+      G.position.set(x, height(x, y) - ZB + 0.25, -y); G.rotation.y = -(ex.ang || 0) * Math.PI / 180;
+      for (let k = 0; k < Math.round(L / 0.3); k++) { const pl = new THREE.Mesh(new THREE.BoxGeometry(w, 0.06, 0.26), wm); pl.position.set(0, 0.1 + Math.sin(Math.PI * k / Math.round(L / 0.3)) * 0.25, -L / 2 + k * 0.3 + 0.15); G.add(pl); }
+      for (const s of [-1, 1]) { const rl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, L), wm); rl.position.set(s * w / 2, 0.95, 0); G.add(rl);
+        for (let k = 0; k <= 4; k++) { const po = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.9, 0.1), wm); po.position.set(s * w / 2, 0.5, -L / 2 + k * L / 4); G.add(po); } }
+      G.traverse(o => { if (o.isMesh) o.castShadow = true; }); holeGroup.add(G); }
+    // an oil-field pump jack (at, ang = degrees from north) inside a dark green chain-link pen; set derrick: 1 for a wooden drilling derrick beside it
+    if (ex.type === 'pumpjack') { const [x, y] = ex.at, G = new THREE.Group(), steel = new THREE.MeshLambertMaterial({ color: ex.color || 0x4e5a4c }), dark = new THREE.MeshLambertMaterial({ color: 0x2c302c });
+      G.position.set(x, height(x, y) - ZB, -y); G.rotation.y = -(ex.ang || 0) * Math.PI / 180;
+      const box = (w, h, d, px, py, pz, m, rz) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m || steel); o.position.set(px, py, pz); if (rz) o.rotation.z = rz; G.add(o); return o; };
+      box(1.6, 0.4, 7, 0, 0.2, 0, dark);
+      for (const s of [-1, 1]) box(0.22, 4.6, 0.22, s * 0.6, 2.2, s * 0 - 0.6 + 0.6, steel, s * 0.12);
+      const beam = box(0.4, 0.5, 6.4, 0, 4.6, 0.4); beam.rotation.x = -0.12;
+      const head = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 0.5, 18, 1, false, 0, Math.PI * 0.55), steel); head.rotation.z = Math.PI / 2; head.position.set(0, 4.1, 3.6); G.add(head);
+      for (const s of [-1, 1]) { const cr = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.25, 16), steel); cr.rotation.z = Math.PI / 2; cr.position.set(s * 0.55, 1.4, -2.4); G.add(cr); }
+      box(0.9, 1.0, 1.4, 0, 1.0, -2.4, dark);
+      const fm = new THREE.MeshLambertMaterial({ color: 0x23402e, transparent: true, opacity: 0.75 });
+      for (const [w, d, px, pz] of [[5.2, 0.05, 0, 4.6], [5.2, 0.05, 0, -4.6], [0.05, 9.2, 2.6, 0], [0.05, 9.2, -2.6, 0]]) box(w, 1.8, d, px, 0.9, pz, fm);
+      if (ex.derrick) { const wd = new THREE.MeshLambertMaterial({ color: 0xb8936a }), D = new THREE.Group(); D.position.set(5.5, 0, -1.5); G.add(D);
+        const H = 9, b0 = 1.8, b1 = 0.6;
+        for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const leg = new THREE.Mesh(new THREE.BoxGeometry(0.16, H, 0.16), wd); leg.position.set(sx * (b0 + b1) / 2, H / 2, sz * (b0 + b1) / 2); leg.rotation.z = -sx * Math.atan((b0 - b1) / H); leg.rotation.x = sz * Math.atan((b0 - b1) / H); D.add(leg); }
+        for (let k = 1; k < 7; k++) { const h = k * H / 7, w = 2 * (b0 + (b1 - b0) * h / H); for (const [rw, rd, px, pz] of [[w, 0.1, 0, w / 2], [w, 0.1, 0, -w / 2], [0.1, w, w / 2, 0], [0.1, w, -w / 2, 0]]) { const r = new THREE.Mesh(new THREE.BoxGeometry(rw, 0.1, rd), wd); r.position.set(px, h, pz); D.add(r); } }
+        const deck = new THREE.Mesh(new THREE.BoxGeometry(2 * b1 + 0.6, 0.15, 2 * b1 + 0.6), wd); deck.position.y = H; D.add(deck); }
+      G.traverse(o => { if (o.isMesh) o.castShadow = true; }); holeGroup.add(G); flora.push({ x, y, r: 3, h0: 0, h1: 5 }); }
     // a slatted wooden tee bench (at, face)
     if (ex.type === 'bench') { const [x, y] = ex.at, ang = Math.atan2(ex.face[0] - x, -(ex.face[1] - y)), G = new THREE.Group(), wm = new THREE.MeshLambertMaterial({ color: 0x6e4632 });
       G.position.set(x, height(x, y) - ZB, -y); G.rotation.y = -ang;
@@ -1806,7 +1851,7 @@ async function loadCourse(key, force) {
     // Oregon shore pines: short, wind-sheared, umbrella crowns (treeStyle.shore)
     if (TS && TS.shore && !T.shrub && T.kind === 'pine' && (!TS.shoreZone || TS.shoreZone.some(z => pip(x, y, z)))) { const u2 = hash(Math.round(x * 5), Math.round(y * 11)); T.kind = 'shorepine'; T.h1 = 5.5 + u2 * 6; T.tint = [0.86 + u2 * 0.12, 0.92 + u2 * 0.08, 0.84]; }
     // hand corrections from the player's rounds (course option treeFix: [{ at, kind, h, r, tint }])
-    for (const fx of COURSES[key].treeFix || []) if (Math.hypot(x - fx.at[0], y - fx.at[1]) < 3) { if (fx.remove) T.remove = 1; else { T.kind = fx.kind; T.h1 = fx.h; T.r = fx.r; if (fx.tint) T.tint = fx.tint; T.fixed = 1; } }
+    for (const fx of COURSES[key].treeFix || []) if (Math.hypot(x - fx.at[0], y - fx.at[1]) < (fx.r0 || 3)) { if (fx.remove) T.remove = 1; else { T.kind = fx.kind; T.h1 = fx.h; T.r = fx.r; if (fx.tint) T.tint = fx.tint; T.fixed = 1; } }
     if (TS && TS.redwood && !T.shrub && T.kind === 'pine') { const u2 = hash(Math.round(x * 7), Math.round(y * 13)); T.h1 = TS.firH ? TS.firH[0] + u2 * TS.firH[1] : 30 + u2 * 28; T.r = Math.max(T.r, TS.firH ? 2.6 : 3.2); T.redwood = 1; T.tint = [0.5 + u2 * 0.08, 0.6 + u2 * 0.08, 0.46]; }
     if (!T.remove) TREES.push(T);
   }
@@ -2391,4 +2436,4 @@ buildMenu(); $('menu').classList.add('show');
   buildHole(0); S.ball = [holes[0].line[0][0], holes[0].line[0][1]]; S.yaw = Math.atan2(holes[0].line[1][0] - S.ball[0], holes[0].line[1][1] - S.ball[1]); S.club = 0; S.mode = 'menu'; aimCam(camTarget); placeBall(S.ball); aimRing.visible = false; arcLine.visible = false;
 })();
 requestAnimationFrame(frame);
-window.__game = { get TREES() { return TREES; }, get hg() { return holeGroup; }, lineDist, sfx, camera, ball, camTarget, S, get holes() { return holes; }, loadCourse, surfaceAtW: (x, y) => surfaceAt(x, y), simulate, surfaceAt, height, CLUBS, startHole, fire, shotParams, speedFor, flatCarry, buildHole, prepShot, finishShot, get greens() { return greens; }, pip, edgeDist, grad };
+window.__game = { scene, skyDome, renderer, get TREES() { return TREES; }, get hg() { return holeGroup; }, lineDist, sfx, camera, ball, camTarget, S, get holes() { return holes; }, loadCourse, surfaceAtW: (x, y) => surfaceAt(x, y), simulate, surfaceAt, height, CLUBS, startHole, fire, shotParams, speedFor, flatCarry, buildHole, prepShot, finishShot, get greens() { return greens; }, pip, edgeDist, grad };
