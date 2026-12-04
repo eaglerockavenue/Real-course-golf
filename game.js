@@ -2064,7 +2064,7 @@ function pickPuttRange() { const f = distToPin() * 3.281 * 1.2; S.puttRange = PU
 async function startHole(hi, opts = {}) {
   $('done').classList.remove('show'); $('card').classList.remove('show');
   if (opts.course && (opts.course !== S.course || S.reload === opts.course)) { const force = S.reload === opts.course; S.reload = null; $('menu').classList.remove('show'); await loadCourse(opts.course, force); }
-  S.hi = hi; $('loading').classList.add('show');
+  S.hi = hi; noteRecent(S.course); $('loading').classList.add('show');
   setTimeout(() => {
     buildHole(hi);
     const h = cur.hole; S.ball = [h.line[0][0], h.line[0][1]]; S.prev = null; S.strokes = 0; S.lie = 'tee'; S.history = [];
@@ -2326,25 +2326,65 @@ function showHoleDone() {
   $('done').classList.add('show');
 }
 function openCard() { $('cardBody').innerHTML = cardHTML(); $('card').classList.add('show'); }
+// menu: a home page of swipeable photo-card rows (favorites, recent, regions) and a page per course
+const lsGet = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }, lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+let RECENT = lsGet('rcg_recent', []).filter(k => COURSES[k]), FAVS = lsGet('rcg_favs', []).filter(k => COURSES[k]);
+function noteRecent(k) { if (!k || RECENT[0] === k) return; RECENT = [k, ...RECENT.filter(x => x !== k)].slice(0, 10); lsSet('rcg_recent', RECENT); }
+function menuSections() { const seen = new Set(), secs = COURSE_SECTIONS.map(([t, ks]) => [t, ks.filter(x => COURSES[x] && HOLE_META[x] && !seen.has(x) && seen.add(x))]);
+  const rest = Object.keys(COURSES).filter(x => HOLE_META[x] && !seen.has(x)); if (rest.length) secs.push(['More courses', rest]); return secs.filter(([, ks]) => ks.length); }
+function courseCard(k) { const C = COURSES[k]; return `<button class="ccard${S.mode !== 'menu' && k === S.course ? ' on' : ''}" data-c="${k}"><i style="background-image:url(cards/${k}.jpg)"></i><b>${C.short || C.name}</b><span>${C.place}</span></button>`; }
+function buildRows() {
+  const q = $('mSearch').value.trim().toLowerCase(), secs = menuSections();
+  if (q) { const hits = secs.flatMap(([t, ks]) => ks.filter(k => { const C = COURSES[k]; return [C.name, C.short, C.place, C.by, t].join(' ').toLowerCase().includes(q); }));
+    $('mRows').innerHTML = `<div class="mrow"><h3>Results<small>${hits.length}</small></h3>${hits.length ? `<div class="mgrid">${hits.map(courseCard).join('')}</div>` : '<p class="mnone">No courses match that.</p>'}</div>`; return; }
+  const rows = []; if (FAVS.length) rows.push(['Favorites', FAVS]); if (RECENT.length) rows.push(['Recently played', RECENT.slice(0, 8)]);
+  $('mRows').innerHTML = rows.concat(secs).map(([t, ks]) => `<div class="mrow"><h3>${t}<small>${ks.length}</small></h3><div class="hrow">${ks.map(courseCard).join('')}</div></div>`).join('');
+}
 function buildMenu() {
-  const inGame = S.mode !== 'menu';
-  $('menuClose').style.display = inGame && S.mode !== 'holed' ? '' : 'none';
+  const inGame = S.mode !== 'menu', view = S.menuView || 'home';
+  $('mHome').style.display = view === 'home' ? '' : 'none'; $('mCourse').style.display = view === 'course' ? '' : 'none';
+  $('menuClose').style.display = $('cClose').style.display = inGame && S.mode !== 'holed' ? '' : 'none';
   const sv = !inGame || S.mode === 'holed' ? readRound() : null;
   if (sv) { $('resumeBtn').style.display = ''; $('resumeBtn').textContent = `Resume round · ${COURSES[sv.course].short || COURSES[sv.course].name} · Hole ${sv.hi + 1}${sv.next ? '' : `, shot ${(sv.strokes || 0) + 1}`}`; }
   else $('resumeBtn').style.display = 'none';
+  $('soundBtn').textContent = `Sound: ${SND.on ? 'on' : 'off'}`;
+  if (view === 'home') { buildRows(); offlineStatus(); return; }
   const k = S.menuCourse, C = COURSES[k];
-  { const seen = new Set(), secs = COURSE_SECTIONS.map(([t, ks]) => [t, ks.filter(x => COURSES[x] && !seen.has(x) && seen.add(x))]);
-    const rest = Object.keys(COURSES).filter(x => !seen.has(x)); if (rest.length) secs.push(['More courses', rest]);
-    $('courseTabs').innerHTML = secs.filter(([, ks]) => ks.length).map(([t, ks]) => { const open = secOpen(t, ks.includes(k));
-      return `<div class="csec${open ? ' open' : ''}"><button class="csh" data-s="${t}"><span>${t}</span><small>${ks.length}</small></button>${open ? `<div class="tabs">${ks.map(key => `<button data-c="${key}" class="${key === k ? 'on' : ''}">${COURSES[key].short || COURSES[key].name}</button>`).join('')}</div>` : ''}</div>`; }).join(''); }
+  $('cHero').style.backgroundImage = `url(cards/${k}.jpg)`; $('cFav').classList.toggle('on', FAVS.includes(k)); $('cFav').innerHTML = FAVS.includes(k) ? '&#9733;' : '&#9734;';
   { const gb = $('gfxBtn'); gb.style.display = C.hq ? '' : 'none'; gb.textContent = `Graphics: ${gfxMode() === 'high' ? 'High' : 'Standard'}`; }
   { const sb = $('seasonBtn'); if (C.seasons) { sb.style.display = ''; sb.textContent = `Season: ${C.seasons[seasonOf(k)].label}`; } else sb.style.display = 'none'; }
-  $('soundBtn').textContent = `Sound: ${SND.on ? 'on' : 'off'}`; $('play18').textContent = `Play ${HOLE_META[k].length}`; $('playBack').style.display = HOLE_META[k].length >= 18 ? '' : 'none';
+  $('play18').textContent = `Play ${HOLE_META[k].length}`; $('playBack').style.display = HOLE_META[k].length >= 18 ? '' : 'none';
   $('courseTitle').textContent = C.name; $('courseLead').textContent = `${C.place} · ${C.by}`;
   const pars = HOLE_META[k]; const TT = C.tees, ti = teeIdx(k);
   $('teeRow').style.display = 'none';
   if (TT) $('teeRow').innerHTML = TT.names.map((n, i) => `<button data-t="${i}" class="${i === ti ? 'on' : ''}">${n}<small>${TT.yards[i].reduce((a, b) => a + b, 0).toLocaleString()}</small></button>`).join('');
   $('holeGrid').innerHTML = pars.map((h, i) => `<button data-h="${i}"><b>${i + 1}</b><span>Par ${h[0]}</span><small>${TT ? TT.yards[ti][i] : h[1]}</small>${S.scores[k][i] != null ? `<i>${S.scores[k][i]}</i>` : ''}</button>`).join('');
+}
+function openCourse(k) { S.menuCourse = k; S.menuView = 'course'; buildMenu(); $('menu').querySelector('.sheet').scrollTop = 0; }
+function openHome() { S.menuView = 'home'; buildMenu(); $('menu').querySelector('.sheet').scrollTop = 0; }
+
+// offline: on the hosted app a service worker caches what you play; this button saves every course at once (for flights)
+const SW_OK = 'serviceWorker' in navigator && window.caches && (location.hostname.endsWith('github.io') || location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+if (SW_OK) navigator.serviceWorker.register('sw.js').then(() => offlineStatus()).catch(() => { });
+const OFF = { busy: false, done: 0 };
+const mb = b => `${Math.round(b / 1e6)} MB`;
+async function offlineStatus() {
+  const btn = $('offlineBtn'); if (!SW_OK) { btn.style.display = 'none'; return; } btn.style.display = '';
+  if (OFF.busy) return; let have = 0, need = 0;
+  for (const [f, sz] of OFFLINE_FILES) { if (await caches.match(f)) have++; else need += sz; }
+  btn.dataset.full = have === OFFLINE_FILES.length ? '1' : '';
+  btn.textContent = have === OFFLINE_FILES.length ? 'All courses saved for offline ✓' : `Save all courses for offline (${mb(need)})`;
+}
+async function offlineAll() {
+  if (!SW_OK || OFF.busy) return; OFF.busy = true; const btn = $('offlineBtn');
+  try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) { }
+  const c = await caches.open('rcg-files-v1'), todo = [];
+  for (const [f] of OFFLINE_FILES) if (!(await caches.match(f))) todo.push(f);
+  let n = 0, fail = 0; const total = todo.length;
+  const worker = async () => { while (todo.length) { const f = todo.shift(); try { const r = await fetch(f, { cache: 'reload' }); if (r.ok) await c.put(f, r); else fail++; } catch (e) { fail++; } n++; btn.textContent = `Saving courses… ${n} of ${total}`; } };
+  await Promise.all([worker(), worker(), worker(), worker()]);
+  OFF.busy = false; if (fail) toast(`${fail} files didn't save. Try again on Wi-Fi.`); else toast('Every course is saved for offline');
+  offlineStatus();
 }
 
 
@@ -2376,20 +2416,23 @@ $('cardBtn').onclick = openCard;
 
 
 $('aimPin').onclick = () => { if (S.mode !== 'aim') return; S.club = autoClub(); if (S.club === PUTTER) pickPuttRange(); setAimTo(aimPointFor(S.club)); updateAim(); updateHUD(); };
-$('menuBtn').onclick = () => { S.menuCourse = S.course; buildMenu(); $('menu').classList.add('show'); };
+$('menuBtn').onclick = () => { S.menuCourse = S.course; S.menuView = 'course'; buildMenu(); $('menu').classList.add('show'); };
 $('cardClose').onclick = () => $('card').classList.remove('show');
 $('doneNext').onclick = () => {
   $('done').classList.remove('show');
   if ($('doneNext').dataset.act === 'again') { S.scores[S.course] = Array(holes.length).fill(null); save(); startHole(S.startHi || 0); }
   else startHole((S.hi + 1) % holes.length);
 };
-$('doneMenu').onclick = () => { $('done').classList.remove('show'); S.menuCourse = S.course; buildMenu(); $('menu').classList.add('show'); };
+$('doneMenu').onclick = () => { $('done').classList.remove('show'); S.menuCourse = S.course; S.menuView = 'course'; buildMenu(); $('menu').classList.add('show'); };
 $('doneReplay').onclick = () => { $('done').classList.remove('show'); startHole(S.hi, { noFly: true }); };
 $('holeGrid').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; startHole(+b.dataset.h, { course: S.menuCourse }); };
 $('teeRow').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; S.tees[S.menuCourse] = +b.dataset.t; S.reload = S.menuCourse; save(); buildMenu(); };
-$('courseTabs').onclick = ev => { const b = ev.target.closest('button'); if (!b) return;
-  if (b.dataset.s) { const t = b.dataset.s, sec = COURSE_SECTIONS.find(x => x[0] === t), has = !!sec && sec[1].includes(S.menuCourse); SEC_STATE[t] = !secOpen(t, has); buildMenu(); return; }
-  S.menuCourse = b.dataset.c; buildMenu(); };
+$('mRows').onclick = ev => { const b = ev.target.closest('button[data-c]'); if (b) openCourse(b.dataset.c); };
+$('mSearch').addEventListener('input', buildRows);
+$('cBack').onclick = $('cBack2').onclick = openHome;
+$('cClose').onclick = () => { $('menu').classList.remove('show'); };
+$('cFav').onclick = () => { const k = S.menuCourse; FAVS = FAVS.includes(k) ? FAVS.filter(x => x !== k) : [...FAVS, k]; lsSet('rcg_favs', FAVS); buildMenu(); };
+$('offlineBtn').onclick = () => { if ($('offlineBtn').dataset.full) toast('Every course is already saved'); else offlineAll(); };
 $('play18').onclick = () => { S.startHi = 0; S.scores[S.menuCourse] = Array(HOLE_META[S.menuCourse].length).fill(null); save(); clearRound(); startHole(0, { course: S.menuCourse }); };
 $('playBack').onclick = () => { const n = HOLE_META[S.menuCourse].length; S.startHi = n >= 18 ? 9 : 0; S.scores[S.menuCourse] = Array(n).fill(null); save(); clearRound(); startHole(S.startHi, { course: S.menuCourse }); };
 $('resumeBtn').onclick = () => { const sv = readRound(); if (!sv) return; $('menu').classList.remove('show'); S.scores[sv.course] = (sv.scores || []).slice(); while (S.scores[sv.course].length < HOLE_META[sv.course].length) S.scores[sv.course].push(null); S.startHi = sv.start || 0; startHole(sv.hi, { course: sv.course, noFly: !sv.next, resume: sv }); };
@@ -2452,4 +2495,4 @@ buildMenu(); $('menu').classList.add('show');
   buildHole(0); S.ball = [holes[0].line[0][0], holes[0].line[0][1]]; S.yaw = Math.atan2(holes[0].line[1][0] - S.ball[0], holes[0].line[1][1] - S.ball[1]); S.club = 0; S.mode = 'menu'; aimCam(camTarget); placeBall(S.ball); aimRing.visible = false; arcLine.visible = false;
 })();
 requestAnimationFrame(frame);
-window.__game = { scene, skyDome, renderer, get TREES() { return TREES; }, get hg() { return holeGroup; }, lineDist, sfx, camera, ball, camTarget, S, get holes() { return holes; }, loadCourse, surfaceAtW: (x, y) => surfaceAt(x, y), simulate, surfaceAt, height, CLUBS, startHole, fire, shotParams, speedFor, flatCarry, buildHole, prepShot, finishShot, get greens() { return greens; }, pip, edgeDist, grad };
+window.__game = { scene, skyDome, renderer, V3, aimRing, arcLine, ballShadow, get TREES() { return TREES; }, get hg() { return holeGroup; }, lineDist, sfx, camera, ball, camTarget, S, get holes() { return holes; }, loadCourse, surfaceAtW: (x, y) => surfaceAt(x, y), simulate, surfaceAt, height, CLUBS, startHole, fire, shotParams, speedFor, flatCarry, buildHole, prepShot, finishShot, get greens() { return greens; }, pip, edgeDist, grad };

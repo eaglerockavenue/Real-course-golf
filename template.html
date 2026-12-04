@@ -102,7 +102,41 @@ body.mapping #bottom,body.mapping #side .ib:not(#mapBtn),body.flying #bottom,bod
 #vig{position:fixed;inset:0;pointer-events:none;z-index:0;display:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(30,18,6,0.38) 100%),linear-gradient(180deg,rgba(255,190,110,0.10) 0%,rgba(255,190,110,0) 45%)}
 body.hqgrade #vig{display:block}
 body.hqcool #vig{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 60%,rgba(20,24,30,0.28) 100%)}
+.msheet{height:100%;padding:0;position:relative}
+#mHome{padding:16px 0 18px}
+#mHome>*:not(#mRows){margin-left:16px;margin-right:16px}
+.mtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.mpill{border:0;border-radius:999px;padding:8px 14px;font:700 13px/1 inherit;font-family:inherit;background:#e6dcc3;color:var(--ink)}
+#mSearch{display:block;width:calc(100% - 32px);border:0;border-radius:12px;padding:11px 14px;font:500 16px/1.2 inherit;font-family:inherit;background:#e9e0ca;color:var(--ink);margin-bottom:8px;outline:none;-webkit-appearance:none}
+.mrow{margin:12px 0 4px}
+.mrow h3{margin:0 16px 8px;font-size:15px;font-weight:800;display:flex;align-items:baseline;gap:8px}
+.mrow h3 small{font-size:12px;font-weight:650;color:#8a7f6a}
+.hrow{display:flex;gap:10px;overflow-x:auto;padding:0 16px 6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y}
+.hrow::-webkit-scrollbar{display:none}
+.ccard{flex:0 0 150px;scroll-snap-align:start;border:0;padding:0;background:#fffaf0;border-radius:14px;overflow:hidden;text-align:left;color:var(--ink);box-shadow:0 2px 8px rgba(60,45,20,.16);font-family:inherit}
+.ccard i{display:block;width:150px;height:103px;background:#b9c79a center/cover no-repeat}
+.ccard b{display:block;font-size:13px;font-weight:800;padding:7px 9px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccard span{display:block;font-size:11px;color:#7a705e;padding:2px 9px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccard.on{outline:3px solid var(--accent)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:0 16px}
+.mgrid .ccard i{width:100%}
+.mnone{margin:10px 16px;color:#7a705e;font-size:14px}
+.mset{display:flex;gap:8px;margin-top:14px}
+.mhow{margin-top:12px;font-size:14px;color:#5a5245}
+.mhow summary{font-weight:750;cursor:pointer}
+#mCourse{padding:0 16px 18px}
+.hero{height:210px;margin:0 -16px 12px;background:#b9c79a center/cover no-repeat;display:flex;align-items:flex-start;justify-content:space-between;padding:12px;border-radius:20px 20px 0 0}
+.hero .mpill{background:rgba(246,239,221,.92)}
+.fav{font-size:18px;padding:5px 12px}
+.fav.on{color:var(--accent)}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e0612f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Real Golf">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -138,23 +172,34 @@ body.hqcool #vig{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 60%
 <div id="readBox"></div>
 <div id="loading">Building the hole…</div>
 
-<div class="overlay" id="menu"><div class="sheet">
-  <div id="courseTabs"></div>
-  <h1 id="courseTitle"></h1>
-  <p class="lead" id="courseLead"></p>
-  <div id="teeRow" class="tabs" style="display:none"></div>
-  <button class="btn" id="resumeBtn" style="display:none;margin-bottom:8px"></button>
-  <div class="row2"><button class="btn" id="play18">Play 18</button><button class="btn" id="playBack">Start on 10</button></div>
-  <div class="row2" style="margin-top:8px"><button class="btn alt" id="menuClose">Back to game</button><button class="btn alt" id="soundBtn">Sound: on</button></div>
-  <div class="row2" style="margin-top:8px"><button class="btn alt" id="seasonBtn" style="display:none">Season</button><button class="btn alt" id="gfxBtn" style="display:none">Graphics</button></div>
-  <button class="btn alt" id="bagBtn" style="margin-top:8px;width:100%">My bag: club distances</button>
-  <div id="holeGrid"></div>
-  <ol class="how">
+<div class="overlay" id="menu"><div class="sheet msheet">
+<div id="mHome">
+  <div class="mtop"><h1>Real Course Golf</h1><button class="mpill" id="menuClose">Back to game</button></div>
+  <input id="mSearch" type="search" placeholder="Search courses or towns" autocomplete="off" spellcheck="false">
+  <button class="btn" id="resumeBtn" style="display:none;margin:4px 0 6px"></button>
+  <div id="mRows"></div>
+  <div class="mset">
+    <button class="btn alt" id="soundBtn">Sound: on</button>
+    <button class="btn alt" id="bagBtn">My bag</button>
+  </div>
+  <button class="btn alt" id="offlineBtn" style="display:none;width:calc(100% - 32px);margin-top:8px">Checking offline files…</button>
+  <details class="mhow"><summary>How to play</summary><ol class="how">
     <li>Drag left or right to aim. The dashed arc shows a full, straight shot with no wind.</li>
     <li>Tap <b>Swing</b>, tap again to set power, then tap when the marker returns to the white line. Early fades right, late draws left.</li>
     <li><b>Map</b> gives an overhead view; tap a spot to aim there. <b>Redo</b> replays the last shot, handy for scouting.</li>
-  </ol>
+  </ol></details>
   <p class="src">Course layouts © OpenStreetMap contributors (ODbL). Ground and mountain imagery: USDA NAIP aerial photography (public domain); Fuji Classic imagery from the Geospatial Information Authority of Japan (GSI), with holes traced by hand from the aerial and published hole maps, so treat its greens and bunkers as approximate. Elevation: USGS 3DEP via AWS Terrain Tiles. Trees are placed from the aerial photos. Green contours are approximated from roughly 10 m elevation data, so read the breaks loosely.</p>
+</div>
+<div id="mCourse" style="display:none">
+  <div class="hero" id="cHero"><button class="mpill" id="cBack">&#8249; Courses</button><span style="display:flex;gap:6px"><button class="mpill fav" id="cFav" aria-label="Favorite">&#9734;</button><button class="mpill" id="cClose">Back to game</button></span></div>
+  <h1 id="courseTitle"></h1>
+  <p class="lead" id="courseLead"></p>
+  <div id="teeRow" class="tabs" style="display:none"></div>
+  <div class="row2"><button class="btn" id="play18">Play 18</button><button class="btn" id="playBack">Start on 10</button></div>
+  <div class="row2" style="margin-top:8px"><button class="btn alt" id="seasonBtn" style="display:none">Season</button><button class="btn alt" id="gfxBtn" style="display:none">Graphics</button></div>
+  <div id="holeGrid"></div>
+  <button class="btn alt" id="cBack2" style="margin-top:10px;width:100%">All courses</button>
+</div>
 </div></div>
 
 <div class="overlay" id="bag"><div class="sheet"><h2>My bag</h2><p class="lead">Your full-swing carry for each club, in yards. Saved on this device and used on every course.</p><div id="bagList"></div><div class="row2" style="margin-top:12px"><button class="btn alt" id="bagReset">Reset to default</button><button class="btn" id="bagClose">Done</button></div></div></div>
