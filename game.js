@@ -64,7 +64,7 @@ const COURSE_SECTIONS = [
   ['Central Coast & Ojai', ['soule', 'sand', 'mb', 'pg']],
   ['Orange County', ['ch', 'mbl']],
   ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'mad', 'rh']],
-  ['Northern California & Oregon', ['nw', 'bd', 'pd', 'bt']], ['Washington', ['cb', 'gs']],
+  ['Northern California & Oregon', ['nw', 'bd', 'pd', 'bt', 'sr']], ['Washington', ['cb', 'gs']],
   ['Thailand, Japan & New Zealand', ['pv', 'bm', 'fuji', 'kw', 'jp']]];
 // a section is open when the player opened it, or by default when it holds the selected course
 const SEC_STATE = {}; const secOpen = (t, hasSel) => (t in SEC_STATE ? SEC_STATE[t] : hasSel);
@@ -283,6 +283,16 @@ const COURSES = {
       [364,  258,  519,  142,  456,  216,  439,  280,  354,  119,  372,  306,  507,  385,  368,  166,  393,  469]] },
     extras: { all: [{ type: 'lodge', wall: 0x6e3a2e, roof: 0x3a3a3a, parts: [[-13, 978, 24, 24, 6, 163], [-21, 1044, 23, 15, 5, -68], [-47, 1147, 35, 12, 5, 178], [-254, 1136, 21, 12, 4, 63], [-270, 1111, 21, 11, 4, 62], [-286, 1084, 22, 12, 4, 62], [-300, 1058, 22, 12, 4, 62], [-316, 1033, 21, 10, 4, 62]] }] },
     name: 'Gamble Sands', place: 'Brewster, WA', by: 'David McLay Kidd (2014)', hazard: 'Penalty area', aerial: [-900, 600, -1050, 1000] },
+  sr: { hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c8d4dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 0.9, shore: 1 },
+    tees: { names: ['Black', 'Green', 'Gold', 'Royal Blue', 'Orange'], def: 0, yards: [
+      [549, 318, 120, 474, 198, 460, 155, 429, 399, 390, 529, 440, 510, 403, 321, 151, 326, 464],
+      [517, 303, 113, 443, 166, 431, 138, 407, 386, 375, 506, 414, 485, 377, 303, 131, 314, 436],
+      [491, 282, 101, 415, 139, 401, 110, 382, 361, 356, 463, 390, 464, 354, 279, 120, 297, 405],
+      [307, 231, 75, 259, 91, 246, 88, 264, 239, 229, 296, 231, 319, 237, 210, 90, 228, 303],
+      [422, 263, 94, 379, 130, 318, 99, 337, 339, 316, 411, 318, 377, 325, 260, 102, 266, 388]] },
+    bunkerGrass: [],
+    extras: { all: [{ type: 'lodge', parts: [[133, 363, 16, 23, 5, 0], [-201, -163, 21, 20, 4, 0], [210, 526, 26, 16, 5, 0]] }] },
+    name: 'Sheep Ranch', place: 'Bandon, OR', by: 'Coore & Crenshaw (2020)', hazard: 'Penalty area', aerial: [-600, 230, -760, 790] },
   pd: { hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c8d4dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 0.9, shore: 1 },
     tees: { names: ['Black', 'Green', 'Gold'], def: 0, yards: [
       [370, 368, 499, 463, 199, 316, 464, 400, 406, 206, 148, 529, 444, 145, 539, 338, 208, 591],
