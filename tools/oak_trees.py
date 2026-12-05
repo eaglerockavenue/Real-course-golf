@@ -87,3 +87,7 @@ def steep(x,y):
     return 0<=i<ny_ and 0<=j<nx_ and slope[i,j]>0.85
 out=[v for k in range(0,len(out),3) for v in out[k:k+3] if not steep(out[k],out[k+1])]
 json.dump(out,open('/tmp/oak_trees_new.json','w'),separators=(',',':')); print('after slope',len(out)//3)
+# hole 6 has no trees between the tee and the green (player's photos)
+h6=next(LineString(pts(l)) for l in open('geo_oak.txt') if l.startswith('H6/'))
+out=[v for k in range(0,len(out),3) for v in out[k:k+3] if h6.distance(Point(out[k],out[k+1]))>45]
+json.dump(out,open('/tmp/oak_trees_new.json','w'),separators=(',',':')); print('after hole 6 clear',len(out)//3)
