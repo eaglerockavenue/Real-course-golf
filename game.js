@@ -63,7 +63,7 @@ const COURSE_SECTIONS = [
   ['Ventura County & Santa Clarita', ['rc', 'tr', 'mpr', 'mpc', 'mpk', 'scv', 'scd', 'scm']],
   ['Central Coast & Ojai', ['soule', 'sand', 'mb', 'pg']],
   ['Orange County', ['ch', 'mbl']],
-  ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'cx', 'mad', 'rh']],
+  ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'cx', 'tps', 'tpn', 'mad', 'rh']],
   ['Northern California & Oregon', ['nw', 'bd', 'pd', 'bt', 'sr']], ['Washington', ['cb', 'gs']],
   ['Thailand, Japan, New Zealand & Canada', ['pv', 'bm', 'fuji', 'kw', 'jp', 'ta', 'bs'], 'intl']];
 // the overseas courses are an Easter egg: tap the menu title five times to show or hide them
@@ -322,6 +322,24 @@ const COURSES = {
       [291, 80, 399, 79, 293, 240, 438, 91, 350, 83, 302, 323, 101, 300, 329, 280, 252, 396]] },
     extras: { all: [{ type: 'lodge', parts: [[262, 332, 36, 30, 8, 0], [-531, -378, 29, 30, 5, 0], [-438, -358, 31, 23, 5, 0]] }] },
     name: 'Fairmont Banff Springs', short: 'Banff Springs', place: 'Banff, Alberta', by: 'Stanley Thompson (1928)', hazard: 'Penalty area', aerial: [-1240, 1410, -830, 940] },
+  tps: { hq: 1, mid: 1, scrub: 1, regreen: 1, noGold: 1, haze: '#c6d3de', treeStyle: { pine: 0.55, euc: 0.35, oak: 0.1, hMul: 1.1 },
+    tees: { names: ['Black', 'Brown', 'Green', 'White', 'Yellow'], def: 0, yards: [
+      [451, 389, 201, 490, 454, 564, 462, 177, 615, 454, 225, 505, 621, 437, 517, 227, 443, 570],
+      [434, 361, 159, 462, 404, 530, 443, 161, 535, 371, 202, 458, 539, 414, 394, 204, 422, 522],
+      [419, 344, 146, 420, 393, 505, 424, 149, 514, 352, 190, 444, 504, 394, 355, 183, 398, 491],
+      [409, 323, 142, 384, 382, 449, 387, 139, 457, 308, 171, 411, 486, 359, 339, 151, 375, 473],
+      [350, 283, 106, 353, 320, 431, 378, 90, 432, 294, 104, 370, 407, 277, 276, 142, 346, 414]] },
+    extras: { all: [{ type: 'lodge', parts: [[230, 166, 33, 42, 6, 0], [314, 80, 40, 90, 7, 0], [347, 15, 70, 26, 7, 0], [365, -130, 100, 190, 12, 0], [449, -502, 60, 88, 10, 0], [476, -656, 95, 145, 14, 0]] }] },
+    name: 'Torrey Pines South', short: 'Torrey South', place: 'La Jolla, CA', by: 'William F. Bell (1957), Rees Jones (2001)', hazard: 'Penalty area', aerial: [-480, 520, -1480, 220] },
+  tpn: { hq: 1, mid: 1, regreen: 1, noGold: 1, haze: '#c6d3de', treeStyle: { pine: 0.55, euc: 0.35, oak: 0.1, hMul: 1.1 },
+    tees: { names: ['Black', 'Brown', 'Green', 'White', 'Yellow'], def: 0, yards: [
+      [421, 495, 241, 479, 525, 416, 322, 214, 556, 536, 339, 203, 459, 451, 202, 393, 520, 486],
+      [410, 431, 183, 433, 503, 400, 322, 174, 512, 524, 337, 174, 430, 408, 177, 388, 520, 455],
+      [395, 412, 164, 416, 483, 389, 290, 167, 476, 506, 321, 155, 399, 352, 165, 345, 486, 422],
+      [351, 355, 145, 357, 437, 380, 274, 161, 460, 460, 310, 108, 383, 340, 145, 336, 472, 373],
+      [322, 344, 138, 317, 424, 309, 233, 128, 401, 422, 258, 101, 306, 292, 141, 308, 404, 342]] },
+    extras: { all: [{ type: 'lodge', parts: [[230, 166, 33, 42, 6, 0], [314, 80, 40, 90, 7, 0], [347, 15, 70, 26, 7, 0], [365, -130, 100, 190, 12, 0], [449, -502, 60, 88, 10, 0], [476, -656, 95, 145, 14, 0]] }] },
+    name: 'Torrey Pines North', short: 'Torrey North', place: 'La Jolla, CA', by: 'William F. Bell (1957), Tom Weiskopf (2016)', hazard: 'Penalty area', aerial: [-600, 420, -100, 1380] },
   pd: { hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c8d4dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 0.9, shore: 1 },
     tees: { names: ['Black', 'Green', 'Gold'], def: 0, yards: [
       [370, 368, 499, 463, 199, 316, 464, 400, 406, 206, 148, 529, 444, 145, 539, 338, 208, 591],
