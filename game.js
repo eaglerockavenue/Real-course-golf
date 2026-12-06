@@ -63,7 +63,7 @@ const COURSE_SECTIONS = [
   ['Ventura County & Santa Clarita', ['rc', 'tr', 'mpr', 'mpc', 'mpk', 'scv', 'scd', 'scm']],
   ['Central Coast & Ojai', ['soule', 'sand', 'mb', 'pg']],
   ['Orange County', ['ch', 'mbl']],
-  ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'mad', 'rh']],
+  ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'cx', 'mad', 'rh']],
   ['Northern California & Oregon', ['nw', 'bd', 'pd', 'bt', 'sr']], ['Washington', ['cb', 'gs']],
   ['Thailand, Japan & New Zealand', ['pv', 'bm', 'fuji', 'kw', 'jp'], 'intl']];
 // the overseas courses are an Easter egg: tap the menu title five times to show or hide them
@@ -294,6 +294,16 @@ const COURSES = {
     bunkerGrass: [],
     extras: { all: [{ type: 'lodge', parts: [[133, 363, 16, 23, 5, 0], [-201, -163, 21, 20, 4, 0], [210, 526, 26, 16, 5, 0]] }] },
     name: 'Sheep Ranch', place: 'Bandon, OR', by: 'Coore & Crenshaw (2020)', hazard: 'Penalty area', aerial: [-600, 230, -760, 790] },
+  cx: { hq: 1, mid: 1, scrub: 1, scrubCorr: 1, pondRocks: 1, pondRockColor: 0xb9a888, rockColor: 0xc9b89a, haze: '#c6d3de', photoPalms: 1,
+    treeStyle: { pine: 0.15, euc: 0.35, oak: 0.3, syc: 0.2, hMul: 1.1 },
+    tees: { names: ['Black', 'Blue', 'White', 'Gold', 'Green'], def: 0, yards: [
+      [447, 367, 404, 222, 572, 458, 556, 303, 139, 339, 402, 447, 349, 131, 543, 558, 191, 407],
+      [416, 344, 380, 195, 567, 430, 546, 289, 113, 319, 374, 421, 330, 125, 520, 550, 167, 381],
+      [379, 326, 345, 175, 561, 398, 529, 255, 107, 308, 354, 379, 303, 106, 492, 492, 145, 366],
+      [350, 302, 337, 159, 553, 362, 484, 248, 93, 291, 329, 356, 291, 103, 480, 484, 123, 340],
+      [257, 286, 299, 148, 429, 332, 438, 235, 71, 258, 291, 338, 278, 80, 471, 401, 100, 318]] },
+    extras: { all: [{ type: 'lodge', parts: [[-697, -115, 46, 30, 8, 0], [-409, -235, 15, 16, 4, 0], [-415, -212, 12, 14, 4, 0]] }] },
+    name: 'The Crossings at Carlsbad', short: 'The Crossings', place: 'Carlsbad, CA', by: 'Greg Nash (2007)', hazard: 'Penalty area', aerial: [-880, 880, -730, 720] },
   pd: { hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c8d4dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 0.9, shore: 1 },
     tees: { names: ['Black', 'Green', 'Gold'], def: 0, yards: [
       [370, 368, 499, 463, 199, 316, 464, 400, 406, 206, 148, 529, 444, 145, 539, 338, 208, 591],
