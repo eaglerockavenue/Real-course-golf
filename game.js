@@ -65,7 +65,7 @@ const COURSE_SECTIONS = [
   ['Orange County', ['ch', 'mbl']],
   ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'cx', 'mad', 'rh']],
   ['Northern California & Oregon', ['nw', 'bd', 'pd', 'bt', 'sr']], ['Washington', ['cb', 'gs']],
-  ['Thailand, Japan & New Zealand', ['pv', 'bm', 'fuji', 'kw', 'jp'], 'intl']];
+  ['Thailand, Japan & New Zealand', ['pv', 'bm', 'fuji', 'kw', 'jp', 'ta'], 'intl']];
 // the overseas courses are an Easter egg: tap the menu title five times to show or hide them
 // a section is open when the player opened it, or by default when it holds the selected course
 const SEC_STATE = {}; const secOpen = (t, hasSel) => (t in SEC_STATE ? SEC_STATE[t] : hasSel);
@@ -304,6 +304,14 @@ const COURSES = {
       [257, 286, 299, 148, 429, 332, 438, 235, 71, 258, 291, 338, 278, 80, 471, 401, 100, 318]] },
     extras: { all: [{ type: 'lodge', parts: [[-697, -115, 46, 30, 8, 0], [-409, -235, 15, 16, 4, 0], [-415, -212, 12, 14, 4, 0]] }] },
     name: 'The Crossings at Carlsbad', short: 'The Crossings', place: 'Carlsbad, CA', by: 'Greg Nash (2007)', hazard: 'Penalty area', aerial: [-880, 880, -730, 720] },
+  ta: { hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c8d4dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 1.0, shore: 1 },
+    tees: { names: ['Championship', 'Back', 'Middle', 'Forward'], def: 0, yards: [
+      [530, 444, 355, 484, 170, 381, 571, 156, 342, 433, 434, 226, 496, 317, 409, 340, 119, 571],
+      [507, 399, 340, 458, 153, 367, 550, 151, 342, 421, 416, 185, 480, 274, 383, 335, 113, 557],
+      [467, 360, 327, 437, 149, 335, 501, 132, 328, 358, 384, 154, 446, 254, 366, 297, 109, 534],
+      [441, 305, 284, 399, 121, 325, 439, 110, 287, 293, 350, 130, 427, 234, 297, 284, 94, 470]] },
+    bunkerGrass: [],
+    name: 'Te Arai Links (South)', short: 'Te Arai South', place: 'Tomarata, New Zealand', by: 'Coore & Crenshaw (2022)', hazard: 'Penalty area', aerial: [-880, 860, -1260, 1200] },
   pd: { hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c8d4dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 0.9, shore: 1 },
     tees: { names: ['Black', 'Green', 'Gold'], def: 0, yards: [
       [370, 368, 499, 463, 199, 316, 464, 400, 406, 206, 148, 529, 444, 145, 539, 338, 208, 591],
