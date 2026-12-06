@@ -65,7 +65,8 @@ const COURSE_SECTIONS = [
   ['Orange County', ['ch', 'mbl']],
   ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'mad', 'rh']],
   ['Northern California & Oregon', ['nw', 'bd', 'pd', 'bt', 'sr']], ['Washington', ['cb', 'gs']],
-  ['Thailand, Japan & New Zealand', ['pv', 'bm', 'fuji', 'kw', 'jp']]];
+  ['Thailand, Japan & New Zealand', ['pv', 'bm', 'fuji', 'kw', 'jp'], 'intl']];
+// the overseas courses are an Easter egg: tap the menu title five times to show or hide them
 // a section is open when the player opened it, or by default when it holds the selected course
 const SEC_STATE = {}; const secOpen = (t, hasSel) => (t in SEC_STATE ? SEC_STATE[t] : hasSel);
 const COURSES = {
@@ -2422,14 +2423,20 @@ function openCard() { $('cardBody').innerHTML = cardHTML(); $('card').classList.
 const lsGet = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }, lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
 let RECENT = lsGet('rcg_recent', []).filter(k => COURSES[k]), FAVS = lsGet('rcg_favs', []).filter(k => COURSES[k]);
 function noteRecent(k) { if (!k || RECENT[0] === k) return; RECENT = [k, ...RECENT.filter(x => x !== k)].slice(0, 10); lsSet('rcg_recent', RECENT); }
-function menuSections() { const seen = new Set(), secs = COURSE_SECTIONS.map(([t, ks]) => [t, ks.filter(x => COURSES[x] && HOLE_META[x] && !seen.has(x) && seen.add(x))]);
-  const rest = Object.keys(COURSES).filter(x => HOLE_META[x] && !seen.has(x)); if (rest.length) secs.push(['More courses', rest]); return secs.filter(([, ks]) => ks.length); }
+let INTL = lsGet('rcg_intl', false);
+const HIDDEN = new Set(COURSE_SECTIONS.filter(([, , tag]) => tag === 'intl').flatMap(([, ks]) => ks));
+const shown = k => INTL || !HIDDEN.has(k);
+function menuSections() { const seen = new Set(), secs = COURSE_SECTIONS.filter(([, , tag]) => INTL || tag !== 'intl').map(([t, ks]) => [t, ks.filter(x => COURSES[x] && HOLE_META[x] && !seen.has(x) && seen.add(x))]);
+  const rest = Object.keys(COURSES).filter(x => HOLE_META[x] && !seen.has(x) && shown(x)); if (rest.length) secs.push(['More courses', rest]); return secs.filter(([, ks]) => ks.length); }
+function eggTap() { const t = Date.now(); eggTap.n = t - (eggTap.t || 0) < 900 ? (eggTap.n || 0) + 1 : 1; eggTap.t = t;
+  if (eggTap.n < 5) return; eggTap.n = 0; INTL = !INTL; lsSet('rcg_intl', INTL); buildRows();
+  const h = $('mTitle'); h.textContent = INTL ? 'Passport unlocked' : 'West Coast Golf'; setTimeout(() => h.textContent = 'West Coast Golf', 1600); }
 function courseCard(k) { const C = COURSES[k]; return `<button class="ccard${S.mode !== 'menu' && k === S.course ? ' on' : ''}" data-c="${k}"><i style="background-image:url(cards/${k}.jpg)"></i><b>${C.short || C.name}</b><span>${C.place}</span></button>`; }
 function buildRows() {
   const q = $('mSearch').value.trim().toLowerCase(), secs = menuSections();
   if (q) { const hits = secs.flatMap(([t, ks]) => ks.filter(k => { const C = COURSES[k]; return [C.name, C.short, C.place, C.by, t].join(' ').toLowerCase().includes(q); }));
     $('mRows').innerHTML = `<div class="mrow"><h3>Results<small>${hits.length}</small></h3>${hits.length ? `<div class="mgrid">${hits.map(courseCard).join('')}</div>` : '<p class="mnone">No courses match that.</p>'}</div>`; return; }
-  const rows = []; if (FAVS.length) rows.push(['Favorites', FAVS]); if (RECENT.length) rows.push(['Recently played', RECENT.slice(0, 8)]);
+  const rows = [], fv = FAVS.filter(shown), rc = RECENT.filter(shown); if (fv.length) rows.push(['Favorites', fv]); if (rc.length) rows.push(['Recently played', rc.slice(0, 8)]);
   $('mRows').innerHTML = rows.concat(secs).map(([t, ks]) => `<div class="mrow"><h3>${t}<small>${ks.length}</small></h3><div class="hrow">${ks.map(courseCard).join('')}</div></div>`).join('');
 }
 function buildMenu() {
@@ -2521,6 +2528,7 @@ $('holeGrid').onclick = ev => { const b = ev.target.closest('button'); if (!b) r
 $('teeRow').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; S.tees[S.menuCourse] = +b.dataset.t; S.reload = S.menuCourse; save(); buildMenu(); };
 $('mRows').onclick = ev => { const b = ev.target.closest('button[data-c]'); if (b) openCourse(b.dataset.c); };
 $('mSearch').addEventListener('input', buildRows);
+$('mTitle').addEventListener('click', eggTap);
 $('cBack').onclick = $('cBack2').onclick = openHome;
 $('cClose').onclick = () => { $('menu').classList.remove('show'); };
 $('cFav').onclick = () => { const k = S.menuCourse; FAVS = FAVS.includes(k) ? FAVS.filter(x => x !== k) : [...FAVS, k]; lsSet('rcg_favs', FAVS); buildMenu(); };

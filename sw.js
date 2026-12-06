@@ -1,4 +1,4 @@
-// Real Course Golf offline cache.
+// West Coast Golf offline cache.
 // The page (index.html) is network-first so updates arrive whenever there's signal; everything else is
 // served from the cache straight away and refreshed in the background when online.
 const CORE = 'rcg-core-v1', FILES = 'rcg-files-v1';
