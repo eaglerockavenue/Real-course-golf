@@ -63,7 +63,7 @@ const COURSE_SECTIONS = [
   ['Ventura County & Santa Clarita', ['rc', 'tr', 'mpr', 'mpc', 'mpk', 'scv', 'scd', 'scm']],
   ['Central Coast & Ojai', ['soule', 'sand', 'mb', 'pg']],
   ['Orange County', ['ch', 'mbl']],
-  ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'cx', 'tps', 'tpn', 'mad', 'rh']],
+  ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'cx', 'tps', 'tpn', 'stc', 'mad', 'rh']],
   ['Northern California & Oregon', ['nw', 'bd', 'pd', 'bt', 'sr']], ['Washington', ['cb', 'gs']],
   ['Thailand, Japan, New Zealand & Canada', ['pv', 'bm', 'fuji', 'kw', 'jp', 'ta', 'bs'], 'intl']];
 // the overseas courses are an Easter egg: tap the menu title five times to show or hide them
@@ -340,6 +340,15 @@ const COURSES = {
       [322, 344, 138, 317, 424, 309, 233, 128, 401, 422, 258, 101, 306, 292, 141, 308, 404, 342]] },
     extras: { all: [{ type: 'lodge', parts: [[230, 166, 33, 42, 6, 0], [314, 80, 40, 90, 7, 0], [347, 15, 70, 26, 7, 0], [365, -130, 100, 190, 12, 0], [449, -502, 60, 88, 10, 0], [476, -656, 95, 145, 14, 0]] }] },
     name: 'Torrey Pines North', short: 'Torrey North', place: 'La Jolla, CA', by: 'William F. Bell (1957), Tom Weiskopf (2016)', hazard: 'Penalty area', aerial: [-600, 420, -100, 1380] },
+  stc: { hq: 1, mid: 1, scrub: 1, haze: '#cdd3d6', photoPalms: 1, treeStyle: { pine: 0.2, euc: 0.35, oak: 0.3, syc: 0.15, hMul: 1 },
+    tees: { names: ['Black Knight', 'Blue', 'White', 'Gold', 'Red'], def: 0, yards: [
+      [409, 552, 182, 524, 214, 360, 171, 401, 404, 378, 385, 446, 204, 559, 388, 432, 230, 542],
+      [409, 517, 163, 489, 209, 360, 150, 390, 373, 364, 385, 401, 174, 533, 388, 414, 204, 509],
+      [381, 517, 163, 489, 200, 330, 127, 358, 373, 329, 323, 401, 174, 533, 371, 414, 204, 509],
+      [346, 492, 133, 444, 185, 308, 122, 297, 332, 315, 303, 298, 160, 507, 355, 388, 162, 475],
+      [319, 422, 121, 380, 116, 297, 60, 271, 250, 255, 247, 234, 101, 388, 291, 340, 119, 416]] },
+    extras: { all: [{ type: 'building', c: [78, -347], w: 58, d: 37, h: 7 }, { type: 'building', c: [-262, -359], w: 40, d: 24, h: 5, low: 1 }, { type: 'building', c: [-325, -360], w: 34, d: 26, h: 5, low: 1 }] },
+    name: 'Steele Canyon (Canyon/Ranch)', short: 'Steele Canyon', place: 'Jamul, CA', by: 'Gary Player (1991)', hazard: 'Penalty area', aerial: [-1250, 1300, -560, 560] },
   pd: { hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c8d4dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 0.9, shore: 1 },
     tees: { names: ['Black', 'Green', 'Gold'], def: 0, yards: [
       [370, 368, 499, 463, 199, 316, 464, 400, 406, 206, 148, 529, 444, 145, 539, 338, 208, 591],
