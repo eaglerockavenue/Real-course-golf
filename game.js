@@ -65,7 +65,7 @@ const COURSE_SECTIONS = [
   ['Orange County', ['ch', 'mbl']],
   ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'cx', 'mad', 'rh']],
   ['Northern California & Oregon', ['nw', 'bd', 'pd', 'bt', 'sr']], ['Washington', ['cb', 'gs']],
-  ['Thailand, Japan & New Zealand', ['pv', 'bm', 'fuji', 'kw', 'jp', 'ta'], 'intl']];
+  ['Thailand, Japan, New Zealand & Canada', ['pv', 'bm', 'fuji', 'kw', 'jp', 'ta', 'bs'], 'intl']];
 // the overseas courses are an Easter egg: tap the menu title five times to show or hide them
 // a section is open when the player opened it, or by default when it holds the selected course
 const SEC_STATE = {}; const secOpen = (t, hasSel) => (t in SEC_STATE ? SEC_STATE[t] : hasSel);
@@ -312,6 +312,16 @@ const COURSES = {
       [441, 305, 284, 399, 121, 325, 439, 110, 287, 293, 350, 130, 427, 234, 297, 284, 94, 470]] },
     bunkerGrass: [],
     name: 'Te Arai Links (South)', short: 'Te Arai South', place: 'Tomarata, New Zealand', by: 'Coore & Crenshaw (2022)', hazard: 'Penalty area', aerial: [-880, 860, -1260, 1200] },
+  bs: { hq: 1, mid: 1, noGold: 1, haze: '#c4d0dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 1.4, allMul: 1.2 },
+    tees: { names: ['Black', 'Blk/Wht', 'White', 'Wht/Gold', 'Gold', 'Red'], def: 0, yards: [
+      [414, 171, 528, 192, 424, 373, 602, 150, 501, 218, 417, 442, 225, 440, 475, 414, 374, 578],
+      [414, 147, 501, 165, 424, 373, 540, 150, 458, 197, 417, 414, 191, 440, 405, 385, 374, 578],
+      [383, 147, 501, 165, 391, 344, 540, 125, 458, 197, 389, 414, 191, 411, 405, 385, 337, 552],
+      [383, 147, 465, 165, 359, 344, 517, 125, 458, 128, 389, 390, 191, 411, 405, 348, 337, 457],
+      [353, 127, 465, 79, 359, 307, 517, 91, 407, 128, 357, 390, 149, 354, 405, 348, 314, 457],
+      [291, 80, 399, 79, 293, 240, 438, 91, 350, 83, 302, 323, 101, 300, 329, 280, 252, 396]] },
+    extras: { all: [{ type: 'lodge', parts: [[262, 332, 36, 30, 8, 0], [-531, -378, 29, 30, 5, 0], [-438, -358, 31, 23, 5, 0]] }] },
+    name: 'Fairmont Banff Springs', short: 'Banff Springs', place: 'Banff, Alberta', by: 'Stanley Thompson (1928)', hazard: 'Penalty area', aerial: [-1240, 1410, -830, 940] },
   pd: { hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c8d4dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 0.9, shore: 1 },
     tees: { names: ['Black', 'Green', 'Gold'], def: 0, yards: [
       [370, 368, 499, 463, 199, 316, 464, 400, 406, 206, 148, 529, 444, 145, 539, 338, 208, 591],
