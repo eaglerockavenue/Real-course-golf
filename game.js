@@ -730,7 +730,7 @@ const HQ_LOOKS = { dusk: { dir: [-0.93, 0.13, 0.34], sun: 1.25, hemi: 0.95, colo
   overcast: { dir: [-0.35, 0.82, 0.45], sun: 0.62, hemi: 1.12, color: 0xeef2f6, sky: 0xdce3ea, ground: 0x6c675c,
   grade: 'contrast(1.05) saturate(0.84) brightness(1.03)', fog: '#c8cfd5', fogMix: 0.75, fogNear: 0.3, fogFar: 0.62, skyTint: 0xffffff, cloudy: 1 },
   // a frosty winter morning (the player's Maderas photos): low sun out of the east-southeast, cool shade, valley fog
-  frost: { dir: [0.86, 0.2, 0.47], sun: 1.55, hemi: 0.95, color: 0xffdcb0, sky: 0xb8cce4, ground: 0x5a6068, grade: 'contrast(1.06) saturate(0.86) brightness(1.04)', fog: '#d2dce6', fogMix: 0.65, fogNear: 0.45, fogFar: 0.8, skyTint: 0xf2f6ff },
+  frost: { dir: [0.86, 0.2, 0.47], sun: 1.55, hemi: 0.95, color: 0xffdcb0, sky: 0xb8cce4, ground: 0x5a6068, grade: 'contrast(1.06) saturate(0.86) brightness(1.04)', fog: '#d2dce6', fogMix: 0.65, fogNear: 0.45, fogFar: 0.8, skyTint: 0xf6f8ff, skyImg: 'fuji_sky.jpg' },
   forest: { dir: [-0.3, 0.8, 0.52], sun: 1.25, hemi: 0.78, color: 0xfff0d6, sky: 0xcfe0ee, ground: 0x5a5a40, grade: 'contrast(1.06) saturate(0.92) brightness(1.02)', fog: '#c4d2dc', fogMix: 0.4, fogNear: 0.8, fogFar: 1, skyTint: 0xffffff } };
 function lookOf(key) { const C = COURSES[key], hl = C.holeLook && key === S.course && C.holeLook[S.hi + 1]; return HQ_LOOKS[hl || C.hqLook] || null; }
 // a look's sky is the hemisphere light colour; its sky picture, if it has one, is skyImg
@@ -869,8 +869,10 @@ function photoMaterial(tex, detail, isMid, frostMask) {
           float lit = getShadowMask() * sunF;
           float n1 = texture2D(detailMap, vWP.xz * 0.9).r, n2 = texture2D(brushMap, vWP.xz * 0.018).g, n3 = texture2D(detailMap, vWP.xz * 0.06).g;
           float amt = gr * msk * (1.0 - 0.8 * lit) * (1.0 - smoothstep(0.06, 0.16, 1.0 - vWN.y)) * FROSTK * mix(0.6, 1.0, smoothstep(0.3, 0.7, n2)) * mix(0.75, 1.0, n3);
-          vec3 ice = vec3(0.86, 0.9, 0.94) * mix(0.82, 1.1, n1);
-          diffuseColor.rgb = mix(diffuseColor.rgb, ice, clamp(amt * 0.92, 0.0, 0.88));
+          vec3 ice = vec3(0.95, 0.97, 1.0) * mix(0.9, 1.12, n1);
+          diffuseColor.rgb = mix(diffuseColor.rgb, ice, clamp(amt * 0.96, 0.0, 0.92));
+          // ice crystals catching the light
+          diffuseColor.rgb += vec3(0.35) * amt * step(0.93, texture2D(detailMap, vWP.xz * 2.7).r) * clamp(1.0 - dd / 40.0, 0.0, 1.0);
           diffuseColor.rgb *= mix(1.0, 0.86, gr * msk * lit); }
         #endif`);
   };
