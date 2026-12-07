@@ -3,7 +3,7 @@ sys.path.insert(0,'tools')
 from geoinfo import pts
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
-mpp=0.8; ex=[-1240,1410,-830,940]
+mpp=0.8; ex=[-1500,1410,-1001,940]
 a=np.asarray(Image.open('aerial/bs_raw.png').convert('RGB')).astype(float); R,G,B=a[...,0],a[...,1],a[...,2]; H,W=R.shape
 lum=0.3*R+0.59*G+0.11*B; ls=ndi.gaussian_filter(lum,1.0); bg=ndi.uniform_filter(lum,61)
 mk=Image.new('L',(W,H),0); d=ImageDraw.Draw(mk)

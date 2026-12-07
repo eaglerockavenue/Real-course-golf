@@ -321,8 +321,8 @@ const COURSES = {
       [353, 127, 465, 79, 359, 307, 517, 91, 407, 128, 357, 390, 149, 354, 405, 348, 314, 457],
       [291, 80, 399, 79, 293, 240, 438, 91, 350, 83, 302, 323, 101, 300, 329, 280, 252, 396]] },
     extras: { all: [{ type: 'lodge', parts: [[262, 332, 36, 30, 8, 0], [-531, -378, 29, 30, 5, 0], [-438, -358, 31, 23, 5, 0]] }] },
-    name: 'Fairmont Banff Springs', short: 'Banff Springs', place: 'Banff, Alberta', by: 'Stanley Thompson (1928)', hazard: 'Penalty area', aerial: [-1240, 1410, -830, 940] },
-  tps: { hq: 1, mid: 1, scrub: 1, regreen: 1, noGold: 1, haze: '#c6d3de', treeStyle: { pine: 0.55, euc: 0.35, oak: 0.1, hMul: 1.1 },
+    name: 'Fairmont Banff Springs', short: 'Banff Springs', place: 'Banff, Alberta', by: 'Stanley Thompson (1928)', hazard: 'Penalty area', aerial: [-1500, 1410, -1001, 940] },
+  tps: { hq: 1, mid: 1, scrub: 1, regreen: 1, noGold: 1, turfEven: 0.85, haze: '#c6d3de', treeStyle: { pine: 0.55, euc: 0.35, oak: 0.1, hMul: 1.1 },
     tees: { names: ['Black', 'Brown', 'Green', 'White', 'Yellow'], def: 0, yards: [
       [451, 389, 201, 490, 454, 564, 462, 177, 615, 454, 225, 505, 621, 437, 517, 227, 443, 570],
       [434, 361, 159, 462, 404, 530, 443, 161, 535, 371, 202, 458, 539, 414, 394, 204, 422, 522],
@@ -331,7 +331,7 @@ const COURSES = {
       [350, 283, 106, 353, 320, 431, 378, 90, 432, 294, 104, 370, 407, 277, 276, 142, 346, 414]] },
     extras: { all: [{ type: 'lodge', parts: [[230, 166, 33, 42, 6, 0], [314, 80, 40, 90, 7, 0], [347, 15, 70, 26, 7, 0], [365, -130, 100, 190, 12, 0], [449, -502, 60, 88, 10, 0], [476, -656, 95, 145, 14, 0]] }] },
     name: 'Torrey Pines South', short: 'Torrey South', place: 'La Jolla, CA', by: 'William F. Bell (1957), Rees Jones (2001)', hazard: 'Penalty area', aerial: [-480, 520, -1480, 220] },
-  tpn: { hq: 1, mid: 1, regreen: 1, noGold: 1, haze: '#c6d3de', treeStyle: { pine: 0.55, euc: 0.35, oak: 0.1, hMul: 1.1 },
+  tpn: { hq: 1, mid: 1, regreen: 1, noGold: 1, turfEven: 0.85, haze: '#c6d3de', treeStyle: { pine: 0.55, euc: 0.35, oak: 0.1, hMul: 1.1 },
     tees: { names: ['Black', 'Brown', 'Green', 'White', 'Yellow'], def: 0, yards: [
       [421, 495, 241, 479, 525, 416, 322, 214, 556, 536, 339, 203, 459, 451, 202, 393, 520, 486],
       [410, 431, 183, 433, 503, 400, 322, 174, 512, 524, 337, 174, 430, 408, 177, 388, 520, 455],
@@ -1156,6 +1156,10 @@ function paintHole(hole, bb) {
     for (const h of holes) if (h.noF && (!fairways.length || h.par > 3) && vis(h.cbb)) { g.strokeStyle = 'rgba(120,190,60,0.5)'; g.lineWidth = h.hw * 1.8 * ppm; g.beginPath(); h.corr.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.stroke(); }
     g.restore(); g.globalCompositeOperation = 'soft-light'; }
   g.globalCompositeOperation = 'source-over';
+  // turfEven: blur the aerial inside fairways so sprinkler rings and dry blotches in the photo read as even turf (value = 0..1 strength)
+  const TE = COURSES[S.course].turfEven;
+  if (TE) { const src = document.createElement('canvas'); src.width = g.canvas.width; src.height = g.canvas.height; src.getContext('2d').drawImage(g.canvas, 0, 0);
+    for (const f of fairways) if (vis(f.bb)) { g.save(); path(f.poly); g.clip(); g.globalAlpha = TE; g.filter = `blur(${Math.max(2, Math.round(5 * ppm))}px)`; g.drawImage(src, 0, 0); g.filter = 'none'; g.globalAlpha = TE * 0.35; g.fillStyle = COURSES[S.course].turfEvenColor || 'rgb(104,146,64)'; g.fillRect(X(f.bb.x0), Y(f.bb.y1), (f.bb.x1 - f.bb.x0) * ppm, (f.bb.y1 - f.bb.y0) * ppm); g.restore(); } }
   const SK = COURSES[S.course].stripes || 1;
   for (const f of fairways) if (vis(f.bb)) { stripes(f.poly, 7, `rgba(255,255,220,${0.07 * SK})`, `rgba(0,30,0,${0.06 * SK})`); g.save(); path(f.poly); g.lineWidth = 2.2 * ppm; g.strokeStyle = 'rgba(40,70,20,0.18)'; g.stroke(); g.restore(); }
   for (const gg of greens) if (vis(gg.bbW)) { stripes(gg.poly, 2.2, 'rgba(235,240,215,0.08)', 'rgba(0,25,0,0.08)'); g.save(); path(gg.poly); g.lineWidth = 2.4 * ppm; g.strokeStyle = 'rgba(48,78,34,0.42)'; g.stroke(); g.restore(); }
@@ -2369,11 +2373,21 @@ function mulligan() {
 const camPos = new THREE.Vector3(), camLook = new THREE.Vector3(); let camInit = false;
 function aimCam(target) {
   const b = S.ball; const d = [Math.sin(S.yaw), Math.cos(S.yaw)]; const putt = S.club === PUTTER;
-  const back = putt ? 3.2 : 6.5, up = putt ? 1.5 : 2.4;
+  // par 3 tee shots: stand the camera a little higher so the green shows over the brush in front of the tee
+  const p3tee = !putt && S.strokes === 0 && cur.hole.par === 3;
+  const back = putt ? 3.2 : p3tee ? 7.5 : 6.5, up = putt ? 1.5 : p3tee ? 4.2 : 2.4;
   const cx = b[0] - d[0] * back, cy = b[1] - d[1] * back; const cz = Math.max(height(cx, cy) + 1.2, height(b[0], b[1]) + up);
   const look = putt ? [b[0] + d[0] * Math.max(4, Math.min(distToPin(), 14)), b[1] + d[1] * Math.max(4, Math.min(distToPin(), 14))] : [b[0] + d[0] * 60, b[1] + d[1] * 60];
   const lz = putt ? height(look[0], look[1]) - 0.4 : height(b[0], b[1]) - 4.2 + (height(look[0], look[1]) - height(b[0], b[1])) * 0.6;
-  target.pos.copy(V3(cx, cy, cz)); target.look.copy(V3(look[0], look[1], lz));
+  let lzz = lz;
+  if (!putt) {
+    // steep downhill (or uphill) shots: tilt so the landing area / green stays in frame instead of below the screen
+    const D = Math.min(distToPin(), 240), tx = b[0] + d[0] * D, ty = b[1] + d[1] * D, tz = height(tx, ty), run = D + back, run0 = 60 + back;
+    const fovV = camera.fov * Math.PI / 180, p0 = Math.atan2(lz - cz, run0), pT = Math.atan2(tz - cz, run);
+    if (pT < p0 - fovV * 0.3) lzz = cz + Math.tan(Math.max(pT + fovV * 0.3, -1.2)) * run0;
+    else if (pT > p0 + fovV * 0.32) lzz = cz + Math.tan(Math.min(pT - fovV * 0.32, 1.0)) * run0;
+  }
+  target.pos.copy(V3(cx, cy, cz)); target.look.copy(V3(look[0], look[1], lzz));
 }
 const camTarget = { pos: new THREE.Vector3(), look: new THREE.Vector3() };
 function updateCamera(dt) {
