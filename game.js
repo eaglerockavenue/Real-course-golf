@@ -2649,7 +2649,7 @@ function buildMenu() {
   const sv = !inGame || S.mode === 'holed' ? readRound() : null;
   if (sv) { $('resumeBtn').style.display = ''; $('resumeBtn').textContent = `Resume round · ${COURSES[sv.course].short || COURSES[sv.course].name} · Hole ${sv.hi + 1}${sv.next ? '' : `, shot ${(sv.strokes || 0) + 1}`}`; }
   else $('resumeBtn').style.display = 'none';
-  $('soundBtn').textContent = `Sound: ${SND.on ? 'on' : 'off'}`;
+  showSound(); showRedo();
   if (view === 'home') { buildRows(); offlineStatus(); return; }
   const k = S.menuCourse, C = COURSES[k];
   $('cHero').style.backgroundImage = `url(cards/${k}.jpg)`; $('cFav').classList.toggle('on', FAVS.includes(k)); $('cFav').innerHTML = FAVS.includes(k) ? '&#9733;' : '&#9734;';
@@ -2750,7 +2750,16 @@ $('t3dBtn').onclick = () => { try { localStorage.setItem('rcg_t3d', T3D(S.menuCo
 $('gfxBtn').onclick = () => { try { localStorage.setItem('rcg_gfx', gfxMode() === 'high' ? 'standard' : 'high'); } catch (e) { } buildMenu(); if (S.course === S.menuCourse && S.mode !== 'menu') toast('Graphics change from the next hole'); };
 $('seasonBtn').onclick = () => { const k = S.menuCourse, C = COURSES[k]; if (!C.seasons) return; const ks = Object.keys(C.seasons), cur = seasonOf(k); setSeason(k, ks[(ks.indexOf(cur) + 1) % ks.length]); buildMenu();
   if (S.course === k && S.mode !== 'menu') toast(`${C.seasons[seasonOf(k)].label} from the next hole`); };
-$('soundBtn').onclick = () => { SND.on = !SND.on; try { localStorage.setItem('rcg_sound', SND.on ? '1' : '0'); } catch (e) { } $('soundBtn').textContent = `Sound: ${SND.on ? 'on' : 'off'}`; if (SND.on) { actx(); ambience(true); sfx('green'); } else ambience(false); };
+// sound: the button by Redo and Menu and the one in the menu do the same thing
+const SND_ON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>Sound';
+const SND_OFF_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>Muted';
+function showSound() { $('soundBtn').textContent = `Sound: ${SND.on ? 'on' : 'off'}`; $('sndBtn').innerHTML = SND.on ? SND_ON_SVG : SND_OFF_SVG; }
+function toggleSound() { SND.on = !SND.on; try { localStorage.setItem('rcg_sound', SND.on ? '1' : '0'); } catch (e) { } showSound(); if (SND.on) { actx(); ambience(true); sfx('green'); } else ambience(false); }
+$('soundBtn').onclick = toggleSound; $('sndBtn').onclick = toggleSound; showSound();
+// Redo (mulligan) is hidden unless switched on in the menu
+function redoOn() { try { return localStorage.getItem('rcg_redo') === '1'; } catch (e) { return false; } }
+function showRedo() { $('mullBtn').style.display = redoOn() ? '' : 'none'; $('redoOpt').textContent = `Redo: ${redoOn() ? 'on' : 'off'}`; }
+$('redoOpt').onclick = () => { try { localStorage.setItem('rcg_redo', redoOn() ? '0' : '1'); } catch (e) { } showRedo(); }; showRedo();
 document.addEventListener('pointerdown', () => { if (SND.on && !SND.ctx) { actx(); ambience(true); } }, { once: true });
 
 function skipPlay() { if (S.play) S.play.t = S.play.res.time + 10; }
