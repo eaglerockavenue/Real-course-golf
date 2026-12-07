@@ -114,7 +114,7 @@ const COURSES = {
         { type: 'plants', kind: 'opuntia', r: 1.1, pts: [[214, -560, 2.5], [222, -580, 2.5]] }],
       8: [{ type: 'rail', pts: [[214, -527], [205, -518], [184, -512], [178, -503], [177, -472]] }, { type: 'rail', pts: [[206, -534], [197, -525], [178, -520], [171, -508], [170, -472]] }, { type: 'stakes', pts: [[203, -490], [188, -480], [172, -473], [156, -471]] }, {"type": "tufts", "kind": "fescue", "pts": [[119.4, -441.1], [118.5, -444.9], [115.1, -443.5], [116.5, -440.1], [119.4, -441.1]], "step": 1.4, "w": 1.2, "r": 0.7, "tint": [0.62, 0.78, 0.52]}, {"type": "tufts", "kind": "fescue", "pts": [[118.9, -450.6], [119.5, -457.9], [115.7, -459.0], [111.1, -455.5], [111.5, -446.1], [116.5, -445.1], [118.9, -450.6]], "step": 1.4, "w": 1.2, "r": 0.7, "tint": [0.62, 0.78, 0.52]}, {"type": "tufts", "kind": "fescue", "pts": [[138.4, -402.1], [141.0, -405.0], [138.5, -410.9], [134.6, -410.9], [129.1, -407.5], [128.0, -402.8], [130.5, -399.1], [138.4, -402.1]], "step": 1.4, "w": 1.2, "r": 0.7, "tint": [0.62, 0.78, 0.52]}, {"type": "tufts", "kind": "fescue", "pts": [[191.1, -520.4], [192.3, -519.0], [197.0, -522.3], [193.7, -525.0], [191.1, -520.4]], "step": 1.4, "w": 1.2, "r": 0.7, "tint": [0.62, 0.78, 0.52]}, {"type": "tufts", "kind": "fescue", "pts": [[128.0, -445.0], [130.4, -439.2], [134.6, -440.2], [135.0, -446.8], [138.7, -454.1], [142.7, -454.9], [151.4, -446.2], [143.4, -441.8], [141.0, -436.7], [142.8, -434.0], [148.4, -435.1], [155.8, -441.5], [158.9, -452.6], [163.9, -460.4], [160.2, -465.0], [146.1, -468.0], [134.6, -466.9], [134.0, -458.7], [127.0, -455.3], [128.0, -445.0]], "step": 1.4, "w": 1.2, "r": 0.7, "tint": [0.62, 0.78, 0.52]}] },
     name: 'Rustic Canyon', place: 'Moorpark, CA', by: 'Gil Hanse, Geoff Shackelford & Jim Wagner (2002)', hazard: 'Barranca', aerial: [-729.95, 757.68, -1310.17, 1322.02] },
-  an: { washCobbles: 1, hq: 1, desertColor: 'rgba(150,144,132,0.55)', cobbles: 0.7, mid: 1, bluff: 1, fog: [1500, 52000, 32000], noGold: 1, washPlants: 1, desert: 1, haze: '#8f9caf', sky: 'an_sky.jpg', stripes: 2.2, treeStyle: { pine: 0.02, euc: 0.06, pepper: 0.36, oak: 0.32, syc: 0.2, autumn: 0.3, hMul: 0.95 }, photoPalms: 1,
+  an: { trees3d: 1, washCobbles: 1, hq: 1, desertColor: 'rgba(150,144,132,0.55)', cobbles: 0.7, mid: 1, bluff: 1, fog: [1500, 52000, 32000], noGold: 1, washPlants: 1, desert: 1, haze: '#8f9caf', sky: 'an_sky.jpg', stripes: 2.2, treeStyle: { pine: 0.02, euc: 0.06, pepper: 0.36, oak: 0.32, syc: 0.2, autumn: 0.3, hMul: 0.95 }, photoPalms: 1,
     pathPaint: { red: 0 }, pondReeds: 1, pondSides: [[66, -171, 'WS']], light: { dir: [-0.72, 0.5, 0.42], sun: 1.12, hemi: 0.66, color: 0xffe9c8 }, flag: 0xf2c81e, sand: 'rgba(240,236,224,0.85)',
     tees: { names: ['Black', 'Blue', 'White', 'Red'], def: 1, yards: [
       [402, 585, 212, 427, 422, 459, 176, 530, 486, 459, 310, 130, 494, 218, 472, 537, 406, 416],
@@ -755,7 +755,7 @@ function fitShadows(bb, terrain) {
   if (!CARDDEPTH) { CARDDEPTH = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: treeTex(), alphaTest: 0.5, side: THREE.DoubleSide }); CARDDEPTH.userData.keep = 1; }
   terrain.receiveShadow = true;
   holeGroup.traverse(o => { if (!o.isMesh || o === terrain) return;
-    if (o.material === CARDMAT) { o.castShadow = true; o.customDepthMaterial = CARDDEPTH; return; }
+    if (o.material === CARDMAT || (CARDLOD && o.material === CARDLOD)) { o.castShadow = true; o.customDepthMaterial = CARDDEPTH; return; }
     if (o.material.transparent || o.material.map) return; if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
     const sc = o.isInstancedMesh ? 1 : Math.max(o.scale.x, o.scale.y, o.scale.z); if (o.geometry.boundingSphere.radius * sc < 25) o.castShadow = true; });
   renderer.shadowMap.needsUpdate = true;
@@ -1218,8 +1218,89 @@ let CARDMAT = null;
 function cardMat() { if (!CARDMAT) { CARDMAT = new THREE.MeshLambertMaterial({ map: treeTex(), alphaTest: 0.5, side: THREE.DoubleSide }); CARDMAT.userData.keep = 1;
     // both sides of a card are lit as the front, so the far half of a bush is not black
     CARDMAT.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace(/\( gl_FrontFacing \) \? (vLightFront|vIndirectFront) : (vLightBack|vIndirectBack)/g, '$1'); }; } return CARDMAT; }
+// 3D tree test (course option trees3d + the Trees button): near broadleaf trees as volumetric canopies of leaf clumps, flat cards beyond about 150 yd
+const T3U = { value: 137 }, T3C = { value: new THREE.Vector3() }; // Lambert shaders get no cameraPosition in three r128, so the camera is passed in its own uniform
+function T3D(key) { try { return !!COURSES[key || S.course].trees3d && (localStorage.getItem('rcg_t3d') === '1' || /[?&]t3d=1/.test(location.search)); } catch (e) { return false; } }
+let T3TEX = null, CARDLOD = null, T3MAT = null; const T3GEO = {};
+function t3Tex() {
+  if (T3TEX) return T3TEX; const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d'); const r = seeded(3131);
+  // left half: a clump of small leaves, lit from the upper left; right half: bark
+  for (let k = 0; k < 420; k++) { const a = r() * 6.283, q = Math.pow(r(), 0.6) * 112, x = 128 + Math.cos(a) * q, y = 128 + Math.sin(a) * q * 0.92;
+    const lit = clamp(0.88 + (-(x - 128) - (y - 128)) / 340 + (r() - 0.5) * 0.4 - q / 520, 0.42, 1.15), hue = r();
+    const R = (76 + hue * 34) * lit, G = (86 + hue * 30) * lit + 4, B = (54 + hue * 20) * lit;
+    g.fillStyle = `rgb(${R | 0},${G | 0},${B | 0})`; g.save(); g.translate(x, y); g.rotate(r() * 6.283); g.beginPath(); g.ellipse(0, 0, 7 + r() * 6, 3 + r() * 2.5, 0, 0, 6.283); g.fill(); g.restore(); }
+  g.fillStyle = '#5a5046'; g.fillRect(256, 0, 256, 256);
+  for (let k = 0; k < 900; k++) { const v = 50 + r() * 60 | 0; g.fillStyle = `rgba(${v + 8},${v},${v - 8},0.5)`; g.fillRect(256 + r() * 256, r() * 256, 1 + r() * 3, 8 + r() * 30); }
+  T3TEX = new THREE.CanvasTexture(c); T3TEX.anisotropy = 4; return T3TEX;
+}
+// species shapes in unit space (width 1 across, height 1): canopy centre and radii, clump count and size, trunk, leaf colour
+const T3SP = {
+  oak: { cy: 0.6, rx: 0.47, ry: 0.36, blobs: 8, n: 11, s: 0.3, trunk: 0.42, tr: 0.045, col: [1.0, 1.0, 0.98] },
+  syc: { cy: 0.6, rx: 0.43, ry: 0.38, blobs: 7, n: 9, s: 0.28, trunk: 0.5, tr: 0.04, col: [1.08, 1.06, 0.98], bark: [1.45, 1.45, 1.42] },
+  pepper: { cy: 0.55, rx: 0.48, ry: 0.4, blobs: 9, n: 10, s: 0.27, trunk: 0.38, tr: 0.045, col: [0.95, 0.98, 0.92], droop: 1 },
+  broad: { cy: 0.6, rx: 0.45, ry: 0.4, blobs: 7, n: 10, s: 0.34, trunk: 0.4, tr: 0.06, col: [0.72, 0.82, 0.66] },
+  euc: { cy: 0.66, rx: 0.46, ry: 0.32, blobs: 6, n: 8, s: 0.36, trunk: 0.7, tr: 0.05, col: [1.0, 1.02, 1.08], bark: [1.5, 1.45, 1.4] } };
+function t3Geo(sp, v) {
+  const key = sp + v; if (T3GEO[key]) return T3GEO[key]; const P = T3SP[sp], r = seeded(900 + v * 77 + sp.length * 13);
+  const pos = [], nrm = [], uv = [], col = [], cor = [], idx = [];
+  const C = [0, P.cy, 0], blobs = [];
+  for (let k = 0; k < P.blobs; k++) { const a = r() * 6.283, e = k === 0 ? 0.9 : (r() * 1.6 - 0.55), q = k === 0 ? 0 : 0.45 + r() * 0.45;
+    blobs.push([Math.cos(a) * Math.cos(e) * P.rx * q, C[1] + Math.sin(e) * P.ry * q * (k === 0 ? 0.6 : 1) - (P.droop && e < 0 ? 0.06 : 0), Math.sin(a) * Math.cos(e) * P.rx * q, (0.55 + r() * 0.3) * Math.min(P.rx, P.ry)]); }
+  // trunk and limbs (opaque bark, real geometry)
+  const bark = P.bark || [1, 1, 1];
+  const limb = (a, b, r0, r1) => { const sides = 5, d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(...d), u = d.map(x => x / L);
+    let ax = Math.abs(u[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]; const p = [u[1] * ax[2] - u[2] * ax[1], u[2] * ax[0] - u[0] * ax[2], u[0] * ax[1] - u[1] * ax[0]], pl = Math.hypot(...p); const e1 = p.map(x => x / pl), e2 = [u[1] * e1[2] - u[2] * e1[1], u[2] * e1[0] - u[0] * e1[2], u[0] * e1[1] - u[1] * e1[0]];
+    const b0 = pos.length / 3;
+    for (let k = 0; k <= sides; k++) { const t = k / sides * 6.283, c = Math.cos(t), s = Math.sin(t), n = [e1[0] * c + e2[0] * s, e1[1] * c + e2[1] * s, e1[2] * c + e2[2] * s];
+      for (const [o, rr, vv] of [[a, r0, 0], [b, r1, 1]]) { pos.push(o[0] + n[0] * rr, o[1] + n[1] * rr * 0.5, o[2] + n[2] * rr); nrm.push(...n); uv.push(0.52 + k / sides * 0.46, vv); const sh = 0.75 + 0.25 * vv; col.push(bark[0] * sh, bark[1] * sh, bark[2] * sh); cor.push(0, 0, 0, 0); } }
+    for (let k = 0; k < sides; k++) { const i = b0 + k * 2; idx.push(i, i + 2, i + 1, i + 1, i + 2, i + 3); } };
+  const top = [0, P.trunk, 0]; limb([0, -0.02, 0], top, P.tr, P.tr * 0.7);
+  for (let k = 1; k < Math.min(5, blobs.length); k++) { const bc = blobs[k]; limb(top, [bc[0] * 0.8, bc[1] * 0.95, bc[2] * 0.8], P.tr * 0.6, P.tr * 0.22); }
+  // leaf clumps: camera-facing quads on the outer shell of each blob, with normals from the canopy shape and darker inside and underneath
+  for (const [bx, by, bz, br] of blobs) for (let k = 0; k < P.n; k++) {
+    let dx = r() * 2 - 1, dy = r() * 2 - 1, dz = r() * 2 - 1; const dl = Math.hypot(dx, dy, dz) || 1; const q = br * (0.45 + 0.6 * Math.sqrt(r())); dx = dx / dl * q; dy = dy / dl * q; dz = dz / dl * q;
+    const x = bx + dx, y = by + dy * 0.85, z = bz + dz;
+    const ex = x / P.rx, ey = (y - C[1]) / P.ry, ez = z / P.rx, el = Math.hypot(ex, ey, ez);
+    let nx = ex / P.rx * 0.7 + dx / br * 0.5, ny = ey / P.ry * 0.7 + dy / br * 0.5 + 0.8, nz = ez / P.rx * 0.7 + dz / br * 0.5; const nl = Math.hypot(nx, ny, nz) || 1;
+    const ao = clamp(0.66 + 0.3 * Math.min(1, el) + 0.16 * (ey + 1) / 2, 0.6, 1.12), size = P.s * (0.75 + r() * 0.5), rot = r() * 6.283, b0 = pos.length / 3;
+    for (const [cx, cy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { pos.push(x, y, z); nrm.push(nx / nl, ny / nl, nz / nl); uv.push((cx + 1) * 0.25, (cy + 1) * 0.5); col.push(P.col[0] * ao, P.col[1] * ao, P.col[2] * ao); cor.push(cx, cy, size, rot); }
+    idx.push(b0, b0 + 1, b0 + 2, b0, b0 + 2, b0 + 3); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.setAttribute('aCor', new THREE.Float32BufferAttribute(cor, 4)); geo.setIndex(idx);
+  geo.userData.keep = 1; return (T3GEO[key] = geo);
+}
+const T3LOD_GLSL = 'vec4 t3c = modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0); float t3d = length(t3c.xz - uCam.xz);';
+function t3Mat() {
+  if (T3MAT) return T3MAT; T3MAT = new THREE.MeshLambertMaterial({ map: t3Tex(), alphaTest: 0.42, side: THREE.DoubleSide, vertexColors: true }); T3MAT.userData.keep = 1;
+  T3MAT.onBeforeCompile = sh => { sh.uniforms.uLod = T3U; sh.uniforms.uCam = T3C;
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aCor; uniform float uLod; uniform vec3 uCam;')
+      .replace('#include <project_vertex>', `vec4 mvPosition = viewMatrix * modelMatrix * instanceMatrix * vec4(transformed, 1.0);
+        if (aCor.z > 0.0) { float sx = length(instanceMatrix[0].xyz), c = cos(aCor.w), s = sin(aCor.w); mvPosition.xy += mat2(c, s, -s, c) * aCor.xy * aCor.z * sx * 0.5; }
+        gl_Position = projectionMatrix * mvPosition; ${T3LOD_GLSL} if (t3d > uLod) gl_Position = vec4(0.0);`);
+    // leaves let light through: the shaded side of a canopy never goes black
+    sh.fragmentShader = sh.fragmentShader.replace(/\( gl_FrontFacing \) \? (vLightFront|vIndirectFront) : (vLightBack|vIndirectBack)/g, '$1')
+      .replace('vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;', 'vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance; outgoingLight = max(outgoingLight, diffuseColor.rgb * vec3(0.46, 0.5, 0.4));'); };
+  return T3MAT;
+}
+// the cards of trees that have a 3D twin: hidden inside the 3D range, still casting the shadows
+function cardLodMat() {
+  if (CARDLOD) return CARDLOD; CARDLOD = new THREE.MeshLambertMaterial({ map: treeTex(), alphaTest: 0.5, side: THREE.DoubleSide }); CARDLOD.userData.keep = 1;
+  CARDLOD.onBeforeCompile = sh => { sh.uniforms.uLod = T3U; sh.uniforms.uCam = T3C; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uLod; uniform vec3 uCam;').replace('#include <project_vertex>', `#include <project_vertex>\n${T3LOD_GLSL} if (t3d < uLod) gl_Position = vec4(0.0);`);
+    sh.fragmentShader = sh.fragmentShader.replace(/\( gl_FrontFacing \) \? (vLightFront|vIndirectFront) : (vLightBack|vIndirectBack)/g, '$1'); };
+  return CARDLOD;
+}
+function t3Species(t) { return t.kind === 'oak' ? 'oak' : t.kind === 'syc' ? 'syc' : t.kind === 'pepper' ? 'pepper' : t.kind === 'euc' ? 'euc' : !t.kind ? 'broad' : null; }
+function add3DTrees(group, arr) {
+  const by = {}; for (const a of arr) { const sp = t3Species(a.t), v = Math.floor(hash(Math.round(a.t.x * 7), Math.round(a.t.y * 5)) * 3); (by[sp + v] = by[sp + v] || { sp, v, L: [] }).L.push(a); }
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), col = new THREE.Color();
+  for (const { sp, v, L } of Object.values(by)) {
+    const im = new THREE.InstancedMesh(t3Geo(sp, v), t3Mat(), L.length); im.frustumCulled = false;
+    L.forEach((a, i) => { const gz = (a.t.z != null ? a.t.z - 1.2 : height(a.t.x, a.t.y)) - ZB - 0.15; m4.compose(new THREE.Vector3(a.t.x, gz, -a.t.y), q.setFromAxisAngle(up, a.rot), sc.set(a.w, a.h, a.w)); im.setMatrixAt(i, m4);
+      im.setColorAt(i, a.tint ? col.setRGB(a.b * a.tint[0], a.b * a.tint[1], a.b * a.tint[2]) : col.setRGB(a.b, a.b, a.b * 0.97)); });
+    group.add(im); }
+}
 // painted tree cards (pines, eucalyptus, sycamores, scrub) standing where the photo shows canopy
-function addTreeCards(group, list, rr) {
+function addTreeCards(group, list, rr, opt) {
   const byCell = {}; const col = new THREE.Color();
   for (const t of list) {
     const u = rr(); let cell, w, h;
@@ -1251,16 +1332,20 @@ function addTreeCards(group, list, rr) {
     else { const au = (COURSES[S.course].treeStyle || {}).autumn ?? 0.18; cell = u < au ? (u < au / 2 ? 8 : 11) : (u < au + (1 - au) * 0.5 ? 6 : 7); h = Math.max(t.h1 * 1.2, t.r * 2.9); w = h * 0.62; }
     if (t.W) { w = t.W; h = t.H; }
     const tint = t.bloom ? [1.08, 1.0, 0.95] : t.tint ? t.tint : ((t.kind === 'oak' || t.kind === 'syc') && S.course !== 'an') ? (COURSES[S.course].oakTint || (COURSES[S.course].lush ? [0.5, 0.74, 0.4] : [0.6, 0.76, 0.46])) : t.kind === 'pear' ? [0.66, 0.74, 0.62] : t.kind === 'agave' ? [0.85, 0.9, 0.88] : t.kind === 'cactus' ? [0.9, 0.95, 0.85] : t.kind === 'reed' ? [1.0, 0.86, 0.6] : t.kind === 'pampas' ? (COURSES[S.course].pampasTint || [1.1, 1.02, 0.86]) : t.kind === 'fescue' ? [0.62, 0.86, 0.5] : t.kind === 'sage' ? [0.68, 0.72, 0.62] : (cell === 34 || cell === 35) ? [0.8, 0.84, 0.74] : null;
-    (byCell[cell] = byCell[cell] || []).push({ t, w, h, rot: rr() * Math.PI, b: 0.82 + rr() * 0.3, tint });
+    const lod = opt && opt.t3d && !t.shrub && !t.W && t3Species(t) && lineDist(t.x, t.y, opt.t3d.line).d < 170, ck = cell + (lod ? 'L' : '');
+    (byCell[ck] = byCell[ck] || []).push({ t, w, h, rot: rr() * Math.PI, b: 0.82 + rr() * 0.3, tint });
   }
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
   const SM = COURSES[S.course].shrubMax;
   if (SM) for (const [cell, arr] of Object.entries(byCell)) if ([9, 10, 12, 13, 14, 15].includes(+cell)) for (const a of arr) { const vis = +cell >= 14 ? 0.6 : 0.5, lim = SM / vis; if (a.h > lim) { a.w *= lim / a.h; a.h = lim; } }
+  const near = [];
   for (const [cell, arr] of Object.entries(byCell)) {
-    const im = new THREE.InstancedMesh(cardGeo(+cell), cardMat(), arr.length);
+    const lod = cell.endsWith('L'); if (lod) near.push(...arr);
+    const im = new THREE.InstancedMesh(cardGeo(parseInt(cell)), lod ? cardLodMat() : cardMat(), arr.length); if (lod) im.frustumCulled = false;
     arr.forEach((a, i) => { const gz = (a.t.z != null ? a.t.z - 1.2 : height(a.t.x, a.t.y)) - ZB - 0.15; m4.compose(new THREE.Vector3(a.t.x, gz, -a.t.y), q.setFromAxisAngle(up, a.rot), sc.set(a.w, a.h, a.w)); im.setMatrixAt(i, m4); im.setColorAt(i, a.tint ? col.setRGB(a.b * a.tint[0], a.b * a.tint[1], a.b * a.tint[2]) : col.setRGB(a.b, a.b, a.b * 0.97)); });
     group.add(im);
   }
+  if (near.length) add3DTrees(group, near);
 }
 let NETTEX = null, LINKTEX = null, HEXTEX = null;
 function hexTexture() {
@@ -1949,7 +2034,7 @@ function buildHole(hi, extra) {
   // trees stand where the photo shows them; canopy colour is sampled from the photo
   const trees = COURSES[S.course].pondSides ? treesIn(bb).filter(t => !nearPondSide(t.x, t.y, 16)) : treesIn(bb); const nT = trees.length;
   const rr = seeded(hole.n * 31 + 7);
-  addTreeCards(holeGroup, trees, rr);
+  addTreeCards(holeGroup, trees, rr, T3D() ? { t3d: hole } : null);
   // wooded courses: the forest past the hole's own ground, for the view only
   const WV = COURSES[S.course].woods; if (WV) { const ob = { x0: bb.x0 - WV, x1: bb.x1 + WV, y0: bb.y0 - WV, y1: bb.y1 + WV }; addTreeCards(holeGroup, treesIn(ob).filter(t => !inBB(bb, t.x, t.y)), seeded(hole.n * 37 + 1)); }
   if (COURSES[S.course].waste || COURSES[S.course].washPlants || COURSES[S.course].desert || COURSES[S.course].scrub) addNative(hole, bb);
@@ -2520,6 +2605,7 @@ function buildMenu() {
   const k = S.menuCourse, C = COURSES[k];
   $('cHero').style.backgroundImage = `url(cards/${k}.jpg)`; $('cFav').classList.toggle('on', FAVS.includes(k)); $('cFav').innerHTML = FAVS.includes(k) ? '&#9733;' : '&#9734;';
   { const gb = $('gfxBtn'); gb.style.display = C.hq ? '' : 'none'; gb.textContent = `Graphics: ${gfxMode() === 'high' ? 'High' : 'Standard'}`; }
+  { const tb = $('t3dBtn'); tb.style.display = C.trees3d ? '' : 'none'; tb.textContent = `Trees: ${T3D(S.menuCourse) ? '3D (test)' : 'Cards'}`; }
   { const sb = $('seasonBtn'); if (C.seasons) { sb.style.display = ''; sb.textContent = `Season: ${C.seasons[seasonOf(k)].label}`; } else sb.style.display = 'none'; }
   $('play18').textContent = `Play ${HOLE_META[k].length}`; $('playBack').style.display = HOLE_META[k].length >= 18 ? '' : 'none';
   $('courseTitle').textContent = C.name; $('courseLead').textContent = `${C.place} · ${C.by}`;
@@ -2611,6 +2697,7 @@ $('bagBtn').onclick = () => { bagRender(); $('bag').classList.add('show'); };
 $('bagList').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const c = CLUBS[+b.dataset.i]; c.carry = clamp(c.carry + +b.dataset.d, 20, 400); bagSave(); bagRender(); };
 $('bagReset').onclick = () => { CLUBS.slice(0, CHIP).forEach((c, i) => c.carry = BAG_DEF[i]); bagSave(); bagRender(); };
 $('bagClose').onclick = () => { $('bag').classList.remove('show'); try { updateHUD(); } catch (e) { } };
+$('t3dBtn').onclick = () => { try { localStorage.setItem('rcg_t3d', T3D(S.menuCourse) ? '0' : '1'); } catch (e) { } buildMenu(); if (S.course === S.menuCourse && S.mode !== 'menu') toast('Trees change from the next hole'); };
 $('gfxBtn').onclick = () => { try { localStorage.setItem('rcg_gfx', gfxMode() === 'high' ? 'standard' : 'high'); } catch (e) { } buildMenu(); if (S.course === S.menuCourse && S.mode !== 'menu') toast('Graphics change from the next hole'); };
 $('seasonBtn').onclick = () => { const k = S.menuCourse, C = COURSES[k]; if (!C.seasons) return; const ks = Object.keys(C.seasons), cur = seasonOf(k); setSeason(k, ks[(ks.indexOf(cur) + 1) % ks.length]); buildMenu();
   if (S.course === k && S.mode !== 'menu') toast(`${C.seasons[seasonOf(k)].label} from the next hole`); };
@@ -2646,7 +2733,7 @@ function frame(now) {
     GTIME.value = now / 1000; if (WATERMAT) WATERMAT.uniforms.uTime.value = now / 1000; if (S.mode === 'aim' || S.mode === 'meter') updateGrass();
     tickSlopes(dt); updateCamera(dt); positionLabels();
   }
-  skyDome.position.copy(camera.position);
+  skyDome.position.copy(camera.position); T3U.value = S.mode === 'map' ? 1e6 : 137; T3C.value.copy(camera.position);
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
