@@ -491,6 +491,24 @@ function buildFeatures(key) {
     const t = { c, dx: (b[0] - a[0]) / L, dy: (b[1] - a[1]) / L, hl: 6.5, hw: 4.5 }; t.bb = bboxOf([c], 8); t.bbW = bboxOf([c], 13); t.h0 = baseH(c[0], c[1]) + hillLift(c[0], c[1]); return t;
   });
   SURF.hazard.name = COURSES[key].hazard;
+  rotatePins(key);
+}
+// the cup moves around the green from day to day: every fourth day it is back where the map puts it, otherwise a seeded pick
+// among flat-enough spots away from the edge and the greenside sand
+function rotatePins(key) {
+  if (/[?&]pin=0/.test(location.search)) return;
+  const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000) + (window.PINDAY || 0); let kh = 0; for (const ch of key) kh = kh * 31 + ch.charCodeAt(0) | 0;
+  for (const h of holes) {
+    h.pin0 = h.pin0 || h.pin.slice(); h.pin = h.pin0.slice(); if ((day + h.n) % 4 === 0) continue;
+    const g = h.green, bb = g.bb, need = Math.max(3.5, Math.min(6, g.rad * 0.2)), cand = [];
+    for (let i = 1; i < 30; i++) for (let j = 1; j < 30; j++) { const x = bb.x0 + (bb.x1 - bb.x0) * i / 30, y = bb.y0 + (bb.y1 - bb.y0) * j / 30;
+      if (!pip(x, y, g.poly) || edgeDist(x, y, g.poly) < need) continue;
+      if (bunkers.some(b => x > b.bb.x0 - 3 && x < b.bb.x1 + 3 && y > b.bb.y0 - 3 && y < b.bb.y1 + 3 && (pip(x, y, b.poly) || edgeDist(x, y, b.poly) < 3))) continue;
+      const sl = Math.hypot(height(x + 1, y) - height(x - 1, y), height(x, y + 1) - height(x, y - 1)) / 2; if (sl > 0.03) continue;
+      cand.push([x, y]); }
+    if (cand.length < 4) continue;
+    const r = seeded(Math.abs(day * 7919 + h.n * 131 + kh) % 2147483647 + 1); r(); h.pin = cand[Math.floor(r() * cand.length)];
+  }
 }
 
 function teeLocal(t, x, y) { const rx = x - t.c[0], ry = y - t.c[1]; return [Math.abs(rx * t.dx + ry * t.dy) - t.hl, Math.abs(-rx * t.dy + ry * t.dx) - t.hw]; }
@@ -2492,6 +2510,15 @@ const SHAPES = {
   high: { n: 'High', laMul: 1.35, kl: 1.25, spin: 1.35, dist: 0.9 },
 };
 const shapeOn = () => { const c = CLUBS[S.club]; return !c.putter && !c.chip && S.lie !== 'bunker' ? (SHAPES[S.shape] || SHAPES.straight) : SHAPES.straight; };
+// slope under the ball relative to the aim: f > 0 uphill, r > 0 ground rising to the right (ball above a right-hander's feet)
+function lieSlope() {
+  if (!S.ball || S.lie === 'tee' || S.lie === 'green' || S.lie === 'fringe') return { f: 0, r: 0 };
+  const b = S.ball, fx = Math.sin(S.yaw), fy = Math.cos(S.yaw), d = 1.6;
+  const f = (height(b[0] + fx * d, b[1] + fy * d) - height(b[0] - fx * d, b[1] - fy * d)) / (2 * d), r = (height(b[0] + fy * d, b[1] - fx * d) - height(b[0] - fy * d, b[1] + fx * d)) / (2 * d);
+  return { f: clamp(f, -0.35, 0.35), r: clamp(r, -0.35, 0.35) };
+}
+function lieNote() { const SL = lieSlope(), af = Math.abs(SL.f), ar = Math.abs(SL.r); if (Math.max(af, ar) < 0.06) return '';
+  return ar >= af ? (SL.r > 0 ? 'above feet' : 'below feet') : (SL.f > 0 ? 'uphill' : 'downhill'); }
 function shotParams(power, acc) {
   const ci = S.club; const club = CLUBS[ci];
   if (club.putter) { const d = power * S.puttRange / 3.281; return { putt: true, V: Math.sqrt(2 * SURF.green.mu * G * d), yaw: S.yaw + acc * 0.035, club: ci }; }
@@ -2501,6 +2528,8 @@ function shotParams(power, acc) {
   if (S.lie === 'native') { const r = Math.random(); side += (r - .5) * 3; carry *= 0.92 + Math.random() * 0.1; }
   if (S.lie === 'rough') { carry *= 0.97 + Math.random() * 0.05; }
   if (S.lie === 'bunker' && !club.wedge) laAdj = -3;
+  // uneven lies: ball above the feet draws, below the feet fades; uphill adds loft and pulls, downhill takes loft off and pushes
+  { const SL = lieSlope(); const k = club.chip ? 0.4 : 1; side -= SL.r * 10 * k; laAdj += Math.atan(SL.f) * 57.3 * 0.85 * k; yawErr -= SL.f * 0.03 * k; }
   const sh = shapeOn(); const lieSpin = S.lie === 'rough' || S.lie === 'native' ? 0.45 : 1;
   if (sh === SHAPES.straight) { const V = speedFor(club, Math.max(4, carry)); return { putt: false, V, yaw: S.yaw + yawErr, side, club: ci, laAdj, lieSpin }; }
   const la = sh.laMul ? club.la * sh.laMul : club.la + (sh.la || 0), kl = club.kl * (sh.kl || 1);
@@ -2567,6 +2596,10 @@ function fire(power, accPos) {
   if (putt) label = Math.abs(acc) < 0.12 ? 'Pure stroke' : acc > 0 ? 'Pushed' : 'Pulled';
   const accEff = Math.abs(acc) < 0.12 ? 0 : acc;
   const prm = shotParams(power, accEff);
+  // nobody hits it dead straight every time: a little scatter even on a perfect swing, more from the rough, native and sand
+  { const gs = () => (Math.random() + Math.random() + Math.random() - 1.5) * 2, lm = { rough: 1.3, native: 1.6, bunker: 1.5 }[S.lie] || 1;
+    if (putt) { prm.yaw += gs() * 0.004; prm.V *= 1 + gs() * 0.015; }
+    else { const cf = CLUBS[S.club].chip ? 0.25 : Math.min(1, CLUBS[S.club].carry / 225); prm.yaw += gs() * (0.005 + 0.011 * cf) * lm; prm.side = (prm.side || 0) + gs() * (0.2 + 0.5 * cf) * lm; prm.V *= 1 + gs() * 0.012 * lm; } }
   if (S.club === CHIP) toast(`${Math.round(power * S.chipRange)} yd chip · ${label}`, 1400);
   else if (!putt) toast(`${Math.round(power * 100)}% · ${label}`, 1400);
   else toast(`${Math.round(power * S.puttRange)} ft putt · ${label}`, 1400);
@@ -2701,7 +2734,7 @@ function updateHUD() {
   if (!cur) return; const h = cur.hole;
   $('holeInfo').innerHTML = `<b>${h.n}</b><div><span>Par ${h.par} · ${yds(h.len)} yds</span><small class="cn">${COURSES[S.course].name}</small><small>Shot ${S.strokes + 1}${(() => { const t = totalVsPar(); return t.n ? ` · Round ${t.d > 0 ? '+' + t.d : t.d === 0 ? 'E' : t.d} thru ${t.n}` : ''; })()}</small></div>`;
   const d = distToPin(); const onGreen = S.lie === 'green' || S.club === PUTTER;
-  $('dist').innerHTML = onGreen ? `<b>${feet(d)} ft</b><span>to the cup · ${SURF[S.lie]?.name || ''}</span>` : `<b>${yds(d)} yds</b><span>plays ${yds(playsLike())} · ${SURF[S.lie]?.name || ''}</span>`;
+  $('dist').innerHTML = onGreen ? `<b>${feet(d)} ft</b><span>to the cup · ${SURF[S.lie]?.name || ''}</span>` : `<b>${yds(d)} yds</b><span>plays ${yds(playsLike())} · ${SURF[S.lie]?.name || ''}${lieNote() ? ', ' + lieNote() : ''}</span>`;
   const c = CLUBS[S.club];
   if (c.putter) $('clubName').innerHTML = `Putter<small>Max ${S.puttRange} ft · tap to change</small>`;
   else if (c.chip) $('clubName').innerHTML = `Chip<small>Carries ${S.chipRange} yds at full, then runs · tap to change</small>`;
