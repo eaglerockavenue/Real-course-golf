@@ -64,7 +64,8 @@ const COURSE_SECTIONS = [
   ['Central Coast & Ojai', ['soule', 'sand', 'mb', 'pg']],
   ['Orange County', ['ch', 'mbl']],
   ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'cx', 'tps', 'tpn', 'stc', 'mad', 'rh']],
-  ['Northern California & Oregon', ['nw', 'bd', 'pd', 'bt', 'sr']], ['Washington', ['cb', 'gs']],
+  ['Monterey Peninsula', ['pb', 'spy']],
+  ['Northern California & Oregon', ['yd', 'nw', 'bd', 'pd', 'bt', 'sr']], ['Washington', ['cb', 'gs']],
   ['International', ['pv', 'bm', 'fuji', 'kw', 'jp', 'ta', 'bs'], 'intl']];
 // the overseas courses are an Easter egg: tap the menu title five times to show or hide them
 // a section is open when the player opened it, or by default when it holds the selected course
@@ -349,6 +350,30 @@ const COURSES = {
       [319, 422, 121, 380, 116, 297, 60, 271, 250, 255, 247, 234, 101, 388, 291, 340, 119, 416]] },
     extras: { all: [{ type: 'building', c: [78, -347], w: 58, d: 37, h: 7 }, { type: 'building', c: [-262, -359], w: 40, d: 24, h: 5, low: 1 }, { type: 'building', c: [-325, -360], w: 34, d: 26, h: 5, low: 1 }] },
     name: 'Steele Canyon (Canyon/Ranch)', short: 'Steele Canyon', place: 'Jamul, CA', by: 'Gary Player (1991)', hazard: 'Penalty area', aerial: [-1250, 1300, -560, 560] },
+  spy: { trees3d: 1, hq: 1, mid: 1, noGold: 1, gorse: 1, haze: '#c6d2dc', treeStyle: { pine: 0.9, euc: 0, oak: 0.1, hMul: 1.15, shore: 1, shoreZone: [[[-1000, 650], [-560, 650], [-480, -80], [-1000, -80]]] },
+    tees: { names: ['Blue',  'Gold',  'White',  'Green',  'Red'], def: 0, yards: [
+      [597,  349,  171,  376,  203,  441,  545,  398,  430,  409,  562,  177,  459,  593,  132,  485,  324,  427],
+      [565,  321,  147,  368,  173,  408,  520,  372,  414,  376,  530,  159,  429,  558,  122,  463,  316,  401],
+      [533,  300,  128,  357,  139,  372,  476,  356,  393,  366,  490,  143,  404,  520,  101,  440,  304,  370],
+      [523,  292,  124,  302,  128,  322,  462,  301,  351,  317,  457,  123,  352,  483,  95,  396,  295,  332],
+      [488,  241,  83,  271,  124,  269,  401,  294,  299,  270,  420,  95,  322,  427,  83,  296,  265,  305]] },
+    name: 'Spyglass Hill', place: 'Pebble Beach, CA', by: 'Robert Trent Jones Sr. (1966)', hazard: 'Penalty area', aerial: [-1000, 1000, -650, 650] },
+  pb: { trees3d: 1, hq: 1, mid: 1, noGold: 1, haze: '#c6d2dc', treeStyle: { pine: 0.6, euc: 0, oak: 0.4, hMul: 1.05, shore: 1 },
+    tees: { names: ['Blue',  'Gold',  'White',  'Green',  'Red'], def: 0, yards: [
+      [378,  509,  397,  333,  189,  498,  107,  416,  483,  444,  370,  202,  401,  559,  393,  400,  182,  541],
+      [349,  491,  381,  308,  145,  490,  98,  388,  463,  428,  349,  187,  390,  545,  375,  378,  176,  531],
+      [337,  458,  340,  295,  134,  465,  94,  364,  436,  408,  338,  176,  370,  490,  338,  368,  166,  506],
+      [328,  428,  291,  251,  125,  457,  90,  354,  362,  344,  303,  167,  302,  452,  330,  324,  148,  491],
+      [310,  358,  285,  197,  111,  420,  87,  349,  350,  338,  298,  126,  295,  446,  247,  312,  142,  454]] },
+    name: 'Pebble Beach Golf Links', short: 'Pebble Beach', place: 'Pebble Beach, CA', by: 'Jack Neville & Douglas Grant (1919)', hazard: 'Penalty area', aerial: [-1050, 1050, -850, 850] },
+  yd: { trees3d: 1, hq: 1, mid: 1, haze: '#d0cfc6', treeStyle: { pine: 0, euc: 0, oak: 0.9, syc: 0.1, hMul: 1 },
+    tees: { names: ['Black',  'Gold',  'White',  'Green',  'Red'], def: 0, yards: [
+      [454,  548,  482,  199,  418,  541,  191,  328,  408,  541,  457,  452,  254,  416,  433,  206,  565,  443],
+      [451,  514,  464,  174,  402,  523,  168,  299,  391,  516,  427,  425,  234,  399,  405,  180,  512,  423],
+      [447,  480,  425,  152,  384,  498,  150,  266,  365,  484,  388,  404,  205,  379,  366,  161,  478,  417],
+      [447,  392,  369,  152,  326,  441,  130,  266,  365,  394,  388,  353,  177,  347,  366,  161,  478,  385],
+      [335,  368,  369,  122,  326,  441,  130,  225,  323,  394,  354,  353,  177,  347,  286,  111,  440,  325]] },
+    name: 'Yocha Dehe Golf Club', short: 'Yocha Dehe', place: 'Brooks, CA', by: 'Brad Bell (2008)', hazard: 'Penalty area', aerial: [-850, 900, -700, 950] },
   pd: { trees3d: 1, hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c8d4dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 0.9, shore: 1 },
     tees: { names: ['Black', 'Green', 'Gold'], def: 0, yards: [
       [370, 368, 499, 463, 199, 316, 464, 400, 406, 206, 148, 529, 444, 145, 539, 338, 208, 591],

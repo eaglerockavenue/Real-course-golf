@@ -86,7 +86,7 @@ for f in F:
         if ok: kept['P'].append(f['p'][0])
     elif k in ('lateral_water_hazard', 'water_hazard', 'water') and f.get('role') != 'inner' and len(f['p']) > 3:
         kept['A'].append(f['p'])
-    elif k in ('cartpath', 'path'):
+    elif k in ('cartpath', 'path') and len(f['p']) > 1:
         L = LineString(f['p'])
         if min(b.distance(L) for b in bdlines) < 60 and nearest(L.interpolate(0.5, normalized=True))[1]:
             kept['K'].append(f['p'])
