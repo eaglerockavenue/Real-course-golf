@@ -13397,7 +13397,7 @@ const COURSES = {
       [319, 422, 121, 380, 116, 297, 60, 271, 250, 255, 247, 234, 101, 388, 291, 340, 119, 416]] },
     extras: { all: [{ type: 'building', c: [78, -347], w: 58, d: 37, h: 7 }, { type: 'building', c: [-262, -359], w: 40, d: 24, h: 5, low: 1 }, { type: 'building', c: [-325, -360], w: 34, d: 26, h: 5, low: 1 }] },
     name: 'Steele Canyon (Canyon/Ranch)', short: 'Steele Canyon', place: 'Jamul, CA', by: 'Gary Player (1991)', hazard: 'Penalty area', aerial: [-1250, 1300, -560, 560] },
-  spy: { seaZ: 2.5, trees3d: 1, hq: 1, mid: 1, noGold: 1, gorse: 1, haze: '#c6d2dc', treeStyle: { pine: 0.9, euc: 0, oak: 0.1, hMul: 1.15, shore: 1, shoreZone: [[[-1000, 650], [-560, 650], [-480, -80], [-1000, -80]]] },
+  spy: { duneSand: {}, hills: [{ rise: 2.4, w: 7, poly: [[-836, -153], [-812, -153], [-812, -129], [-836, -129]] }], ocean: {}, seaZ: 2.5, trees3d: 1, hq: 1, mid: 1, noGold: 1, gorse: 1, haze: '#c6d2dc', treeStyle: { pine: 0.9, euc: 0, oak: 0.1, hMul: 1.15, shore: 1, shoreZone: [[[-1000, 650], [-560, 650], [-480, -80], [-1000, -80]]] },
     tees: { names: ['Blue',  'Gold',  'White',  'Green',  'Red'], def: 0, yards: [
       [597,  349,  171,  376,  203,  441,  545,  398,  430,  409,  562,  177,  459,  593,  132,  485,  324,  427],
       [565,  321,  147,  368,  173,  408,  520,  372,  414,  376,  530,  159,  429,  558,  122,  463,  316,  401],
@@ -13405,7 +13405,7 @@ const COURSES = {
       [523,  292,  124,  302,  128,  322,  462,  301,  351,  317,  457,  123,  352,  483,  95,  396,  295,  332],
       [488,  241,  83,  271,  124,  269,  401,  294,  299,  270,  420,  95,  322,  427,  83,  296,  265,  305]] },
     name: 'Spyglass Hill', place: 'Pebble Beach, CA', by: 'Robert Trent Jones Sr. (1966)', hazard: 'Penalty area', aerial: [-1000, 1000, -650, 650] },
-  pb: { kelp: 1, seaZ: 2.5, trees3d: 1, hq: 1, mid: 1, noGold: 1, haze: '#c6d2dc', treeStyle: { pine: 0.6, euc: 0, oak: 0.4, hMul: 1.05, shore: 1 },
+  pb: { duneSand: {}, treeFix: [{ at: [-90, -298], r0: 32, remove: 1 }], ocean: { level: 1.8 }, kelp: 1, seaZ: 2.5, trees3d: 1, hq: 1, mid: 1, noGold: 1, haze: '#c6d2dc', treeStyle: { pine: 0.6, euc: 0, oak: 0.4, hMul: 1.05, shore: 1 },
     tees: { names: ['Blue',  'Gold',  'White',  'Green',  'Red'], def: 0, yards: [
       [378,  509,  397,  333,  189,  498,  107,  416,  483,  444,  370,  202,  401,  559,  393,  400,  182,  541],
       [349,  491,  381,  308,  145,  490,  98,  388,  463,  428,  349,  187,  390,  545,  375,  378,  176,  531],
@@ -13413,7 +13413,7 @@ const COURSES = {
       [328,  428,  291,  251,  125,  457,  90,  354,  362,  344,  303,  167,  302,  452,  330,  324,  148,  491],
       [310,  358,  285,  197,  111,  420,  87,  349,  350,  338,  298,  126,  295,  446,  247,  312,  142,  454]] },
     name: 'Pebble Beach Golf Links', short: 'Pebble Beach', place: 'Pebble Beach, CA', by: 'Jack Neville & Douglas Grant (1919)', hazard: 'Penalty area', aerial: [-1050, 1050, -850, 850] },
-  yd: { trees3d: 1, hq: 1, mid: 1, haze: '#d0cfc6', treeStyle: { pine: 0, euc: 0, oak: 0.9, syc: 0.1, hMul: 1 },
+  yd: { greenWash: 'rgba(150,140,112,0.4)', washMul: 'rgb(226,220,206)', nativeWash: 'rgba(150,140,112,0.4)', nativeMul: 'rgb(226,220,206)', farTint: '#b3aa9c', trees3d: 1, hq: 1, mid: 1, haze: '#d0cfc6', treeStyle: { pine: 0, euc: 0, oak: 0.9, syc: 0.1, hMul: 1 },
     tees: { names: ['Black',  'Gold',  'White',  'Green',  'Red'], def: 0, yards: [
       [454,  548,  482,  199,  418,  541,  191,  328,  408,  541,  457,  452,  254,  416,  433,  206,  565,  443],
       [451,  514,  464,  174,  402,  523,  168,  299,  391,  516,  427,  425,  234,  399,  405,  180,  512,  423],
@@ -14114,6 +14114,7 @@ function buildSurroundings() {
   const ft = new THREE.Texture(AER.far); ft.needsUpdate = true; ft.anisotropy = 4;
   { const pm = photoMaterial(ft, false); if (COURSES[S.course].light) pm.color.setScalar(0.6); if (COURSES[S.course].farTint) pm.color.set(COURSES[S.course].farTint); farGroup.add(new THREE.Mesh(g1, pm)); }
   if (AER.mid) buildMidHills();
+  if (COURSES[S.course].ocean) addOcean();
   // the canyon around the course: 20 m mesh on the detailed elevation, textured with the course photo
   const step = 20; const nx = Math.round((E.X1 - E.X0) / step) + 1, ny = Math.round((E.Y1 - E.Y0) / step) + 1;
   const p2 = new Float32Array(nx * ny * 3), u2 = new Float32Array(nx * ny * 2); const i2 = [];
@@ -14197,6 +14198,12 @@ function paintHole(hole, bb) {
       if (roughs.length > 5) { m.lineWidth = (wid - 70) * 0.25 * ppm; for (const ro of [...roughs, ...fairways]) { m.beginPath(); ro.poly.forEach((p, i) => i ? m.lineTo(X(p[0]), Y(p[1])) : m.moveTo(X(p[0]), Y(p[1]))); m.closePath(); m.fill(); m.stroke(); } }
       else for (const h of holes) { m.beginPath(); h.line.forEach((p, i) => i ? m.lineTo(X(p[0]), Y(p[1])) : m.moveTo(X(p[0]), Y(p[1]))); m.stroke(); }
     }
+    // coastal dunes: where the photo shows bright grey-white sand, leave it sand instead of irrigated rough
+    if (COURSES[S.course].duneSand) { const bl = document.createElement('canvas'); bl.width = W; bl.height = Hc; const bg = bl.getContext('2d'); bg.filter = `blur(${Math.max(1, Math.round(1.2 * ppm))}px)`; bg.drawImage(g.canvas, 0, 0);
+      const src = bg.getImageData(0, 0, W, Hc).data, md = m.getImageData(0, 0, W, Hc), a = md.data, D = COURSES[S.course].duneSand;
+      for (let i = 0; i < a.length; i += 4) { const r0 = src[i], g0 = src[i + 1], b0 = src[i + 2], l = 0.3 * r0 + 0.59 * g0 + 0.11 * b0, sat = Math.max(r0, g0, b0) - Math.min(r0, g0, b0);
+        const k = clamp((l - (D.lum || 128)) / 28, 0, 1) * clamp((70 - sat) / 30, 0, 1) * (g0 > r0 + 6 ? 0.3 : 1); if (k > 0) a[i + 3] *= 1 - k; }
+      m.putImageData(md, 0, 0); }
     if (COURSES[S.course].forestGround) {
       // the course cut out of dense forest: turf where the physics plays turf, forest canopy everywhere else
       m.clearRect(0, 0, W, Hc); const st = 2, sw = Math.ceil(st * ppm) + 1; m.fillStyle = '#000';
@@ -15147,18 +15154,58 @@ function waterMaterial() {
         gl_FragColor = vec4(col, 0.93); #include <fog_fragment> }`.replace(/ #include/g, '\n#include').replace(/> }$/, '>\n}') });
   WATERMAT.userData.keep = 1; return WATERMAT;
 }
+// open sea for coastal courses: one plane out to the edge of the regional map, shallow water and surf along the shore
+let OCEANMAT = null;
+function addOcean() {
+  const C = COURSES[S.course], sea = C.ocean.level ?? 1.3, Rf = 1800, NF = 384, cs = 2 * Rf / NF, Dm = new Float32Array(NF * NF);
+  for (let j = 0; j < NF; j++) for (let i = 0; i < NF; i++) { const x = -Rf + (i + 0.5) * cs, y = -Rf + (j + 0.5) * cs, inE = x > E.X0 + 2 && x < E.X1 - 2 && y > E.Y0 + 2 && y < E.Y1 - 2;
+    const h = inE ? height(x, y) : AER.mid ? midH(x, y) : 99; Dm[j * NF + i] = h > sea + 0.05 ? 0 : 1e6; }
+  // two-pass chamfer distance from the shore, in cells
+  const d1 = 1, d2 = 1.414;
+  for (let j = 0; j < NF; j++) for (let i = 0; i < NF; i++) { const k = j * NF + i; let v = Dm[k]; if (!v) continue;
+    if (i) v = Math.min(v, Dm[k - 1] + d1); if (j) { v = Math.min(v, Dm[k - NF] + d1); if (i) v = Math.min(v, Dm[k - NF - 1] + d2); if (i < NF - 1) v = Math.min(v, Dm[k - NF + 1] + d2); } Dm[k] = v; }
+  for (let j = NF - 1; j >= 0; j--) for (let i = NF - 1; i >= 0; i--) { const k = j * NF + i; let v = Dm[k]; if (!v) continue;
+    if (i < NF - 1) v = Math.min(v, Dm[k + 1] + d1); if (j < NF - 1) { v = Math.min(v, Dm[k + NF] + d1); if (i < NF - 1) v = Math.min(v, Dm[k + NF + 1] + d2); if (i) v = Math.min(v, Dm[k + NF - 1] + d2); } Dm[k] = v; }
+  const px = new Uint8Array(NF * NF * 4); for (let k = 0; k < NF * NF; k++) { const v = Math.min(255, Dm[k] * cs * 4); px[k * 4] = v; px[k * 4 + 1] = v; px[k * 4 + 2] = v; px[k * 4 + 3] = 255; }
+  const dt = new THREE.DataTexture(px, NF, NF, THREE.RGBAFormat); dt.magFilter = dt.minFilter = THREE.LinearFilter; dt.needsUpdate = true;
+  const dir = new THREE.Vector3(...HQ_LIGHT.dir).normalize();
+  if (OCEANMAT) { OCEANMAT.uniforms.uDist.value.dispose(); OCEANMAT.uniforms.uDist.value = dt; OCEANMAT.uniforms.uSun.value.copy(dir); }
+  else { OCEANMAT = new THREE.ShaderMaterial({ fog: true, transparent: true, depthWrite: false,
+    uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { uTime: { value: 0 }, uSun: { value: dir }, uDist: { value: null }, uR: { value: Rf },
+      uDeep: { value: new THREE.Color(0x2c5470) }, uShal: { value: new THREE.Color(0x5f8f98) }, uSky: { value: new THREE.Color(0xb4c8d6) } }]),
+    vertexShader: `varying vec3 vW; #include <fog_pars_vertex>
+      void main() { vec4 wp = modelMatrix * vec4(position, 1.0); vW = wp.xyz; vec4 mvPosition = viewMatrix * wp; gl_Position = projectionMatrix * mvPosition; #include <fog_vertex> }`.replace(/ #include/g, '\n#include').replace(/> }/, '>\n}'),
+    fragmentShader: `uniform float uTime; uniform vec3 uSun; uniform vec3 uDeep; uniform vec3 uShal; uniform vec3 uSky; uniform sampler2D uDist; uniform float uR; varying vec3 vW; #include <fog_pars_fragment>
+      void main() { vec2 p = vW.xz; float t = uTime; vec2 uv = vec2((vW.x + uR) / (2.0 * uR), (uR - vW.z) / (2.0 * uR));
+        float d = 64.0; if (uv.x > 0.0 && uv.x < 1.0 && uv.y > 0.0 && uv.y < 1.0) d = texture2D(uDist, uv).r * 63.75;
+        vec2 g = vec2(cos(p.x * 0.31 + t * 0.7) * 0.5 + cos(p.x * 0.9 + p.y * 1.3 - t * 1.3) * 0.35 + cos(p.x * 2.7 - p.y * 1.9 + t * 2.2) * 0.2,
+                      cos(p.y * 0.27 - t * 0.6) * 0.5 + cos(p.y * 0.8 - p.x * 1.4 + t * 1.1) * 0.35 + cos(p.y * 2.5 + p.x * 2.2 - t * 1.9) * 0.2);
+        vec3 n = normalize(vec3(g.x * 0.05, 1.0, g.y * 0.05)); vec3 v = normalize(cameraPosition - vW); float far = clamp(length(cameraPosition.xz - p) / 2500.0, 0.0, 1.0);
+        float fr = pow(1.0 - max(dot(n, v), 0.0), 3.0); vec3 base = mix(uShal, uDeep, smoothstep(3.0, 45.0, d)); vec3 col = mix(base, uSky, 0.1 + 0.65 * fr + 0.25 * far);
+        float sp = pow(max(dot(reflect(-uSun, n), v), 0.0), 160.0); col += vec3(1.0, 0.95, 0.85) * sp * 1.3;
+        float br = 0.5 + 0.5 * sin(p.x * 0.11 + sin(p.y * 0.07) * 3.0) * sin(p.y * 0.13 - p.x * 0.05 + t * 0.15);
+        float roll = smoothstep(0.82, 1.0, sin(d * 0.33 + t * 1.1)) * (1.0 - smoothstep(6.0, 30.0, d)) * (0.35 + 0.65 * br);
+        float wash = (1.0 - smoothstep(0.5, 4.5 + 1.5 * sin(t * 0.9 + p.x * 0.05), d)) * (0.6 + 0.4 * br);
+        float foam = clamp(max(wash, roll) * (0.75 + 0.25 * sin(p.x * 3.1 + p.y * 2.3)), 0.0, 1.0);
+        col = mix(col, vec3(0.94, 0.96, 0.96), foam * 0.92);
+        gl_FragColor = vec4(col, 0.95); #include <fog_fragment> }`.replace(/ #include/g, '\n#include').replace(/> }$/, '>\n}') });
+    OCEANMAT.uniforms.uDist.value = dt; OCEANMAT.userData.keep = 1; }
+  const FR = AER.farH.R, g = new THREE.PlaneGeometry(2 * FR, 2 * FR, 1, 1).rotateX(-Math.PI / 2);
+  const m = new THREE.Mesh(g, OCEANMAT); m.position.y = sea - ZB; m.renderOrder = 1; farGroup.add(m);
+}
 function addWater(bb) {
   for (const w of ponds) { if (w.bb.x1 < bb.x0 || w.bb.x0 > bb.x1 || w.bb.y1 < bb.y0 || w.bb.y0 > bb.y1) continue;
     const P = resample(w.poly.concat([w.poly[0]]), 2); const hs = P.map(p => height(p[0], p[1])).sort((a, b) => a - b); const lvl = hs[Math.floor(hs.length * 0.25)] - 0.12;
     const sh = new THREE.Shape(w.poly.map(p => new THREE.Vector2(p[0], p[1]))); const g = new THREE.ShapeGeometry(sh); g.rotateX(-Math.PI / 2);
-    const m = new THREE.Mesh(g, waterMaterial()); m.position.y = lvl - ZB; m.renderOrder = 2; holeGroup.add(m);
+    const oc = COURSES[S.course].ocean, seaPond = oc && lvl < (oc.level ?? 1.3) + 0.6; // the open sea is drawn by addOcean
+    if (!seaPond) { const m = new THREE.Mesh(g, waterMaterial()); m.position.y = lvl - ZB; m.renderOrder = 2; holeGroup.add(m); }
     // kelp beds floating on the sea (course option kelp): wherever the aerial shows the olive-brown kelp instead of blue water
     if (COURSES[S.course].kelp) { const pts = [], r = seeded(61), X0 = Math.max(w.bb.x0, bb.x0), X1 = Math.min(w.bb.x1, bb.x1), Y0 = Math.max(w.bb.y0, bb.y0), Y1 = Math.min(w.bb.y1, bb.y1);
       for (let y = Y0; y < Y1; y += 2.2) for (let x = X0; x < X1; x += 2.2) { const jx = x + (r() - 0.5) * 1.6, jy = y + (r() - 0.5) * 1.6, c = aerialColor(jx, jy); if (!c) continue;
         const lum = (c[0] + c[1] + c[2]) / 3; if (lum < 14 || lum > 75 || c[2] - c[0] > 22 || !pip(jx, jy, w.poly)) continue; pts.push([jx, jy]); }
       if (pts.length) { const km = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.88, depthWrite: false, fog: true }), im = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 7).rotateX(-Math.PI / 2), km, pts.length);
         const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), col = new THREE.Color();
-        pts.forEach(([x, y], i) => { const s = 1.3 + r() * 1.3; m4.compose(new THREE.Vector3(x, lvl - ZB + 0.05, -y), q.setFromAxisAngle(up, r() * 6.28), new THREE.Vector3(s * (0.8 + r() * 0.5), 1, s)); im.setMatrixAt(i, m4);
+        pts.forEach(([x, y], i) => { const s = 1.3 + r() * 1.3; m4.compose(new THREE.Vector3(x, (seaPond ? Math.max(lvl, (oc.level ?? 1.3)) : lvl) - ZB + 0.05, -y), q.setFromAxisAngle(up, r() * 6.28), new THREE.Vector3(s * (0.8 + r() * 0.5), 1, s)); im.setMatrixAt(i, m4);
           im.setColorAt(i, col.setRGB(0.3 + r() * 0.06, 0.28 + r() * 0.05, 0.13 + r() * 0.03)); });
         im.renderOrder = 3; im.frustumCulled = false; holeGroup.add(im); } } }
 }
@@ -15907,7 +15954,7 @@ function frame(now) {
     birdTick(now); cur.cloth.rotation.y = Math.atan2(S.wind[1], S.wind[0]) + Math.sin(now / 300) * 0.15; for (const t of FALLS) t.offset.y = (now / 700) % 1;
     const dcam = camera.position.distanceTo(ball.position); const bs = clamp(dcam / 14, 1, 9); ball.scale.set(bs, bs, bs); ballShadow.scale.set(bs, bs, bs);
     const sc = clamp(camera.position.distanceTo(cur.flag.position) / 45, 1, 14); cur.flag.scale.set(sc, sc, sc);
-    GTIME.value = now / 1000; if (WATERMAT) WATERMAT.uniforms.uTime.value = now / 1000; if (S.mode === 'aim' || S.mode === 'meter') updateGrass();
+    GTIME.value = now / 1000; if (WATERMAT) WATERMAT.uniforms.uTime.value = now / 1000; if (OCEANMAT) OCEANMAT.uniforms.uTime.value = now / 1000; if (S.mode === 'aim' || S.mode === 'meter') updateGrass();
     tickSlopes(dt); updateCamera(dt); positionLabels();
   }
   skyDome.position.copy(camera.position); T3U.value = S.mode === 'map' ? 1e6 : 137; T3C.value.copy(camera.position);
