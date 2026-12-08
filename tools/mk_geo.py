@@ -18,9 +18,9 @@ for f in holes:
     if mine(f) and f['ref'].isdigit() and len(f['p']) > 1: bd.setdefault(int(f['ref']), f)
 PAR = CARD['par']
 SI = CARD['si']
-assert sorted(bd) == list(range(1, 19)), sorted(bd)
+assert sorted(bd) == list(range(1, len(PAR) + 1)), sorted(bd)
 lines = [(mine(f), LineString(f['p'])) for f in holes if len(f['p']) > 1]
-bdlines = [LineString(bd[n]['p']) for n in range(1, 19)]
+bdlines = [LineString(bd[n]['p']) for n in range(1, len(PAR) + 1)]
 
 def nearest(geom):
     best = None
@@ -65,7 +65,7 @@ def poly_line(code, pts):
     return enc(code, ded)
 
 kept = {'G': [], 'B': [], 'F': [], 'R': [], 'T': [], 'P': [], 'K': [], 'W': [], 'A': []}
-for n in range(1, 19):
+for n in range(1, len(PAR) + 1):
     out.append(poly_line(f'H{n}/{PAR[n-1]}/{SI[n-1]}', bd[n]['p']))
 for f in F:
     k = f['k']

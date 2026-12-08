@@ -61,10 +61,10 @@ function vnoise(x, y) { const i = Math.floor(x), j = Math.floor(y), fx = x - i, 
 const COURSE_SECTIONS = [
   ['Los Angeles', ['an', 'lcf', 'cc', 'eat', 'mar', 'deb', 'ike', 'lv']],
   ['Ventura County & Santa Clarita', ['rc', 'tr', 'mpr', 'mpc', 'mpk', 'scv', 'scd', 'scm']],
-  ['Central Coast & Ojai', ['soule', 'sand', 'mb', 'pg']],
+  ['Central Coast & Ojai', ['soule', 'sand', 'mb', 'pg', 'dc']],
   ['Orange County', ['ch', 'mbl']],
   ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'cx', 'tps', 'tpn', 'stc', 'mad', 'rh']],
-  ['Monterey Peninsula', ['pb', 'spy']],
+  ['Monterey Bay', ['pb', 'spy', 'pt']],
   ['Northern California & Oregon', ['yd', 'nw', 'bd', 'pd', 'bt', 'sr']], ['Washington', ['cb', 'gs']],
   ['International', ['pv', 'bm', 'fuji', 'kw', 'jp', 'ta', 'bs'], 'intl']];
 // the overseas courses are an Easter egg: tap the menu title five times to show or hide them
@@ -374,6 +374,22 @@ const COURSES = {
       [447,  392,  369,  152,  326,  441,  130,  266,  365,  394,  388,  353,  177,  347,  366,  161,  478,  385],
       [335,  368,  369,  122,  326,  441,  130,  225,  323,  394,  354,  353,  177,  347,  286,  111,  440,  325]] },
     name: 'Yocha Dehe Golf Club', short: 'Yocha Dehe', place: 'Brooks, CA', by: 'Brad Bell (2008)', hazard: 'Penalty area', aerial: [-850, 900, -700, 950] },
+  dc: { trees3d: 1, hq: 1, mid: 1, waste: 1, haze: '#d0cfc6', treeStyle: { pine: 0, euc: 0, oak: 0.85, syc: 0.15, hMul: 1 },
+    tees: { names: ['Black', 'Bruiser', 'Blue', 'White', 'Gold'], def: 0, yards: [
+      [500, 438, 372, 164, 549, 206, 310, 500, 184],
+      [500, 417, 372, 144, 516, 180, 310, 500, 184],
+      [472, 417, 348, 144, 516, 180, 281, 477, 169],
+      [439, 393, 324, 121, 481, 134, 245, 452, 144],
+      [404, 370, 297, 91, 447, 111, 215, 430, 114]] },
+    name: 'Dairy Creek Golf Course', short: 'Dairy Creek', place: 'San Luis Obispo, CA', by: 'John Harbottle III · 9 holes', hazard: 'Penalty area', aerial: [-650, 650, -500, 500] },
+  pt: { trees3d: 1, hq: 1, mid: 1, haze: '#c8d2d8', treeStyle: { pine: 0.45, euc: 0.15, oak: 0.4, hMul: 1.15 },
+    tees: { names: ['Gold', 'Gold/White', 'White', 'White/Green', 'Green'], def: 0, yards: [
+      [458, 430, 222, 378, 190, 567, 347, 176, 492, 437, 390, 371, 532, 426, 142, 392, 372, 173],
+      [440, 430, 200, 378, 172, 510, 347, 176, 492, 437, 377, 371, 484, 382, 142, 367, 372, 145],
+      [440, 403, 200, 360, 172, 510, 335, 158, 471, 437, 377, 371, 484, 382, 120, 367, 361, 145],
+      [440, 382, 157, 360, 172, 490, 335, 158, 471, 437, 316, 343, 442, 330, 120, 355, 361, 145],
+      [440, 382, 157, 316, 158, 490, 325, 146, 407, 437, 316, 343, 442, 330, 94, 355, 352, 87]] },
+    name: 'Pasatiempo Golf Club', short: 'Pasatiempo', place: 'Santa Cruz, CA', by: 'Alister MacKenzie (1929)', hazard: 'Penalty area', aerial: [-650, 600, -1200, 1000] },
   pd: { trees3d: 1, hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c8d4dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 0.9, shore: 1 },
     tees: { names: ['Black', 'Green', 'Gold'], def: 0, yards: [
       [370, 368, 499, 463, 199, 316, 464, 400, 406, 206, 148, 529, 444, 145, 539, 338, 208, 591],
