@@ -358,7 +358,7 @@ const COURSES = {
       [523,  292,  124,  302,  128,  322,  462,  301,  351,  317,  457,  123,  352,  483,  95,  396,  295,  332],
       [488,  241,  83,  271,  124,  269,  401,  294,  299,  270,  420,  95,  322,  427,  83,  296,  265,  305]] },
     name: 'Spyglass Hill', place: 'Pebble Beach, CA', by: 'Robert Trent Jones Sr. (1966)', hazard: 'Penalty area', aerial: [-1000, 1000, -650, 650] },
-  pb: { seaZ: 2.5, trees3d: 1, hq: 1, mid: 1, noGold: 1, haze: '#c6d2dc', treeStyle: { pine: 0.6, euc: 0, oak: 0.4, hMul: 1.05, shore: 1 },
+  pb: { kelp: 1, seaZ: 2.5, trees3d: 1, hq: 1, mid: 1, noGold: 1, haze: '#c6d2dc', treeStyle: { pine: 0.6, euc: 0, oak: 0.4, hMul: 1.05, shore: 1 },
     tees: { names: ['Blue',  'Gold',  'White',  'Green',  'Red'], def: 0, yards: [
       [378,  509,  397,  333,  189,  498,  107,  416,  483,  444,  370,  202,  401,  559,  393,  400,  182,  541],
       [349,  491,  381,  308,  145,  490,  98,  388,  463,  428,  349,  187,  390,  545,  375,  378,  176,  531],
@@ -2088,7 +2088,16 @@ function addWater(bb) {
   for (const w of ponds) { if (w.bb.x1 < bb.x0 || w.bb.x0 > bb.x1 || w.bb.y1 < bb.y0 || w.bb.y0 > bb.y1) continue;
     const P = resample(w.poly.concat([w.poly[0]]), 2); const hs = P.map(p => height(p[0], p[1])).sort((a, b) => a - b); const lvl = hs[Math.floor(hs.length * 0.25)] - 0.12;
     const sh = new THREE.Shape(w.poly.map(p => new THREE.Vector2(p[0], p[1]))); const g = new THREE.ShapeGeometry(sh); g.rotateX(-Math.PI / 2);
-    const m = new THREE.Mesh(g, waterMaterial()); m.position.y = lvl - ZB; m.renderOrder = 2; holeGroup.add(m); }
+    const m = new THREE.Mesh(g, waterMaterial()); m.position.y = lvl - ZB; m.renderOrder = 2; holeGroup.add(m);
+    // kelp beds floating on the sea (course option kelp): wherever the aerial shows the olive-brown kelp instead of blue water
+    if (COURSES[S.course].kelp) { const pts = [], r = seeded(61), X0 = Math.max(w.bb.x0, bb.x0), X1 = Math.min(w.bb.x1, bb.x1), Y0 = Math.max(w.bb.y0, bb.y0), Y1 = Math.min(w.bb.y1, bb.y1);
+      for (let y = Y0; y < Y1; y += 2.2) for (let x = X0; x < X1; x += 2.2) { const jx = x + (r() - 0.5) * 1.6, jy = y + (r() - 0.5) * 1.6, c = aerialColor(jx, jy); if (!c) continue;
+        const lum = (c[0] + c[1] + c[2]) / 3; if (lum < 14 || lum > 75 || c[2] - c[0] > 22 || !pip(jx, jy, w.poly)) continue; pts.push([jx, jy]); }
+      if (pts.length) { const km = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.88, depthWrite: false, fog: true }), im = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 7).rotateX(-Math.PI / 2), km, pts.length);
+        const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), col = new THREE.Color();
+        pts.forEach(([x, y], i) => { const s = 1.3 + r() * 1.3; m4.compose(new THREE.Vector3(x, lvl - ZB + 0.05, -y), q.setFromAxisAngle(up, r() * 6.28), new THREE.Vector3(s * (0.8 + r() * 0.5), 1, s)); im.setMatrixAt(i, m4);
+          im.setColorAt(i, col.setRGB(0.3 + r() * 0.06, 0.28 + r() * 0.05, 0.13 + r() * 0.03)); });
+        im.renderOrder = 3; im.frustumCulled = false; holeGroup.add(im); } } }
 }
 function buildHole(hi, extra) {
   const hole = holes[hi];
