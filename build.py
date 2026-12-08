@@ -32,6 +32,8 @@ for f in sorted(os.listdir('assets')):
         off.append(['assets/' + f, os.path.getsize('assets/' + f)])
 for f in sorted(os.listdir('cards')):
     off.append(['cards/' + f, os.path.getsize('cards/' + f)])
+for f in sorted(os.listdir('heroes')) if os.path.isdir('heroes') else []:
+    off.append(['heroes/' + f, os.path.getsize('heroes/' + f)])
 off.append(['vendor/three.min.js', os.path.getsize('vendor/three.min.js')])
 g = g.replace("/* ---------------- courses ---------------- */", "/* ---------------- courses ---------------- */\nconst HOLE_META = " + json.dumps(meta, separators=(',', ':')) + ";\nconst OFFLINE_FILES = " + json.dumps(off, separators=(',', ':')) + ";")
 for name, three in [('index.html', 'vendor/three.min.js'), ('test.html', 'node_modules/three/build/three.min.js')]:
