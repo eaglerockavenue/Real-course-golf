@@ -350,7 +350,7 @@ const COURSES = {
       [319, 422, 121, 380, 116, 297, 60, 271, 250, 255, 247, 234, 101, 388, 291, 340, 119, 416]] },
     extras: { all: [{ type: 'building', c: [78, -347], w: 58, d: 37, h: 7 }, { type: 'building', c: [-262, -359], w: 40, d: 24, h: 5, low: 1 }, { type: 'building', c: [-325, -360], w: 34, d: 26, h: 5, low: 1 }] },
     name: 'Steele Canyon (Canyon/Ranch)', short: 'Steele Canyon', place: 'Jamul, CA', by: 'Gary Player (1991)', hazard: 'Penalty area', aerial: [-1250, 1300, -560, 560] },
-  spy: { trees3d: 1, hq: 1, mid: 1, noGold: 1, gorse: 1, haze: '#c6d2dc', treeStyle: { pine: 0.9, euc: 0, oak: 0.1, hMul: 1.15, shore: 1, shoreZone: [[[-1000, 650], [-560, 650], [-480, -80], [-1000, -80]]] },
+  spy: { seaZ: 2.5, trees3d: 1, hq: 1, mid: 1, noGold: 1, gorse: 1, haze: '#c6d2dc', treeStyle: { pine: 0.9, euc: 0, oak: 0.1, hMul: 1.15, shore: 1, shoreZone: [[[-1000, 650], [-560, 650], [-480, -80], [-1000, -80]]] },
     tees: { names: ['Blue',  'Gold',  'White',  'Green',  'Red'], def: 0, yards: [
       [597,  349,  171,  376,  203,  441,  545,  398,  430,  409,  562,  177,  459,  593,  132,  485,  324,  427],
       [565,  321,  147,  368,  173,  408,  520,  372,  414,  376,  530,  159,  429,  558,  122,  463,  316,  401],
@@ -358,7 +358,7 @@ const COURSES = {
       [523,  292,  124,  302,  128,  322,  462,  301,  351,  317,  457,  123,  352,  483,  95,  396,  295,  332],
       [488,  241,  83,  271,  124,  269,  401,  294,  299,  270,  420,  95,  322,  427,  83,  296,  265,  305]] },
     name: 'Spyglass Hill', place: 'Pebble Beach, CA', by: 'Robert Trent Jones Sr. (1966)', hazard: 'Penalty area', aerial: [-1000, 1000, -650, 650] },
-  pb: { trees3d: 1, hq: 1, mid: 1, noGold: 1, haze: '#c6d2dc', treeStyle: { pine: 0.6, euc: 0, oak: 0.4, hMul: 1.05, shore: 1 },
+  pb: { seaZ: 2.5, trees3d: 1, hq: 1, mid: 1, noGold: 1, haze: '#c6d2dc', treeStyle: { pine: 0.6, euc: 0, oak: 0.4, hMul: 1.05, shore: 1 },
     tees: { names: ['Blue',  'Gold',  'White',  'Green',  'Red'], def: 0, yards: [
       [378,  509,  397,  333,  189,  498,  107,  416,  483,  444,  370,  202,  401,  559,  393,  400,  182,  541],
       [349,  491,  381,  308,  145,  490,  98,  388,  463,  428,  349,  187,  390,  545,  375,  378,  176,  531],
@@ -1069,6 +1069,7 @@ function buildSurroundings() {
     k++; const jx = x + (hash(k, 7) - 0.5) * 6, jy = y + (hash(k, 8) - 0.5) * 6;
     if (pip(jx, jy, course)) { const sl = Math.hypot(height(jx + 4, jy) - height(jx - 4, jy), height(jx, jy + 4) - height(jx, jy - 4)) / 8;
       const sf = surfaceAt(jx, jy); if (sf !== 'native' && !(sf === 'rough' && sl > 0.22)) continue; let near = false; for (const h of holes) if (lineDist(jx, jy, h.line).d < (sf === 'native' ? 14 : 28)) { near = true; break; } if (near) continue; }
+    if (COURSES[S.course].seaZ != null && height(jx, jy) < COURSES[S.course].seaZ) continue; // kelp beds read as dark scrub in the aerial
     const c = aerialColor(jx, jy); if (!c) continue; const lum = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2];
     if (COURSES[S.course].forest && !pip(jx, jy, course)) { if (lum < 110 && c[1] >= c[0] && hash(k, 11) < 0.6) fz.push({ x: jx, y: jy, r: 4 + hash(k, 6) * 3, kind: 'oak', W: 8 + hash(k, 6) * 8, H: 7 + hash(k, 8) * 8, tint: [0.4 + hash(k, 12) * 0.12, 0.54 + hash(k, 13) * 0.12, 0.34], h1: 12 }); continue; }
     if (lum > (pip(jx, jy, course) ? 200 : 118) || (lum <= 118 && c[1] < c[0] * 0.92)) continue;
@@ -2670,12 +2671,15 @@ function eggTap() { const t = Date.now(); eggTap.n = t - (eggTap.t || 0) < 900 ?
   if (eggTap.n < 5) return; eggTap.n = 0; INTL = !INTL; lsSet('rcg_intl', INTL); buildRows();
   const h = $('mTitle'); h.textContent = INTL ? 'Passport unlocked' : 'West Coast Golf'; setTimeout(() => h.textContent = 'West Coast Golf', 1600); }
 function courseCard(k) { const C = COURSES[k]; return `<button class="ccard${S.mode !== 'menu' && k === S.course ? ' on' : ''}" data-c="${k}"><i style="background-image:url(cards/${k}.jpg)"></i><b>${C.short || C.name}</b><span>${C.place}</span></button>`; }
+let SECOPEN = lsGet('rcg_secopen', {});
 function buildRows() {
   const q = $('mSearch').value.trim().toLowerCase(), secs = menuSections();
   if (q) { const hits = secs.flatMap(([t, ks]) => ks.filter(k => { const C = COURSES[k]; return [C.name, C.short, C.place, C.by, t].join(' ').toLowerCase().includes(q); }));
     $('mRows').innerHTML = `<div class="mrow"><h3>Results<small>${hits.length}</small></h3>${hits.length ? `<div class="mgrid">${hits.map(courseCard).join('')}</div>` : '<p class="mnone">No courses match that.</p>'}</div>`; return; }
   const rows = [], fv = FAVS.filter(shown), rc = RECENT.filter(shown); if (fv.length) rows.push(['Favorites', fv]); if (rc.length) rows.push(['Recently played', rc.slice(0, 8)]);
-  $('mRows').innerHTML = rows.concat(secs).map(([t, ks]) => `<div class="mrow"><h3>${t}<small>${ks.length}</small></h3><div class="hrow">${ks.map(courseCard).join('')}</div></div>`).join('');
+  // region sections fold up (tap the heading); Favorites and Recently played start open, regions start folded, and the choice is remembered
+  const open = t => SECOPEN[t] != null ? SECOPEN[t] : (t === 'Favorites' || t === 'Recently played');
+  $('mRows').innerHTML = rows.concat(secs).map(([t, ks]) => `<div class="mrow${open(t) ? '' : ' shut'}"><h3 data-sec="${t}"><i class="chev"></i>${t}<small>${ks.length}</small></h3><div class="hrow">${ks.map(courseCard).join('')}</div></div>`).join('');
 }
 function buildMenu() {
   const inGame = S.mode !== 'menu', view = S.menuView || 'home';
@@ -2765,7 +2769,9 @@ $('doneMenu').onclick = () => { $('done').classList.remove('show'); S.menuCourse
 $('doneReplay').onclick = () => { $('done').classList.remove('show'); startHole(S.hi, { noFly: true }); };
 $('holeGrid').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; startHole(+b.dataset.h, { course: S.menuCourse }); };
 $('teeRow').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; S.tees[S.menuCourse] = +b.dataset.t; S.reload = S.menuCourse; save(); buildMenu(); };
-$('mRows').onclick = ev => { const b = ev.target.closest('button[data-c]'); if (b) openCourse(b.dataset.c); };
+$('mRows').onclick = ev => { const h = ev.target.closest('h3[data-sec]');
+  if (h) { const row = h.parentNode, nowOpen = row.classList.toggle('shut') === false; SECOPEN[h.dataset.sec] = nowOpen; lsSet('rcg_secopen', SECOPEN); return; }
+  const b = ev.target.closest('button[data-c]'); if (b) openCourse(b.dataset.c); };
 $('mSearch').addEventListener('input', buildRows);
 $('mTitle').addEventListener('click', eggTap);
 $('cBack').onclick = $('cBack2').onclick = openHome;

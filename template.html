@@ -109,7 +109,11 @@ body.hqcool #vig{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 60%
 .mpill{border:0;border-radius:999px;padding:8px 14px;font:700 13px/1 inherit;font-family:inherit;background:#e6dcc3;color:var(--ink)}
 #mSearch{display:block;width:calc(100% - 32px);border:0;border-radius:12px;padding:11px 14px;font:500 16px/1.2 inherit;font-family:inherit;background:#e9e0ca;color:var(--ink);margin-bottom:8px;outline:none;-webkit-appearance:none}
 .mrow{margin:12px 0 4px}
-.mrow h3{margin:0 16px 8px;font-size:15px;font-weight:800;display:flex;align-items:baseline;gap:8px}
+.mrow h3{margin:0 16px 8px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;padding:6px 0}
+.mrow h3 .chev{width:8px;height:8px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);margin:0 4px 3px 2px;transition:transform .2s;flex:none}
+.mrow.shut h3 .chev{transform:rotate(-45deg);margin-bottom:0}
+.mrow.shut .hrow{display:none}
+.mrow.shut{margin-bottom:2px}
 .mrow h3 small{font-size:12px;font-weight:650;color:#8a7f6a}
 .hrow{display:flex;gap:10px;overflow-x:auto;padding:0 16px 6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y}
 .hrow::-webkit-scrollbar{display:none}
