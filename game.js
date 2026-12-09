@@ -64,13 +64,13 @@ const COURSE_SECTIONS = [
   ['Central Coast & Ojai', ['soule', 'sand', 'mb', 'pg', 'dc']],
   ['Orange County', ['ch', 'mbl']],
   ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'cx', 'tps', 'tpn', 'stc', 'mad', 'rh']],
-  ['Monterey Bay', ['pb', 'spy', 'pt']],
-  ['Northern California & Oregon', ['yd', 'nw', 'bd', 'pd', 'bt', 'sr']], ['Washington', ['cb', 'gs']],
+  ['Northern California', ['pb', 'spy', 'pt', 'yd', 'nw']],
+  ['Oregon & Washington', ['bd', 'pd', 'bt', 'sr', 'cb', 'gs']],
   ['International', ['pv', 'bm', 'fuji', 'kw', 'jp', 'ta', 'bs'], 'intl']];
 // the overseas courses are an Easter egg: tap the menu title five times to show or hide them
 // a section is open when the player opened it, or by default when it holds the selected course
 // a hero snapshot for each region heading in the menu (rendered from the course, see heroes/)
-const SEC_HERO = { 'Los Angeles': 'la', 'Ventura County & Santa Clarita': 've', 'Central Coast & Ojai': 'cc', 'Orange County': 'oc', 'Inland Empire & San Diego': 'ie', 'Monterey Bay': 'mb', 'Northern California & Oregon': 'no', 'Washington': 'wa', 'International': 'in' };
+const SEC_HERO = { 'Los Angeles': 'la', 'Ventura County & Santa Clarita': 've', 'Central Coast & Ojai': 'cc', 'Orange County': 'oc', 'Inland Empire & San Diego': 'ie', 'Northern California': 'mb', 'Oregon & Washington': 'no', 'International': 'in' };
 const SEC_STATE = {}; const secOpen = (t, hasSel) => (t in SEC_STATE ? SEC_STATE[t] : hasSel);
 const COURSES = {
   rc: { trees3d: 1, treeFix: [{ at: [-111, 655], remove: 1 }], greenRelief: { med: 0.03, amp: 1, soft: [[432, -752, 0.15, 0.014], [-182, -36, 0.15, 0.014], [-45, 1105, 0.15, 0.014], [-442, 341, 0.15, 0.014]] }, falseFronts: [{ pin: [-182, -36], from: [-64, -222], top: 7, len: 8, drop: 0.45, w: 13 }], teeMarkers: 'roadrunner', flag: 0xf2f2ee, chaparral: 1, chapHills: 1, farTint: '#a69a90', hq: 1,
