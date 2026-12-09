@@ -2,7 +2,7 @@
 // The page (index.html) is network-first so updates arrive whenever there's signal; everything else is
 // served from the cache straight away and refreshed in the background when online.
 const CORE = 'rcg-core-v1', FILES = 'rcg-files-v1';
-const CORE_FILES = ['./', './index.html', './vendor/three.min.js', './manifest.webmanifest', './icon-192.png', './icon-512.png',
+const CORE_FILES = ['./', './index.html', './vendor/three.min.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './logo.svg',
   './assets/trees_atlas10.png', './assets/sky_fair.jpg', './assets/turf_detail.jpg', './assets/brush_noise.png'];
 
 self.addEventListener('install', e => {

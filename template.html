@@ -122,6 +122,7 @@ body.hqcool #vig{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 60%
 #mHome{padding:16px 0 18px}
 #mHome>*:not(#mRows){margin-left:16px;margin-right:16px}
 .mtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.mbrand{display:flex;align-items:center;gap:10px}.mbrand img{width:34px;height:34px;border-radius:9px;box-shadow:0 2px 6px rgba(80,50,20,.25);flex:none}
 .mpill{border:0;border-radius:999px;padding:8px 14px;font:700 13px/1 inherit;font-family:inherit;background:#e6dcc3;color:var(--ink)}
 #mSearch{display:block;width:calc(100% - 32px);border:0;border-radius:12px;padding:11px 14px;font:500 16px/1.2 inherit;font-family:inherit;background:#e9e0ca;color:var(--ink);margin-bottom:8px;outline:none;-webkit-appearance:none}
 .mrow{margin:12px 0 4px}
@@ -162,6 +163,7 @@ body.hqcool #vig{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 60%
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="West Coast Golf">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -212,7 +214,7 @@ body.hqcool #vig{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 60%
 
 <div class="overlay" id="menu"><div class="sheet msheet">
 <div id="mHome">
-  <div class="mtop"><h1 id="mTitle" style="cursor:default;-webkit-user-select:none;user-select:none;touch-action:manipulation">West Coast Golf</h1><button class="mpill" id="menuClose">Back to game</button></div>
+  <div class="mtop"><div class="mbrand"><img src="logo.svg" alt="" width="34" height="34"><h1 id="mTitle" style="cursor:default;-webkit-user-select:none;user-select:none;touch-action:manipulation">West Coast Golf</h1></div><button class="mpill" id="menuClose">Back to game</button></div>
   <input id="mSearch" type="search" placeholder="Search courses or towns" autocomplete="off" spellcheck="false">
   <button class="btn" id="resumeBtn" style="display:none;margin:4px 0 6px"></button>
   <div id="mRows"></div>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e4c4"/><stop offset="1" stop-color="#f6d7a6"/></linearGradient>
+<clipPath id="c"><rect width="512" height="512" rx="112"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+<rect width="512" height="512" fill="url(#bg)"/>
+<circle cx="256" cy="256" r="196" fill="#e0612f"/>
+<clipPath id="d"><circle cx="256" cy="256" r="196"/></clipPath>
+<g clip-path="url(#d)">
+<circle cx="256" cy="258" r="70" fill="#ffd27a"/>
+<path d="M40 300 L130 214 L178 250 L250 176 L330 248 L380 214 L480 300 Z" fill="#7a4a3a"/>
+<path d="M40 300 L130 214 L150 232 L120 300Z M250 176 L272 196 L240 300 L220 300Z" fill="#8f5a46"/>
+<rect x="40" y="296" width="440" height="200" fill="#2a6a88"/>
+<g stroke="#f3e4c4" stroke-width="12" fill="none" stroke-linecap="round"><path d="M90 340 q28 -22 56 0 t56 0 t56 0 t56 0 t56 0 t56 0"/><path d="M90 390 q28 -22 56 0 t56 0 t56 0 t56 0 t56 0 t56 0" opacity=".6"/></g>
+</g>
+<line x1="352" y1="300" x2="352" y2="126" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+<path d="M358 128 L430 152 L358 176 Z" fill="#fff"/>
+</g>
+</svg>
