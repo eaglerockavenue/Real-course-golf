@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>West Coast Golf</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="description" content="Play real West Coast golf courses on your phone, from Pebble Beach to Angeles National.">
+<meta property="og:title" content="West Coast Golf"><meta property="og:description" content="Play real courses, from Pebble Beach to Angeles National."><meta property="og:image" content="thumb.jpg">
 <style>
 :root{--ink:#1f1c16;--panel:rgba(28,25,19,.72);--sand:#efe3c4;--accent:#e0612f;--sage:#9cab58;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -36,6 +39,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#d9d3c4;font-family:-a
 #meter{position:relative;height:34px;border-radius:12px;background:rgba(20,18,13,.75);overflow:hidden;border:1px solid rgba(255,255,255,.18)}
 #meterFill{position:absolute;top:0;bottom:0;left:12%;width:0;background:linear-gradient(90deg,#e8b54a,#e0612f)}
 #meterZone{position:absolute;top:0;bottom:0;left:calc(12.28% - 2px);width:4px;background:#fff;box-shadow:0 0 6px #fff}
+#meterZone.easy{left:calc(12.28% - 7px);width:14px;background:rgba(255,255,255,.85);border-radius:3px}
 #meterMark{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1px;background:#fff;left:12.28%}
 #meterPow{position:absolute;top:0;bottom:0;width:2px;background:#ffe6a0;display:none}
 .tick{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.25)}
@@ -54,6 +58,18 @@ html,body{margin:0;height:100%;overflow:hidden;background:#d9d3c4;font-family:-a
 .sheet p.lead{margin:6px 0 14px;font-size:14px;line-height:1.45;color:#5a5245}
 .btn{border:0;border-radius:14px;padding:14px 16px;font-size:16px;font-weight:750;background:var(--accent);color:#fff;width:100%}
 .btn.alt{background:#e6dcc3;color:var(--ink)}
+.htsheet{max-width:380px;padding:16px 16px 14px}
+.htp{display:none}.htp.on{display:block}
+.htp h2{margin:12px 0 6px}.htp p{margin:0 0 8px;font-size:15px;line-height:1.45;color:#4d463a}
+.htart{height:112px;border-radius:14px;background:linear-gradient(#7fae5c,#4a7d34);display:flex;align-items:center;justify-content:center;padding:10px}
+.htart svg{width:100%;height:100%}
+.htmeter{position:relative;width:100%;height:30px;border-radius:10px;background:rgba(20,18,13,.75);border:1px solid rgba(255,255,255,.25)}
+.htmeter .hz{position:absolute;top:0;bottom:0;left:12%;width:4px;background:#fff;box-shadow:0 0 6px #fff}
+.htmeter .hm{position:absolute;top:-4px;bottom:-4px;left:12%;width:3px;margin-left:16px;background:#ffe48a;border-radius:2px;animation:htm 2.4s ease-in-out infinite}
+@keyframes htm{0%{left:0%}45%{left:84%}55%{left:84%}100%{left:0%}}
+.htmeter b{position:absolute;top:38px;font-size:12px;color:#fff;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.htdots{display:flex;gap:6px;justify-content:center;margin:6px 0 12px}.htdots i{width:7px;height:7px;border-radius:50%;background:#d6cbb0}.htdots i.on{background:var(--accent)}
+.mhow .tour{display:inline-block;margin:4px 0 2px;color:var(--accent);font-weight:700;text-decoration:underline;cursor:pointer}
 #holeGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0 4px}
 #holeGrid button{position:relative;border:0;border-radius:12px;background:#e6dcc3;color:var(--ink);padding:8px 2px;display:flex;flex-direction:column;align-items:center}
 #holeGrid b{font-size:18px}
@@ -181,6 +197,18 @@ body.hqcool #vig{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 60%
 <div id="flyCard"></div>
 <div id="readBox"></div>
 <div id="loading">Building the hole…</div>
+<div class="overlay" id="howto"><div class="sheet htsheet">
+  <div class="htpages">
+    <div class="htp"><div class="htart"><svg viewBox="0 0 200 92"><path d="M30 80 Q100 -8 170 52" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 6"/><circle cx="170" cy="56" r="9" fill="none" stroke="#fff" stroke-width="3"/><circle cx="30" cy="80" r="5" fill="#fff"/><path d="M60 40 h-26 m8 -7 l-8 7 8 7 M140 40 h26 m-8 -7 l8 7 -8 7" stroke="#ffe48a" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></div>
+      <h2>Aim</h2><p>Drag left or right on the course to aim. The dashed arc shows where a full, straight shot lands, and the ring marks the spot.</p><p>The club is picked for you. Use the arrows to change it, and <b>Map</b> to see the hole from above and tap where you want to go.</p></div>
+    <div class="htp"><div class="htart"><div class="htmeter"><i class="hz"></i><i class="hm"></i><b style="left:10%">2. Tap on the line</b><b style="left:62%">1. Tap for power</b></div></div>
+      <h2>Swing</h2><p>Tap <b>Swing</b>. The bar fills: tap again to set how hard you hit it. The marker then runs back: tap when it reaches the white line.</p><p>Tap early and the ball fades right. Tap late and it draws left. Even a perfect swing wanders a little.</p></div>
+    <div class="htp"><div class="htart"><svg viewBox="0 0 200 92"><ellipse cx="100" cy="52" rx="86" ry="34" fill="#4f8a3a"/><g stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"><path d="M50 40 l18 6 m-6 -6 l6 6 -6 4"/><path d="M90 30 l18 6 m-6 -6 l6 6 -6 4"/><path d="M120 58 l18 6 m-6 -6 l6 6 -6 4"/><path d="M70 64 l18 6 m-6 -6 l6 6 -6 4"/></g><line x1="150" y1="44" x2="150" y2="10" stroke="#fff" stroke-width="2.5"/><path d="M150 10 l18 6 -18 6z" fill="#e35d3a"/><circle cx="40" cy="58" r="4" fill="#fff"/></svg></div>
+      <h2>Putt</h2><p>On the green the arrows show which way it breaks. Aim a little uphill of the cup and putt with the same two taps.</p><p>Watch for sloped lies off the green, too: the distance box tells you when the ball is above or below your feet.</p></div>
+  </div>
+  <div class="htdots"><i></i><i></i><i></i></div>
+  <div class="row2"><button class="btn alt" id="htSkip">Skip</button><button class="btn" id="htNext">Next</button></div>
+</div></div>
 
 <div class="overlay" id="menu"><div class="sheet msheet">
 <div id="mHome">
@@ -192,12 +220,13 @@ body.hqcool #vig{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 60%
     <button class="btn alt" id="soundBtn">Sound: on</button><button class="btn alt" id="redoOpt">Redo: off</button>
     <button class="btn alt" id="bagBtn">My bag</button>
   </div>
+  <button class="btn alt" id="easyBtn" style="width:calc(100% - 32px);margin:8px 16px 0">Easy mode: off</button>
   <button class="btn alt" id="offlineBtn" style="display:none;width:calc(100% - 32px);margin-top:8px">Checking offline files…</button>
   <details class="mhow"><summary>How to play</summary><ol class="how">
     <li>Drag left or right to aim. The dashed arc shows a full, straight shot with no wind.</li>
     <li>Tap <b>Swing</b>, tap again to set power, then tap when the marker returns to the white line. Early fades right, late draws left.</li>
     <li><b>Map</b> gives an overhead view; tap a spot to aim there. <b>Redo</b> replays the last shot, handy for scouting.</li>
-  </ol></details>
+  </ol><a class="tour" id="tourBtn">Show the quick tour</a></details>
   <p class="src">Course layouts © OpenStreetMap contributors (ODbL). Ground and mountain imagery: USDA NAIP aerial photography (public domain); Fuji Classic imagery from the Geospatial Information Authority of Japan (GSI), with holes traced by hand from the aerial and published hole maps, so treat its greens and bunkers as approximate. Elevation: USGS 3DEP via AWS Terrain Tiles. Trees are placed from the aerial photos. Green contours are approximated from roughly 10 m elevation data, so read the breaks loosely.</p>
 </div>
 <div id="mCourse" style="display:none">

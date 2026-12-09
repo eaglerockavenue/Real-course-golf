@@ -452,9 +452,17 @@ function teeLine(h, key) {
   const rest = []; let acc = 0; for (let i = 1; i < line.length; i++) { acc += dist2(line[i - 1], line[i]); if (acc > s + 5) rest.push(line[i]); }
   if (!rest.length) rest.push(line[line.length - 1]); return [best ? best.slice(0, 2) : [p[0], p[1]], ...rest];
 }
+// course text data lives in data/geo_K.txt and data/elev_K.txt and is fetched the first time a course is opened
+const TXT = {};
+async function getTxt(name) {
+  if (TXT[name]) return TXT[name];
+  for (let i = 0; i < 3; i++) { try { const r = await fetch(`data/${name}.txt`); if (r.ok) return (TXT[name] = await r.text()); } catch (e) { } await new Promise(res => setTimeout(res, 600 * (i + 1))); }
+  throw new Error('Could not load ' + name);
+}
+const courseTxt = key => Promise.all([getTxt('geo_' + key), getTxt('elev_' + (COURSES[key].src || key))]);
 function buildFeatures(key) {
-  D = parseGeo(document.getElementById('geo_' + key).textContent);
-  E = parseElev(document.getElementById('elev_' + (COURSES[key].src || key)).textContent);
+  D = parseGeo(TXT['geo_' + key]);
+  E = parseElev(TXT['elev_' + (COURSES[key].src || key)]);
   greens = D.greens.map(poly => {
     const c = centroid(poly); let fit = E.fits[0], bd = 1e9; for (const f of E.fits) { const d = Math.hypot(f[0] - c[0], f[1] - c[1]); if (d < bd) { bd = d; fit = f; } }
     const rad = Math.max(...poly.map(p => dist2(p, c)));
@@ -2247,6 +2255,7 @@ async function loadCourse(key, force) {
   if (S.course === key && AER && !force && S.seasonSig === sig) return;
   applySeason(key); S.seasonSig = sig;
   $('loading').textContent = `Loading ${COURSES[key].name}…`; $('loading').classList.add('show');
+  await courseTxt(key);
   S.course = key; prepHills(key); buildFeatures(key);
   applyFog(key);
   setSky(key); setLight(key);
@@ -2484,7 +2493,7 @@ async function startHole(hi, opts = {}) {
     const r = seeded(hi * 7919 + 3 + S.course.length * 131 + S.course.charCodeAt(0)); const mph = 2 + Math.round(r() * 11); const dirFrom = (230 + r() * 90) * Math.PI / 180; // mostly westerly afternoon breeze
     S.windMph = mph; const ms = mph / 2.237; S.wind = [-Math.sin(dirFrom) * ms, -Math.cos(dirFrom) * ms];
     $('loading').classList.remove('show'); $('menu').classList.remove('show');
-    prepShot(); updateHUD();
+    prepShot(); updateHUD(); maybeHowto();
     if (!opts.noFly) flyover(); else S.mode = 'aim';
     saveRound();
   }, 30);
@@ -2529,7 +2538,7 @@ function shotParams(power, acc) {
   if (S.lie === 'rough') { carry *= 0.97 + Math.random() * 0.05; }
   if (S.lie === 'bunker' && !club.wedge) laAdj = -3;
   // uneven lies: ball above the feet draws, below the feet fades; uphill adds loft and pulls, downhill takes loft off and pushes
-  { const SL = lieSlope(); const k = club.chip ? 0.4 : 1; side -= SL.r * 10 * k; laAdj += Math.atan(SL.f) * 57.3 * 0.85 * k; yawErr -= SL.f * 0.03 * k; }
+  { const SL = lieSlope(); const k = (club.chip ? 0.4 : 1) * (easyOn() ? 0.5 : 1); side -= SL.r * 10 * k; laAdj += Math.atan(SL.f) * 57.3 * 0.85 * k; yawErr -= SL.f * 0.03 * k; }
   const sh = shapeOn(); const lieSpin = S.lie === 'rough' || S.lie === 'native' ? 0.45 : 1;
   if (sh === SHAPES.straight) { const V = speedFor(club, Math.max(4, carry)); return { putt: false, V, yaw: S.yaw + yawErr, side, club: ci, laAdj, lieSpin }; }
   const la = sh.laMul ? club.la * sh.laMul : club.la + (sh.la || 0), kl = club.kl * (sh.kl || 1);
@@ -2576,7 +2585,7 @@ function meterTap() {
 function meterTick(dt) {
   const m = S.meter; if (!m) return;
   if (m.phase === 'up') { m.pos += dt / 1.05; if (m.pos >= 1) { m.pos = 1; m.power = 1; m.phase = 'down'; $('swingBtn').textContent = 'Tap on the line'; } }
-  else if (m.phase === 'down') { m.pos -= dt * 1.25; if (m.pos <= ACC_MIN) { m.pos = ACC_MIN; m.phase = 'done'; fire(m.power, ACC_MIN); } }
+  else if (m.phase === 'down') { m.pos -= dt * (easyOn() ? 0.95 : 1.25); if (m.pos <= ACC_MIN) { m.pos = ACC_MIN; m.phase = 'done'; fire(m.power, ACC_MIN); } }
   updateMeter();
 }
 function updateMeter() {
@@ -2590,14 +2599,14 @@ function updateMeter() {
 function fire(power, accPos) {
   if (S.mode !== 'meter') return;
   // accuracy: 0 is perfect; positive = early (fade/slice right), negative = late (draw/hook left)
-  const perfect = 0.022; let acc = 0; let label = 'Perfect';
-  if (Math.abs(accPos) > perfect) { acc = clamp(accPos / 0.11, -1, 1); const a = Math.abs(acc); label = acc > 0 ? (a < .35 ? 'Slight fade' : a < .7 ? 'Fade' : 'Slice') : (a < .35 ? 'Slight draw' : a < .7 ? 'Draw' : 'Hook'); if (accPos <= ACC_MIN) label = 'Snap hook'; }
+  const EZ = easyOn(), perfect = EZ ? 0.045 : 0.022; let acc = 0; let label = 'Perfect';
+  if (Math.abs(accPos) > perfect) { acc = clamp((accPos - Math.sign(accPos) * (EZ ? 0.023 : 0)) / (EZ ? 0.2 : 0.11), -1, 1); const a = Math.abs(acc); label = acc > 0 ? (a < .35 ? 'Slight fade' : a < .7 ? 'Fade' : 'Slice') : (a < .35 ? 'Slight draw' : a < .7 ? 'Draw' : 'Hook'); if (accPos <= ACC_MIN) label = 'Snap hook'; }
   const putt = S.club === PUTTER;
   if (putt) label = Math.abs(acc) < 0.12 ? 'Pure stroke' : acc > 0 ? 'Pushed' : 'Pulled';
   const accEff = Math.abs(acc) < 0.12 ? 0 : acc;
   const prm = shotParams(power, accEff);
   // nobody hits it dead straight every time: a little scatter even on a perfect swing, more from the rough, native and sand
-  { const gs = () => (Math.random() + Math.random() + Math.random() - 1.5) * 2, lm = { rough: 1.3, native: 1.6, bunker: 1.5 }[S.lie] || 1;
+  { const gs = () => (Math.random() + Math.random() + Math.random() - 1.5) * 2, lm = ({ rough: 1.3, native: 1.6, bunker: 1.5 }[S.lie] || 1) * (easyOn() ? 0.5 : 1);
     if (putt) { prm.yaw += gs() * 0.004; prm.V *= 1 + gs() * 0.015; }
     else { const cf = CLUBS[S.club].chip ? 0.25 : Math.min(1, CLUBS[S.club].carry / 225); prm.yaw += gs() * (0.005 + 0.011 * cf) * lm; prm.side = (prm.side || 0) + gs() * (0.2 + 0.5 * cf) * lm; prm.V *= 1 + gs() * 0.012 * lm; } }
   if (S.club === CHIP) toast(`${Math.round(power * S.chipRange)} yd chip · ${label}`, 1400);
@@ -2892,6 +2901,23 @@ $('resumeBtn').onclick = () => { const sv = readRound(); if (!sv) return; $('men
 $('menuClose').onclick = () => { $('menu').classList.remove('show'); };
 function bagRender() { $('bagList').innerHTML = CLUBS.slice(0, CHIP).map((c, i) => `<div class="bagRow"><span>${c.n}</span><button data-i="${i}" data-d="-5">−5</button><button data-i="${i}" data-d="-1">−</button><b>${c.carry}</b><button data-i="${i}" data-d="1">+</button><button data-i="${i}" data-d="5">+5</button></div>`).join(''); }
 $('bagBtn').onclick = () => { bagRender(); $('bag').classList.add('show'); };
+// quick tour: three cards the first time a hole opens, and again from the menu
+let HT = 0;
+function showHowto(p) { HT = p; document.querySelectorAll('#howto .htp').forEach((e, i) => e.classList.toggle('on', i === p)); document.querySelectorAll('#howto .htdots i').forEach((e, i) => e.classList.toggle('on', i === p));
+  $('htNext').textContent = p === 2 ? 'Play' : 'Next'; $('htSkip').style.display = p === 2 ? 'none' : ''; $('howto').classList.add('show'); }
+function closeHowto() { $('howto').classList.remove('show'); try { localStorage.setItem('rcg_howto', '1'); } catch (e) { } homeHint(); }
+// once, on a phone browser that is not already running it full screen (and not inside another app's frame): how to add it to the home screen
+function homeHint() {
+  let done = '1'; try { done = localStorage.getItem('rcg_homehint'); } catch (e) { }
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone, framed = window.top !== window.self, ios = /iPhone|iPad|iPod/.test(navigator.userAgent), android = /Android/.test(navigator.userAgent);
+  if (done || standalone || framed || !(ios || android)) return;
+  try { localStorage.setItem('rcg_homehint', '1'); } catch (e) { }
+  setTimeout(() => toast(ios ? 'Tip: tap Share, then Add to Home Screen, to play full screen like an app' : 'Tip: open the browser menu and tap Add to Home screen to play full screen', 5200), 900);
+}
+$('htNext').onclick = () => { if (HT < 2) showHowto(HT + 1); else closeHowto(); };
+$('htSkip').onclick = closeHowto;
+$('tourBtn').onclick = () => { $('menu').classList.remove('show'); showHowto(0); };
+function maybeHowto() { let seen = '1'; try { seen = localStorage.getItem('rcg_howto'); } catch (e) { } if (!seen && !/test\.html$/.test(location.pathname) && !window.NOHOWTO) setTimeout(() => showHowto(0), 600); }
 $('bagList').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const c = CLUBS[+b.dataset.i]; c.carry = clamp(c.carry + +b.dataset.d, 20, 400); bagSave(); bagRender(); };
 $('bagReset').onclick = () => { CLUBS.slice(0, CHIP).forEach((c, i) => c.carry = BAG_DEF[i]); bagSave(); bagRender(); };
 $('bagClose').onclick = () => { $('bag').classList.remove('show'); try { updateHUD(); } catch (e) { } };
@@ -2913,7 +2939,12 @@ $('sndBtn').onclick = () => { const t = performance.now(); sndTaps = sndTaps.fil
 showSound();
 // Redo (mulligan) is hidden unless switched on in the menu
 function redoOn() { try { return localStorage.getItem('rcg_redo') === '1'; } catch (e) { return false; } }
+// easy mode: a wider sweet spot, a slower return on the meter, half the scatter and half the sidehill effect
+const easyOn = () => { try { return localStorage.getItem('rcg_easy') === '1'; } catch (e) { return false; } };
+function showEasy() { $('easyBtn').textContent = `Easy mode: ${easyOn() ? 'on' : 'off'}`; $('meterZone').classList.toggle('easy', easyOn()); }
+$('easyBtn').onclick = () => { try { localStorage.setItem('rcg_easy', easyOn() ? '0' : '1'); } catch (e) { } showEasy(); toast(easyOn() ? 'Easy mode on: bigger sweet spot, straighter shots' : 'Easy mode off', 1800); };
 function showRedo() { $('mullBtn').style.display = redoOn() ? '' : 'none'; $('sndBtn').style.display = redoOn() ? 'none' : ''; $('redoOpt').textContent = `Redo: ${redoOn() ? 'on' : 'off'}`; }
+showEasy();
 $('redoOpt').onclick = () => { try { localStorage.setItem('rcg_redo', redoOn() ? '0' : '1'); } catch (e) { } showRedo(); }; showRedo();
 document.addEventListener('pointerdown', () => { if (SND.on && !SND.ctx) { actx(); ambience(true); } }, { once: true });
 

@@ -2,13 +2,18 @@ import json, math
 t = open('template.html').read(); g = open('game.js').read()
 data = []; meta = {}
 import os
+# course map and elevation text ships as data/*.txt, fetched when a course is picked (keeps index.html small)
+os.makedirs('data', exist_ok=True)
+def ship(name):
+    s = open(name).read().strip()
+    if not os.path.exists('data/' + name) or open('data/' + name).read() != s: open('data/' + name, 'w').write(s)
+    return s
 for k in ['sc', 'mp']:
-    elev = open(f'elev_{k}.txt').read().strip(); data.append(f'<script type="text/plain" id="elev_{k}">\n{elev}\n</script>')
+    ship(f'elev_{k}.txt')
 for k in ['rc', 'an', 'scv', 'scd', 'scm', 'mpr', 'mpc', 'mpk', 'lv', 'tr', 'av', 'bm', 'pv', 'ike', 'lcf', 'cc', 'mad', 'soule', 'sand', 'oak', 'deb', 'mar', 'eat', 'fuji', 'nw', 'bd', 'gc', 'ch', 'jp', 'kw', 'bt', 'pd', 'cb', 'gs', 'pg', 'mb', 'mbl', 'rh', 'sr', 'cx', 'ta', 'bs', 'tps', 'tpn', 'stc', 'spy', 'pb', 'yd', 'dc', 'pt']:
-    geo = open(f'geo_{k}.txt').read().strip()
-    data.append(f'<script type="text/plain" id="geo_{k}">\n{geo}\n</script>')
+    geo = ship(f'geo_{k}.txt')
     if os.path.exists(f'elev_{k}.txt') and k != 'sc' and not k.startswith('sc') and k != 'mp':
-        elev = open(f'elev_{k}.txt').read().strip(); data.append(f'<script type="text/plain" id="elev_{k}">\n{elev}\n</script>')
+        ship(f'elev_{k}.txt')
     holes = []
     for line in geo.split('\n'):
         if line[0] != 'H': continue
@@ -34,6 +39,8 @@ for f in sorted(os.listdir('cards')):
     off.append(['cards/' + f, os.path.getsize('cards/' + f)])
 for f in sorted(os.listdir('heroes')) if os.path.isdir('heroes') else []:
     off.append(['heroes/' + f, os.path.getsize('heroes/' + f)])
+for f in sorted(os.listdir('data')):
+    off.append(['data/' + f, os.path.getsize('data/' + f)])
 off.append(['vendor/three.min.js', os.path.getsize('vendor/three.min.js')])
 g = g.replace("/* ---------------- courses ---------------- */", "/* ---------------- courses ---------------- */\nconst HOLE_META = " + json.dumps(meta, separators=(',', ':')) + ";\nconst OFFLINE_FILES = " + json.dumps(off, separators=(',', ':')) + ";")
 for name, three in [('index.html', 'vendor/three.min.js'), ('test.html', 'node_modules/three/build/three.min.js')]:
