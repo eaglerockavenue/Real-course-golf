@@ -2494,7 +2494,7 @@ async function startHole(hi, opts = {}) {
     S.windMph = mph; const ms = mph / 2.237; S.wind = [-Math.sin(dirFrom) * ms, -Math.cos(dirFrom) * ms];
     $('loading').classList.remove('show'); $('menu').classList.remove('show');
     prepShot(); updateHUD(); maybeHowto();
-    if (!opts.noFly) flyover(); else S.mode = 'aim';
+    if (!opts.noFly) flyover(); else { S.mode = 'aim'; camInit = false; } // straight to the tee view, no glide across the course
     saveRound();
   }, 30);
 }
@@ -2671,8 +2671,11 @@ function aimCam(target) {
     const fovV = camera.fov * Math.PI / 180, p0 = Math.atan2(lz - cz, run0), pT = Math.atan2(tz - cz, run);
     if (pT < p0 - fovV * 0.3) lzz = cz + Math.tan(Math.max(pT + fovV * 0.3, -1.2)) * run0;
     else if (pT > p0 + fovV * 0.32) lzz = cz + Math.tan(Math.min(pT - fovV * 0.32, 1.0)) * run0;
-    // overlook camera: never tip so far down that the ball drops behind the shot controls
-    if (ovl) { const pb = Math.atan2(height(b[0], b[1]) - cz, back), pc = Math.atan2(lzz - cz, run0); if (pc < pb + fovV * 0.2) lzz = cz + Math.tan(pb + fovV * 0.2) * run0; }
+    // overlook camera: never tip so far down that the ball rides up the screen
+    const pb = Math.atan2(height(b[0], b[1]) - cz, back);
+    if (ovl) { const pc = Math.atan2(lzz - cz, run0); if (pc < pb + fovV * 0.2) lzz = cz + Math.tan(pb + fovV * 0.2) * run0; }
+    // and never look so far up that the ball sinks behind the shot controls: keep it in the top ~72% of the screen
+    { const offMax = Math.atan(0.44 * Math.tan(fovV / 2)), pc = Math.atan2(lzz - cz, run0); if (pc > pb + offMax) lzz = cz + Math.tan(pb + offMax) * run0; }
   }
   target.pos.copy(V3(cx, cy, cz)); target.look.copy(V3(look[0], look[1], lzz));
 }
@@ -2943,6 +2946,12 @@ function redoOn() { try { return localStorage.getItem('rcg_redo') === '1'; } cat
 const easyOn = () => { try { return localStorage.getItem('rcg_easy') === '1'; } catch (e) { return false; } };
 function showEasy() { $('easyBtn').textContent = `Easy mode: ${easyOn() ? 'on' : 'off'}`; $('meterZone').classList.toggle('easy', easyOn()); }
 $('easyBtn').onclick = () => { try { localStorage.setItem('rcg_easy', easyOn() ? '0' : '1'); } catch (e) { } showEasy(); toast(easyOn() ? 'Easy mode on: bigger sweet spot, straighter shots' : 'Easy mode off', 1800); };
+// clean view: fold the side buttons and the shot-shape row away so the hole fills the screen
+const CHEV_UP = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg>', CHEV_DN = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>';
+function showClean() { const on = document.body.classList.contains('clean'); $('cleanBtn').innerHTML = on ? CHEV_DN + 'More' : CHEV_UP + 'Hide'; $('cleanBtn').setAttribute('aria-label', on ? 'Show buttons' : 'Hide buttons'); }
+try { if (localStorage.getItem('rcg_clean') === '1') document.body.classList.add('clean'); } catch (e) { }
+$('cleanBtn').onclick = () => { const on = document.body.classList.toggle('clean'); try { localStorage.setItem('rcg_clean', on ? '1' : '0'); } catch (e) { } showClean(); };
+showClean();
 function showRedo() { $('mullBtn').style.display = redoOn() ? '' : 'none'; $('sndBtn').style.display = redoOn() ? 'none' : ''; $('redoOpt').textContent = `Redo: ${redoOn() ? 'on' : 'off'}`; }
 showEasy();
 $('redoOpt').onclick = () => { try { localStorage.setItem('rcg_redo', redoOn() ? '0' : '1'); } catch (e) { } showRedo(); }; showRedo();
@@ -2985,7 +2994,7 @@ function positionLabels() {
   const el = $('pinLabel'); if (!cur || S.mode === 'fly' || S.mode === 'map') { el.style.display = 'none'; return; }
   const v = cur.flag.position.clone(); v.y += 2.4 * cur.flag.scale.y; v.project(camera);
   if (v.z > 1 || Math.abs(v.x) > 1.1 || Math.abs(v.y) > 1.1) { el.style.display = 'none'; return; }
-  el.style.display = 'block'; el.style.left = ((v.x + 1) / 2 * window.innerWidth) + 'px'; el.style.top = ((1 - v.y) / 2 * window.innerHeight) + 'px';
+  el.style.display = 'block'; const W = window.innerWidth, hw = (el.offsetWidth || 50) / 2, rgt = document.body.classList.contains('clean') ? 70 : 72; el.style.left = clamp((v.x + 1) / 2 * W, 8 + hw, W - rgt - hw) + 'px'; el.style.top = ((1 - v.y) / 2 * window.innerHeight) + 'px';
   const d = distToPin(); el.textContent = (S.lie === 'green' || S.club === PUTTER) ? `${feet(d)} ft` : `${yds(d)} y`;
 }
 buildMenu(); $('menu').classList.add('show');

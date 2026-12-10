@@ -28,6 +28,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#d9d3c4;font-family:-a
 .ib{width:48px;height:48px;border-radius:14px;border:0;background:var(--panel);color:#fff;font-size:11px;font-weight:650;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .ib svg{width:20px;height:20px}
 .ib.on{background:var(--accent)}
+body.clean #side .ib:not(#cleanBtn){display:none!important}
+body.clean #shapeRow{display:none!important}
+body.clean #cleanBtn{opacity:.75}
 #bottom{position:fixed;left:0;right:0;bottom:calc(var(--bot) + 10px);padding:0 10px;display:flex;flex-direction:column;gap:8px}
 #clubRow{display:flex;align-items:stretch;gap:6px}
 #shapeRow{display:flex;align-self:center;gap:2px;padding:3px;border-radius:12px;background:var(--panel)}
@@ -175,6 +178,7 @@ body.hqcool #vig{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 60%
   </div>
   <div id="dist" class="panel"></div>
   <div id="side">
+    <button class="ib" id="cleanBtn" aria-label="Hide buttons"></button>
     <button class="ib" id="mapBtn" aria-label="Overhead map"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Map</button>
     <button class="ib" id="aimPin" aria-label="Reset aim"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="#fff"/></svg>Aim</button>
     <button class="ib" id="flyBtn" aria-label="Flyover"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M2 16l20-8-6 12-3-6z"/></svg>Fly</button>
