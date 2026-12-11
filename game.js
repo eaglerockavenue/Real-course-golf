@@ -434,7 +434,7 @@ const COURSES = {
     tees: { names: ['Black'], def: 0, yards: [[382, 410, 176, 376, 511, 348, 149, 538, 397, 355, 213, 453, 195, 553, 383, 463, 618, 467]] },
     extras: { all: [{ type: 'lodge', parts: [[663, -317, 58, 26, 6, 0], [646, -361, 22, 22, 5, 0]] }] },
     name: "Jack's Point", place: 'Queenstown, NZ', by: 'John Darby (2007)', hazard: 'Penalty area', aerial: [-760, 760, -940, 940] },
-  kw: { trees3d: 1, hq: 1, hqLook: 'forest', mid: 1, haze: '#c6d2de', turf: ['rgba(80,128,58,0.68)', 'rgba(196,212,176,1)'], greenTint: 'rgba(110,156,74,0.45)', fairTint: 'rgba(110,150,70,0.3)',
+  kw: { ocean: { level: 0 }, trees3d: 1, hq: 1, hqLook: 'forest', mid: 1, haze: '#c6d2de', turf: ['rgba(80,128,58,0.68)', 'rgba(196,212,176,1)'], greenTint: 'rgba(110,156,74,0.45)', fairTint: 'rgba(110,150,70,0.3)',
     treeStyle: { pine: 0.62, euc: 0, oak: 0.38, hMul: 1.15 },
     tees: { names: ['Back', 'Regular'], def: 1, yards: [[415, 411, 450, 482, 181, 434, 393, 150, 367, 143, 592, 390, 388, 413, 518, 178, 403, 342], [409, 397, 420, 468, 181, 404, 330, 145, 308, 143, 568, 384, 347, 366, 470, 172, 388, 342]] },
     extras: { all: [{ type: 'lodge', wall: 0x8a5a44, roof: 0xa24a32, chimney: 1, parts: [[-372, -742, 64, 20, 13, 20], [-398, -705, 30, 18, 10, 110]] },
@@ -2627,7 +2627,7 @@ function finishShot(P) {
     const diff = S.strokes - h.par; const names = { '-3': 'Albatross!', '-2': 'Eagle!', '-1': 'Birdie!', '0': 'Par', '1': 'Bogey', '2': 'Double bogey' };
     const nm = S.strokes === 1 ? 'Hole in one!' : (names[diff] || `${S.strokes} strokes`); S.scores[S.course][S.hi] = S.strokes; save();
     if (diff < 0 || S.strokes === 1) setTimeout(() => sfx('cheer'), 700);
-    toast(nm, 2600, true); S.mode = 'holed'; $('swingBtn').textContent = 'Holed'; updateHUD(); setTimeout(showHoleDone, 1600); return;
+    toast(nm, 2600, true); try { localStorage.setItem('rcg_played', '1'); } catch (e) { } S.mode = 'holed'; $('swingBtn').textContent = 'Holed'; updateHUD(); setTimeout(showHoleDone, 1600); return;
   }
   let newBall = res.rest.slice();
   if (res.restSurf === 'ob') { S.strokes++; newBall = P.origin.slice(); msg = 'Out of bounds. Stroke and distance (+1)'; }
@@ -2949,7 +2949,8 @@ $('easyBtn').onclick = () => { try { localStorage.setItem('rcg_easy', easyOn() ?
 // clean view: fold the side buttons and the shot-shape row away so the hole fills the screen
 const CHEV_UP = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg>', CHEV_DN = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>';
 function showClean() { const on = document.body.classList.contains('clean'); $('cleanBtn').innerHTML = on ? CHEV_DN + 'More' : CHEV_UP + 'Hide'; $('cleanBtn').setAttribute('aria-label', on ? 'Show buttons' : 'Hide buttons'); }
-try { if (localStorage.getItem('rcg_clean') === '1') document.body.classList.add('clean'); } catch (e) { }
+// collapsed by default once someone has played a hole before (their own Hide/More choice always wins)
+try { const c = localStorage.getItem('rcg_clean'); if (c === '1' || (c === null && localStorage.getItem('rcg_played') === '1')) document.body.classList.add('clean'); } catch (e) { }
 $('cleanBtn').onclick = () => { const on = document.body.classList.toggle('clean'); try { localStorage.setItem('rcg_clean', on ? '1' : '0'); } catch (e) { } showClean(); };
 showClean();
 function showRedo() { $('mullBtn').style.display = redoOn() ? '' : 'none'; $('sndBtn').style.display = redoOn() ? 'none' : ''; $('redoOpt').textContent = `Redo: ${redoOn() ? 'on' : 'off'}`; }

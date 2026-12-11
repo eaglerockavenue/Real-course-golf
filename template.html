@@ -150,7 +150,14 @@ body.hqcool #vig{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 60%
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:0 16px}
 .mgrid .ccard i{width:100%}
 .mnone{margin:10px 16px;color:#7a705e;font-size:14px}
-.mset{display:flex;gap:8px;margin-top:14px}
+.mopts{margin-top:14px}
+.mopts>summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;cursor:pointer}
+.mopts>summary::-webkit-details-marker{display:none}
+.mopts>summary .chev{display:inline-block;width:8px;height:8px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.mopts[open]>summary .chev{transform:rotate(-135deg) translate(-2px,0)}
+.mopts[open]>summary{margin-bottom:2px}
+.mset{display:flex;gap:8px;margin-top:8px}
+.mset .btn{white-space:nowrap;padding-left:6px;padding-right:6px;font-size:15px}
 .mhow{margin-top:12px;font-size:14px;color:#5a5245}
 .mhow summary{font-weight:750;cursor:pointer}
 #mCourse{padding:0 16px 18px}
@@ -222,17 +229,19 @@ body.hqcool #vig{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 60%
   <input id="mSearch" type="search" placeholder="Search courses or towns" autocomplete="off" spellcheck="false">
   <button class="btn" id="resumeBtn" style="display:none;margin:4px 0 6px"></button>
   <div id="mRows"></div>
+  <details class="mopts" id="mOpts"><summary class="btn alt"><span>Options</span><i class="chev"></i></summary>
   <div class="mset">
     <button class="btn alt" id="soundBtn">Sound: on</button><button class="btn alt" id="redoOpt">Redo: off</button>
     <button class="btn alt" id="bagBtn">My bag</button>
   </div>
-  <button class="btn alt" id="easyBtn" style="width:calc(100% - 32px);margin:8px 16px 0">Easy mode: off</button>
-  <button class="btn alt" id="offlineBtn" style="display:none;width:calc(100% - 32px);margin-top:8px">Checking offline files…</button>
+  <button class="btn alt" id="easyBtn" style="width:100%;margin:8px 0 0">Easy mode: off</button>
+  <button class="btn alt" id="offlineBtn" style="display:none;width:100%;margin-top:8px">Checking offline files…</button>
   <details class="mhow"><summary>How to play</summary><ol class="how">
     <li>Drag left or right to aim. The dashed arc shows a full, straight shot with no wind.</li>
     <li>Tap <b>Swing</b>, tap again to set power, then tap when the marker returns to the white line. Early fades right, late draws left.</li>
     <li><b>Map</b> gives an overhead view; tap a spot to aim there. <b>Redo</b> replays the last shot, handy for scouting.</li>
   </ol><a class="tour" id="tourBtn">Show the quick tour</a></details>
+  </details>
   <p class="src">Course layouts © OpenStreetMap contributors (ODbL). Ground and mountain imagery: USDA NAIP aerial photography (public domain); Fuji Classic imagery from the Geospatial Information Authority of Japan (GSI), with holes traced by hand from the aerial and published hole maps, so treat its greens and bunkers as approximate. Elevation: USGS 3DEP via AWS Terrain Tiles. Trees are placed from the aerial photos. Green contours are approximated from roughly 10 m elevation data, so read the breaks loosely.</p>
 </div>
 <div id="mCourse" style="display:none">

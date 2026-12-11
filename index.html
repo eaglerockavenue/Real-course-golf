@@ -150,7 +150,14 @@ body.hqcool #vig{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 60%
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:0 16px}
 .mgrid .ccard i{width:100%}
 .mnone{margin:10px 16px;color:#7a705e;font-size:14px}
-.mset{display:flex;gap:8px;margin-top:14px}
+.mopts{margin-top:14px}
+.mopts>summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;cursor:pointer}
+.mopts>summary::-webkit-details-marker{display:none}
+.mopts>summary .chev{display:inline-block;width:8px;height:8px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.mopts[open]>summary .chev{transform:rotate(-135deg) translate(-2px,0)}
+.mopts[open]>summary{margin-bottom:2px}
+.mset{display:flex;gap:8px;margin-top:8px}
+.mset .btn{white-space:nowrap;padding-left:6px;padding-right:6px;font-size:15px}
 .mhow{margin-top:12px;font-size:14px;color:#5a5245}
 .mhow summary{font-weight:750;cursor:pointer}
 #mCourse{padding:0 16px 18px}
@@ -222,17 +229,19 @@ body.hqcool #vig{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 60%
   <input id="mSearch" type="search" placeholder="Search courses or towns" autocomplete="off" spellcheck="false">
   <button class="btn" id="resumeBtn" style="display:none;margin:4px 0 6px"></button>
   <div id="mRows"></div>
+  <details class="mopts" id="mOpts"><summary class="btn alt"><span>Options</span><i class="chev"></i></summary>
   <div class="mset">
     <button class="btn alt" id="soundBtn">Sound: on</button><button class="btn alt" id="redoOpt">Redo: off</button>
     <button class="btn alt" id="bagBtn">My bag</button>
   </div>
-  <button class="btn alt" id="easyBtn" style="width:calc(100% - 32px);margin:8px 16px 0">Easy mode: off</button>
-  <button class="btn alt" id="offlineBtn" style="display:none;width:calc(100% - 32px);margin-top:8px">Checking offline files…</button>
+  <button class="btn alt" id="easyBtn" style="width:100%;margin:8px 0 0">Easy mode: off</button>
+  <button class="btn alt" id="offlineBtn" style="display:none;width:100%;margin-top:8px">Checking offline files…</button>
   <details class="mhow"><summary>How to play</summary><ol class="how">
     <li>Drag left or right to aim. The dashed arc shows a full, straight shot with no wind.</li>
     <li>Tap <b>Swing</b>, tap again to set power, then tap when the marker returns to the white line. Early fades right, late draws left.</li>
     <li><b>Map</b> gives an overhead view; tap a spot to aim there. <b>Redo</b> replays the last shot, handy for scouting.</li>
   </ol><a class="tour" id="tourBtn">Show the quick tour</a></details>
+  </details>
   <p class="src">Course layouts © OpenStreetMap contributors (ODbL). Ground and mountain imagery: USDA NAIP aerial photography (public domain); Fuji Classic imagery from the Geospatial Information Authority of Japan (GSI), with holes traced by hand from the aerial and published hole maps, so treat its greens and bunkers as approximate. Elevation: USGS 3DEP via AWS Terrain Tiles. Trees are placed from the aerial photos. Green contours are approximated from roughly 10 m elevation data, so read the breaks loosely.</p>
 </div>
 <div id="mCourse" style="display:none">
@@ -692,7 +701,7 @@ const COURSES = {
     tees: { names: ['Black'], def: 0, yards: [[382, 410, 176, 376, 511, 348, 149, 538, 397, 355, 213, 453, 195, 553, 383, 463, 618, 467]] },
     extras: { all: [{ type: 'lodge', parts: [[663, -317, 58, 26, 6, 0], [646, -361, 22, 22, 5, 0]] }] },
     name: "Jack's Point", place: 'Queenstown, NZ', by: 'John Darby (2007)', hazard: 'Penalty area', aerial: [-760, 760, -940, 940] },
-  kw: { trees3d: 1, hq: 1, hqLook: 'forest', mid: 1, haze: '#c6d2de', turf: ['rgba(80,128,58,0.68)', 'rgba(196,212,176,1)'], greenTint: 'rgba(110,156,74,0.45)', fairTint: 'rgba(110,150,70,0.3)',
+  kw: { ocean: { level: 0 }, trees3d: 1, hq: 1, hqLook: 'forest', mid: 1, haze: '#c6d2de', turf: ['rgba(80,128,58,0.68)', 'rgba(196,212,176,1)'], greenTint: 'rgba(110,156,74,0.45)', fairTint: 'rgba(110,150,70,0.3)',
     treeStyle: { pine: 0.62, euc: 0, oak: 0.38, hMul: 1.15 },
     tees: { names: ['Back', 'Regular'], def: 1, yards: [[415, 411, 450, 482, 181, 434, 393, 150, 367, 143, 592, 390, 388, 413, 518, 178, 403, 342], [409, 397, 420, 468, 181, 404, 330, 145, 308, 143, 568, 384, 347, 366, 470, 172, 388, 342]] },
     extras: { all: [{ type: 'lodge', wall: 0x8a5a44, roof: 0xa24a32, chimney: 1, parts: [[-372, -742, 64, 20, 13, 20], [-398, -705, 30, 18, 10, 110]] },
@@ -2885,7 +2894,7 @@ function finishShot(P) {
     const diff = S.strokes - h.par; const names = { '-3': 'Albatross!', '-2': 'Eagle!', '-1': 'Birdie!', '0': 'Par', '1': 'Bogey', '2': 'Double bogey' };
     const nm = S.strokes === 1 ? 'Hole in one!' : (names[diff] || `${S.strokes} strokes`); S.scores[S.course][S.hi] = S.strokes; save();
     if (diff < 0 || S.strokes === 1) setTimeout(() => sfx('cheer'), 700);
-    toast(nm, 2600, true); S.mode = 'holed'; $('swingBtn').textContent = 'Holed'; updateHUD(); setTimeout(showHoleDone, 1600); return;
+    toast(nm, 2600, true); try { localStorage.setItem('rcg_played', '1'); } catch (e) { } S.mode = 'holed'; $('swingBtn').textContent = 'Holed'; updateHUD(); setTimeout(showHoleDone, 1600); return;
   }
   let newBall = res.rest.slice();
   if (res.restSurf === 'ob') { S.strokes++; newBall = P.origin.slice(); msg = 'Out of bounds. Stroke and distance (+1)'; }
@@ -3207,7 +3216,8 @@ $('easyBtn').onclick = () => { try { localStorage.setItem('rcg_easy', easyOn() ?
 // clean view: fold the side buttons and the shot-shape row away so the hole fills the screen
 const CHEV_UP = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg>', CHEV_DN = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>';
 function showClean() { const on = document.body.classList.contains('clean'); $('cleanBtn').innerHTML = on ? CHEV_DN + 'More' : CHEV_UP + 'Hide'; $('cleanBtn').setAttribute('aria-label', on ? 'Show buttons' : 'Hide buttons'); }
-try { if (localStorage.getItem('rcg_clean') === '1') document.body.classList.add('clean'); } catch (e) { }
+// collapsed by default once someone has played a hole before (their own Hide/More choice always wins)
+try { const c = localStorage.getItem('rcg_clean'); if (c === '1' || (c === null && localStorage.getItem('rcg_played') === '1')) document.body.classList.add('clean'); } catch (e) { }
 $('cleanBtn').onclick = () => { const on = document.body.classList.toggle('clean'); try { localStorage.setItem('rcg_clean', on ? '1' : '0'); } catch (e) { } showClean(); };
 showClean();
 function showRedo() { $('mullBtn').style.display = redoOn() ? '' : 'none'; $('sndBtn').style.display = redoOn() ? 'none' : ''; $('redoOpt').textContent = `Redo: ${redoOn() ? 'on' : 'off'}`; }
