@@ -2991,7 +2991,7 @@ function showClean() { const on = document.body.classList.contains('clean'); $('
 try { const c = localStorage.getItem('rcg_clean'); if (c === '1' || (c === null && localStorage.getItem('rcg_played') === '1')) document.body.classList.add('clean'); } catch (e) { }
 $('cleanBtn').onclick = () => { const on = document.body.classList.toggle('clean'); try { localStorage.setItem('rcg_clean', on ? '1' : '0'); } catch (e) { } showClean(); };
 showClean();
-function showRedo() { $('mullBtn').style.display = redoOn() ? '' : 'none'; $('sndBtn').style.display = redoOn() ? 'none' : ''; $('redoOpt').textContent = `Redo: ${redoOn() ? 'on' : 'off'}`; }
+function showRedo() { $('mullBtn').style.display = redoOn() ? '' : 'none'; $('sndBtn').style.display = 'none'; $('redoOpt').textContent = `Redo: ${redoOn() ? 'on' : 'off'}`; }
 showEasy();
 $('redoOpt').onclick = () => { try { localStorage.setItem('rcg_redo', redoOn() ? '0' : '1'); } catch (e) { } showRedo(); }; showRedo();
 document.addEventListener('pointerdown', () => { if (SND.on && !SND.ctx) { actx(); ambience(true); } }, { once: true });
@@ -3025,6 +3025,7 @@ function frame(now) {
     GTIME.value = now / 1000; if (WATERMAT) WATERMAT.uniforms.uTime.value = now / 1000; if (OCEANMAT) OCEANMAT.uniforms.uTime.value = now / 1000; if (S.mode === 'aim' || S.mode === 'meter') updateGrass();
     tickSlopes(dt); updateCamera(dt); positionLabels();
   }
+  { const inf = S.mode === 'play'; if (inf !== frame.inf) { frame.inf = inf; document.body.classList.toggle('inflight', inf); } }
   skyDome.position.copy(camera.position); T3U.value = S.mode === 'map' ? 1e6 : 137; T3C.value.copy(camera.position);
   renderer.render(scene, camera);
   requestAnimationFrame(frame);

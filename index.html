@@ -30,6 +30,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#d9d3c4;font-family:-a
 .ib.on{background:var(--accent)}
 body.clean #side .ib:not(#cleanBtn){display:none!important}
 body.clean #shapeRow{display:none!important}
+#hudTop,#dist,#shapeRow,#clubRow,#meter{transition:opacity .25s}
+body.inflight #hudTop,body.inflight #dist,body.inflight #shapeRow,body.inflight #clubRow,body.inflight #meter{opacity:0;pointer-events:none}
 body.clean #cleanBtn{opacity:.75}
 #bottom{position:fixed;left:0;right:0;bottom:calc(var(--bot) + 10px);padding:0 10px;display:flex;flex-direction:column;gap:8px}
 #clubRow{display:flex;align-items:stretch;gap:6px}
@@ -190,7 +192,7 @@ body.hqcool #vig{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 60%
     <button class="ib" id="aimPin" aria-label="Reset aim"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="#fff"/></svg>Aim</button>
     <button class="ib" id="flyBtn" aria-label="Flyover"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M2 16l20-8-6 12-3-6z"/></svg>Fly</button>
     <button class="ib" id="mullBtn" aria-label="Mulligan"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg>Redo</button>
-    <button class="ib" id="sndBtn" aria-label="Sound"></button>
+    <button class="ib" id="sndBtn" aria-label="Sound" style="display:none"></button>
     <button class="ib" id="cardBtn" style="display:none" aria-label="Scorecard"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Card</button>
     <button class="ib" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Menu</button>
   </div>
@@ -3258,7 +3260,7 @@ function showClean() { const on = document.body.classList.contains('clean'); $('
 try { const c = localStorage.getItem('rcg_clean'); if (c === '1' || (c === null && localStorage.getItem('rcg_played') === '1')) document.body.classList.add('clean'); } catch (e) { }
 $('cleanBtn').onclick = () => { const on = document.body.classList.toggle('clean'); try { localStorage.setItem('rcg_clean', on ? '1' : '0'); } catch (e) { } showClean(); };
 showClean();
-function showRedo() { $('mullBtn').style.display = redoOn() ? '' : 'none'; $('sndBtn').style.display = redoOn() ? 'none' : ''; $('redoOpt').textContent = `Redo: ${redoOn() ? 'on' : 'off'}`; }
+function showRedo() { $('mullBtn').style.display = redoOn() ? '' : 'none'; $('sndBtn').style.display = 'none'; $('redoOpt').textContent = `Redo: ${redoOn() ? 'on' : 'off'}`; }
 showEasy();
 $('redoOpt').onclick = () => { try { localStorage.setItem('rcg_redo', redoOn() ? '0' : '1'); } catch (e) { } showRedo(); }; showRedo();
 document.addEventListener('pointerdown', () => { if (SND.on && !SND.ctx) { actx(); ambience(true); } }, { once: true });
@@ -3292,6 +3294,7 @@ function frame(now) {
     GTIME.value = now / 1000; if (WATERMAT) WATERMAT.uniforms.uTime.value = now / 1000; if (OCEANMAT) OCEANMAT.uniforms.uTime.value = now / 1000; if (S.mode === 'aim' || S.mode === 'meter') updateGrass();
     tickSlopes(dt); updateCamera(dt); positionLabels();
   }
+  { const inf = S.mode === 'play'; if (inf !== frame.inf) { frame.inf = inf; document.body.classList.toggle('inflight', inf); } }
   skyDome.position.copy(camera.position); T3U.value = S.mode === 'map' ? 1e6 : 137; T3C.value.copy(camera.position);
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
