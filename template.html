@@ -24,9 +24,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#d9d3c4;font-family:-a
 #dist{position:fixed;left:10px;top:calc(var(--top) + 66px);padding:7px 12px;pointer-events:none}
 #dist b{font-size:20px;font-weight:800;display:block}
 #dist span{font-size:12px;opacity:.85}
-#side{position:fixed;right:10px;top:calc(var(--top) + 76px);display:flex;flex-direction:column;gap:8px}
-.ib{width:48px;height:48px;border-radius:14px;border:0;background:var(--panel);color:#fff;font-size:11px;font-weight:650;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.ib svg{width:20px;height:20px}
+#side{position:fixed;right:10px;top:calc(var(--top) + 72px);display:flex;flex-direction:column;gap:6px}
+.ib{width:42px;height:42px;border-radius:12px;border:0;background:var(--panel);color:#fff;font-size:11px;font-weight:650;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ib svg{width:18px;height:18px}
+.ib{font-size:10px!important}
+@media (max-height:740px){.ib{width:38px;height:38px;font-size:0!important;gap:0}.ib svg{width:19px;height:19px}#side{gap:5px}}
+#holeInfo{pointer-events:auto}
 .ib.on{background:var(--accent)}
 body.clean #side .ib:not(#cleanBtn){display:none!important}
 body.clean #shapeRow{display:none!important}

@@ -2996,6 +2996,9 @@ $('cleanBtn').onclick = () => { const on = document.body.classList.toggle('clean
 showClean();
 function showRedo() { $('mullBtn').style.display = redoOn() ? '' : 'none'; $('sndBtn').style.display = 'none'; $('redoOpt').textContent = `Redo: ${redoOn() ? 'on' : 'off'}`; }
 showEasy();
+// the redo Easter egg: tap the hole number five times to switch Redo on or off
+$('holeInfo').addEventListener('click', () => { const t = performance.now(); sndTaps = sndTaps.filter(x => t - x < 2500); sndTaps.push(t);
+  if (sndTaps.length >= 5) { sndTaps = []; const on = !redoOn(); try { localStorage.setItem('rcg_redo', on ? '1' : '0'); } catch (e) { } showRedo(); toast(on ? 'Redo is on' : 'Redo is off', 1800); } });
 $('redoOpt').onclick = () => { try { localStorage.setItem('rcg_redo', redoOn() ? '0' : '1'); } catch (e) { } showRedo(); }; showRedo();
 document.addEventListener('pointerdown', () => { if (SND.on && !SND.ctx) { actx(); ambience(true); } }, { once: true });
 
