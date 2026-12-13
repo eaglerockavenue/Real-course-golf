@@ -24,6 +24,7 @@ Read this first when picking the project up in a new chat.
 - No em dashes, no horizontal divider lines, run the anti-AI-writing check on anything written. Replies are read on a phone: short, lead with the answer.
 - Default tee is Blue; no tee picker.
 - Only place bridges that appear in his photos. No geese.
+- No in-game sound button (sound is in the menu's Options). Redo is hidden: five taps on the hole number, or Options.
 - Mountain and tree visuals come before sound. International courses stay a hidden Easter egg.
 - He sends photo packs (golfer-view and aerial stills per hole); compare the game against them and fix what differs. Turf colour in vlog footage is often seasonal, so trust layout over colour.
 
