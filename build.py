@@ -10,7 +10,7 @@ def ship(name):
     return s
 for k in ['sc', 'mp']:
     ship(f'elev_{k}.txt')
-for k in ['rc', 'an', 'scv', 'scd', 'scm', 'mpr', 'mpc', 'mpk', 'lv', 'tr', 'av', 'bm', 'pv', 'ike', 'lcf', 'cc', 'mad', 'soule', 'sand', 'oak', 'deb', 'mar', 'eat', 'fuji', 'nw', 'bd', 'gc', 'ch', 'jp', 'kw', 'bt', 'pd', 'cb', 'gs', 'pg', 'mb', 'mbl', 'rh', 'sr', 'cx', 'ta', 'bs', 'tps', 'tpn', 'stc', 'spy', 'pb', 'yd', 'dc', 'pt']:
+for k in ['rc', 'an', 'scv', 'scd', 'scm', 'mpr', 'mpc', 'mpk', 'lv', 'tr', 'av', 'bm', 'pv', 'ike', 'lcf', 'cc', 'mad', 'soule', 'sand', 'oak', 'deb', 'mar', 'eat', 'fuji', 'nw', 'bd', 'gc', 'ch', 'jp', 'kw', 'bt', 'pd', 'cb', 'gs', 'pg', 'mb', 'mbl', 'rh', 'sr', 'cx', 'ta', 'bs', 'tps', 'tpn', 'stc', 'spy', 'pb', 'yd', 'dc', 'pt', 'pgw']:
     geo = ship(f'geo_{k}.txt')
     if os.path.exists(f'elev_{k}.txt') and k != 'sc' and not k.startswith('sc') and k != 'mp':
         ship(f'elev_{k}.txt')
