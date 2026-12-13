@@ -26,3 +26,7 @@ Read this first when picking the project up in a new chat.
 - Only place bridges that appear in his photos. No geese.
 - Mountain and tree visuals come before sound. International courses stay a hidden Easter egg.
 - He sends photo packs (golfer-view and aerial stills per hole); compare the game against them and fix what differs. Turf colour in vlog footage is often seasonal, so trust layout over colour.
+
+## Courses with no golf data in OSM
+
+- Palm Hills (key `ph`, Hua Hin) has no holes in OSM. The holes are hand-placed in `tools/mk_ph.py` from the club's yardage book (palmhills-golf.com/wp-content/uploads/2025/03/c1.webp to c18.webp) and Google satellite tiles, with the forest hill filled by `tools/ph_forest.py`. The elevation is SRTM (terrarium) flattened inside the course. The front nine routing is the least certain part.
