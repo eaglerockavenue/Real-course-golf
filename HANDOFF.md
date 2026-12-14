@@ -1,33 +1,141 @@
-# West Coast Golf: handoff notes
+# West Coast Golf: full handoff
 
-Read this first when picking the project up in a new chat.
+This file is for a new Claude chat to continue the West Coast Golf project without having seen the old chat. Read it top to bottom once. Everything you need is either written here or in the GitHub repo.
 
-## Where things live
+Last updated: Dec 14, 2026.
 
-- Live game: Claude artifact slug `38f39920-115f-4815-8d05-62c387c9e0ed` (shared publicly). Republish with `publish_files`, `shared_live: "public"`, `artifact_title: "West Coast Golf"`, and the current version as `base_version` (get it with `get_artifact`).
-- Source: this repo. `game.js` + `template.html` are built into `index.html` / `test.html` by `python3 build.py`.
-- Course data: `geo_K.txt` (holes, greens, bunkers, paths) and `elev_K.txt` (elevation) per course key K. `build.py` copies them into `data/`, which the game fetches when a course is opened.
-- Imagery per course: `assets/K_aerial.jpg`, `K_mid.jpg/.json`, `K_far.jpg/.json`, `K_trees.json`; menu card `cards/K.jpg`; region banners `heroes/*.jpg`.
-- Course settings: the `COURSES` object near the top of `game.js`. Menu regions: `COURSE_SECTIONS`. Region banners: `SEC_HERO`.
-- Scorecards (par, stroke index, tee names, yardages): `tools/cards_wa.json`.
+## 1. What the project is
 
-## Adding a course
+Jeff Pecaro loves WGT Golf but wanted a game with the real courses he plays or is thinking of visiting. West Coast Golf (first called Real Course Golf) is a WGT-style 3D golf game that runs in the phone browser and plays real courses rebuilt from open data. He uses it to scout courses before he plays them, and it should be a beautiful, enjoyable game in its own right. He was getting it ready to show friends in December 2026.
 
-1. In Chrome, load helpers: `eval(await (await fetch('https://raw.githubusercontent.com/eaglerockavenue/Real-course-golf/main/tools/pd_tab.js')).text())`. Overpass is banned for us; fetch OSM in tiles from `api.openstreetmap.org/api/0.6/map.json`. Nominatim finds the course relation.
-2. Build features, start the elevation grid (`addGrid`, `pump`), imagery (`drawImg` aerial, 3 km mid, 7.2 km far) and rings (`ring`).
-3. Move data out by drawing 2-bit pages on a canvas (`packAll`), screenshotting them, and decoding with `tools/fixlast3.py decode_known` (pass each page's true last byte; it is unreliable in the image).
-4. Pipeline: `tools/mk_geo.py`, `hi_elev.write_elev`, `tools/geo_finish.py`, `fixC`, `teefit`, `bunkerclip`, `capgreens`, `gen_trees` (or `gen_trees_strict` where the rough is dark), `bake_mid3`.
-5. Add the `COURSES` entry, the section, the key in `build.py`, the card in `cards_wa.json`. Test with autoplay (18/18 holed), screenshots, then publish and push.
+The look comes from real data: hole layouts from OpenStreetMap (or traced by hand when OSM has none), elevation from USGS lidar in the US (SRTM terrarium tiles abroad), satellite photos for the ground, and backdrops built from mid-distance and far-distance photos and terrain. Jeff sends photo packs of each course, and we tune the game against them.
 
-## Jeff's standing wishes
+## 2. Where everything lives
 
-- No em dashes, no horizontal divider lines, run the anti-AI-writing check on anything written. Replies are read on a phone: short, lead with the answer.
-- Default tee is Blue; no tee picker.
-- Only place bridges that appear in his photos. No geese.
-- No in-game sound button (sound is in the menu's Options). Redo is hidden: five taps on the hole number, or Options.
-- Mountain and tree visuals come before sound. International courses stay a hidden Easter egg.
-- He sends photo packs (golfer-view and aerial stills per hole); compare the game against them and fix what differs. Turf colour in vlog footage is often seasonal, so trust layout over colour.
+- **Live game:** a Claude artifact titled "West Coast Golf", slug `38f39920-115f-4815-8d05-62c387c9e0ed`, shared publicly. URL: https://claude.ai/artifact/82tjicTzmXYVcpGVigrkMa (code view: https://claude.ai/code/artifact/38f39920-115f-4815-8d05-62c387c9e0ed). Latest version when this was written: `1797206054-b149`.
+- **Source code:** GitHub repo `eaglerockavenue/Real-course-golf`, branch `main`. Everything is committed there: the game, course data, imagery, tools, test scripts and this file.
+- **Full code:** too big to paste here. `game.js` is about 760 KB because some course data (houses, palms, walls) is inline, and the built `index.html` is about 810 KB. Read it from the repo.
 
-## Courses with no golf data in OSM
+### Picking it up in a new chat
 
-- Palm Hills (key `ph`, Hua Hin) has no holes in OSM. The holes are hand-placed in `tools/mk_ph.py` from the club's yardage book (palmhills-golf.com/wp-content/uploads/2025/03/c1.webp to c18.webp) and Google satellite tiles, with the forest hill filled by `tools/ph_forest.py`. The elevation is SRTM (terrarium) flattened inside the course. The front nine routing is the least certain part.
+1. Attach the repo with the `add_repo` tool (owner `eaglerockavenue`, repo `Real-course-golf`, access `push`), clone it to `/home/claude/rc`, and register it.
+2. Install the test pieces: `cd /home/claude/rc && npm i three@0.128.0`. test.html loads three from `node_modules`; index.html uses `vendor/three.min.js`. Screenshots use Playwright with the system Chrome at `/usr/bin/google-chrome` (swiftshader flags are in the scripts).
+3. Build: `python3 build.py`. This turns `game.js` + `template.html` into `index.html` (what ships) and `test.html` (local tests), and copies each course's `geo_K.txt` / `elev_K.txt` into `data/`.
+4. Copy the test helpers to where they expect to run: `cp tools/test/* /home/claude/`. Start the local server with `. /home/claude/srv.sh` (port 8765, serves `/home/claude/rc`). It dies often; rerun it before each test.
+5. Publish with the artifact tool `publish_files`: the slug above, `base_version` = the current version (get it with `get_artifact`), `shared_live: "public"`, `artifact_title: "West Coast Golf"`. Without those last two the publish fails with HTTP 422. Send `index.html` and `sw.js` for code changes, plus any changed `data/`, `assets/`, `cards/`, `heroes/` files. A publish keeps the files you don't list.
+6. Commit and push: `git -c push.negotiate=true push -q origin main`. End commit messages with the attribution lines the system gives you.
+
+## 3. How the game plays
+
+- **Aim:** drag left or right on the course. A dashed arc shows where a full straight shot lands, with a ring on the spot. The club is chosen automatically; the arrows change it.
+- **Swing:** tap Swing, tap again to set power as the bar fills, then tap when the marker returns to the white line. Early fades right, late draws left. Even a perfect swing has a little random scatter.
+- **Shot shapes:** Straight, Draw, Fade, Low, High.
+- **Putting:** the same two taps. Arrows on the green show the break.
+- **Lies:** sloped lies off the green; the distance box says when the ball is above or below your feet.
+- **Wind** is shown top right. The distance box shows the real distance and "plays X" after elevation and wind.
+- **Map:** overhead view; tap a spot to aim there. **Fly:** a flyover of the hole.
+- **Water and penalty areas** give a drop. Autoplay logs these as "water!".
+- **Scoring:** a scorecard and a round summary at the end (Next, Replay, Menu).
+- **Options:** Easy mode (wider sweet spot), My bag (Jeff can set each club's carry; his real bag has no 5 iron and no 3 wood and has a 7 wood), graphics level, 3D trees, offline files, quick tour, Sound, Redo.
+
+## 4. Current screen and UI decisions
+
+Top left: the orange hole number badge with par, yards and course name, and the distance box below it. Top right: wind. Right-side rail: Hide/More, Map, Aim, Fly, Redo (only when switched on), Menu. The buttons are now 42 px, and icon-only on phones shorter than 740 px. Bottom: shot shape row, club picker with arrows, swing meter, orange Swing button.
+
+Decisions Jeff made (keep them):
+
+- **No in-game sound button.** Removed Dec 13 to declutter. Sound lives in the menu under Options. (The hidden `#sndBtn` element is kept but never shown.)
+- **Redo is a hidden Easter egg.** Tap the orange hole number five times quickly to switch Redo on (a toast confirms), five more to switch it off. It is also in Options. Redo replays the last shot, handy for scouting. The old trick was five taps on the sound button, which went away with that button.
+- **While the ball is in the air,** the hole info, distance box, shot shape row, club picker and meter fade out (`body.inflight`, set from `S.mode === 'play'` in the frame loop). The Swing button stays and reads "Tap to skip".
+- **Clean view:** Hide collapses the right rail to one button. It defaults to collapsed after the player's first finished hole (`rcg_played`, `rcg_clean`).
+- **No tee picker.** The default tee is Blue on every course (`tees.def`).
+- **International courses are a hidden Easter egg:** tap the menu title five times to show or hide the International section.
+- **Menu:** collapsible region sections with photo banners (`SEC_HERO`, images in `heroes/`), course cards (`cards/K.jpg`), favourites, recents, search, and an Options drawer. A course card can carry a season picker.
+- **First run:** quick tour (`#howto`), a one-time "add to home screen" tip, link preview image (`thumb.jpg`), logo (`logo.svg`).
+- **Daily rotating pin positions** (`rotatePins`; `?pin=0` in the URL turns them off).
+- **Seasons:** a course can carry `seasons: { key: { label, ...overrides } }`; the first is the default. Examples: Maderas "Frosty morning" (frost on holes 1 to 2, fog to hole 4, then normal) and Fuji Classic summer/autumn. Jeff wants season options built out course by course over time.
+
+## 5. Courses in the game (menu order, key in brackets)
+
+- **Los Angeles:** Angeles National (an), La Cañada Flintridge CC (lcf), Chevy Chase CC (cc, 9 holes), Eaton Canyon (eat), Marshall Canyon (mar), DeBell (deb), The Ike at Industry Hills (ike), Los Verdes (lv).
+- **Ventura County & Santa Clarita:** Rustic Canyon (rc), Tierra Rejada (tr), Moorpark CC Ridgeline / Creekside / Canyon Crest (mpr, mpc, mpk), Sand Canyon Valley / Desert / Mountain (scv, scd, scm).
+- **Central Coast & Ojai:** Soule Park (soule), Sandpiper (sand), Morro Bay (mb), Pacific Grove (pg), Dairy Creek (dc, 9 holes).
+- **Orange County:** Coyote Hills (ch), Monarch Beach Golf Links (mbl).
+- **Inland Empire & San Diego:** Oak Quarry (oak), Goose Creek (gc), Aviara (av), The Crossings at Carlsbad (cx), Torrey Pines South (tps), Torrey Pines North (tpn), Steele Canyon (stc), Maderas (mad), Rams Hill (rh).
+- **Palm Springs Desert:** PGA West Stadium (pgw).
+- **Northern California:** Pebble Beach (pb), Spyglass Hill (spy), Pasatiempo (pt), Yocha Dehe (yd), Northwood (nw).
+- **Oregon & Washington:** Bandon Dunes (bd), Pacific Dunes (pd), Bandon Trails (bt), Sheep Ranch (sr), Chambers Bay (cb), Gamble Sands (gs).
+- **International (hidden):** Pineapple Valley (pv), Black Mountain (bm), Palm Hills (ph), Fuji Classic (fuji), Kawana Fuji (kw), Jack's Point (jp), Te Arai Links South (ta), Fairmont Banff Springs (bs).
+
+Region banners were rendered from courses Jeff picked: Gamble Sands, Bandon Trails, Pebble, Oak Quarry, Monarch, Soule, Rustic and Angeles National, plus PGA West for the desert and Banff for International.
+
+## 6. Photo packs: what they are and how to use them
+
+Jeff provides two kinds of packs. They are uploaded to a chat and do not carry over to a new one, so ask him to re-upload a pack when you need it.
+
+1. **Course photo packs:** `<course>-golfer-tees.zip`, `-golfer-fairways.zip`, `-golfer-greens.zip`, `-flyover-tees.zip` / `-flyover-greens.zip` / `-flyover-flyovers.zip` (`-aerial-*` on some), plus a `-golfer-view.pdf` and an `-18-holes.pdf` contact sheet. One still per hole, for example `pga-west-stadium-hole-04-tee.jpg` or `pga-west-stadium-tee-04.jpg`. Golfer stills often show a scorecard thumbnail of the hole on the right edge, which is the best guide to routing. For par 3s, the "fairway" frame is just after the tee shot.
+2. **"Every-shot" packs** for the Thai courses, cut from Golf with Shan YouTube rounds: `H01-S1-tee.jpg` style stills for every shot, a PDF and a QA log with par, yards, handicap and any missing shots.
+
+How we use them: render the same view in the game (tee, fairway, green, map) with the test scripts, put them side by side, and fix what differs: tee positions and aim, missing water, bunker shapes, walls, bridges, mounding, trees, colour. Trust the layout over turf colour, since vlog colour is seasonal. Jeff also sends his own phone photos and panoramas from rounds (Angeles National, Rustic Canyon, DeBell, Maderas frost and others).
+
+### Packs provided so far
+
+- Course photo packs: Bandon Trails, Banff Springs, The Crossings at Carlsbad, Dairy Creek (9 holes), Monarch Beach, Pasatiempo, Pebble Beach, PGA West Stadium, Rams Hill, Sheep Ranch, Soule Park, Spyglass Hill, Steele Canyon, Te Arai Links, Torrey Pines North, Torrey Pines South, Yocha Dehe. Oak Quarry came as a tee-box PDF.
+- Every-shot packs: Black Mountain, Pineapple Valley (holes 2 to 18; hole 1 was not played), Palm Hills (84 stills, 5 shots missing where the video was cut).
+
+## 7. Adding or rebuilding a course
+
+Course data per key K:
+
+- `geo_K.txt`: one feature per line. C course boundary, `H<n>/<par>/<si>` hole line (tee, bends, green), T tee points (one per tee set), G greens, B bunkers, F fairways, A ponds, W rivers, K cart paths, P pins, R rough. Points are local metres; the first is absolute and the rest are deltas.
+- `elev_K.txt`: elevation.
+- Imagery: `assets/K_aerial.jpg` (extent set by `aerial: [x0, x1, y0, y1]` in metres), `K_mid.jpg/.json` (6 km ring), `K_far.jpg/.json` (14.4 km ring), `K_trees.json` (x, y, radius triples).
+- Card: `cards/K.jpg`, 480x330. Settings: the `COURSES` entry in `game.js`. Scorecard: `tools/cards_wa.json` (par, si, tee names, yards per tee).
+
+Data gathering happens in Jeff's Chrome through the Claude in Chrome tools, because the workspace shell cannot reach OSM, imagery or elevation hosts:
+
+1. Load the helpers in a tab: `eval(await (await fetch('https://raw.githubusercontent.com/eaglerockavenue/Real-course-golf/main/tools/pd_tab.js')).text())`. Overpass is banned for us. Fetch OSM from `api.openstreetmap.org/api/0.6/map.json` in small bbox tiles, and use nominatim to find the course.
+2. Imagery: Esri via `drawImg` (pd_tab.js) or Google satellite tiles. Google is sharper and greener but teal-tinted; correct it roughly with R*1.1+6 and B*0.62. Elevation: USGS 3DEP via `addGrid` and `ring` in the US, terrarium tiles abroad.
+3. Moving data out of the browser: the javascript tool's output gets truncated, so data is packed into 2-bit pixel pages (`packAll`) on a fixed 1400x800 canvas, scaled to map 1:1 onto the 1483x812 screenshot, screenshotted at full scale, and decoded with `tools/fixlast3.py decode_known(keys, last_bytes, PB=5, W=1400, H=800)`. Pass each page's true last byte. Images go through the same canvas in 1400x800 crops and are joined with `tools/stitch.py`. Screenshots land in `/tmp/claude-tool-results/<session>/` as jpgs named with the screenshot id.
+4. Pipeline in the workspace: `tools/mk_geo.py`, `hi_elev.write_elev`, `tools/geo_finish.py`, `fixC.py` (course boundary), `teefit.py`, `bunkerclip.py`, `capgreens.py K 0.04`, `gen_trees.py` or `gen_trees_strict.py`, `bake_mid3.py`.
+5. Add the key to `build.py`, the `COURSES` entry and its menu section, the card, then test: autoplay must hole all 18, and check tee, fairway and map shots.
+
+Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (see section 9 and `tools/ph_notes.md`).
+
+## 8. Testing tools (in `tools/test/`, run from `/home/claude`)
+
+- `rc_t3d.py on '[[holeIdx,"tee|fw:<yards>|map","name"]]'` with env `CK=<course>` and `WAIT=<ms>`: renders 390x844 shots to `rc/name_on.png`. `rc_t3y.py` is the same plus `YW=<radians>` to turn the camera.
+- `sh.py '[["ck",holeIdx,"name"]]'`: quick tee shots to `/tmp/name.png` (optional `YAW`).
+- `rc_auto.py ap_K.js`: autoplays a course. Make `ap_K.js` with `sed "s/'av'/'K'/g" autoplay_av.js`. Every course should finish 18/18 "holed".
+- `rc_cards.py '{"K":holeIdx}'`, `rc_hero.py`, `rc_menu.py`: menu cards, region banners, menu screenshots.
+- `prof.py`: elevation and surface profile along a line. `phc.py`: gridded crops of the Palm Hills aerial. `flight_check.py`: checks the in-flight fade.
+- In the page, `window.__game` exposes `startHole(i, {noFly: true, course})`, `S`, `height(x, y)`, `surfaceAt(x, y)` and `prepShot()`.
+
+## 9. Open to-dos
+
+- **Bandon Trails:** Jeff mentioned "the Trails tasks". The course is built (Coore & Crenshaw, OSM holes) and its full photo pack was provided, but the repo history shows no hole-by-hole photo pass against that pack. The exact list he meant could not be recovered from the old chat, so ask him what he wants changed, then compare all 18 holes against the pack.
+- **Palm Hills (ph):** live since Dec 13. Holes were placed by hand from the club's yardage book (https://www.palmhills-golf.com/wp-content/uploads/2025/03/c1.webp to c18.webp) and the satellite photo. The back nine matches the book well (11 over the pond, water in the middle of 12, water by 13's green, 14 doglegs left around the creek). The front nine routing in the west end is a best reading and may be wrong; Jeff may have played it on his Hua Hin trip, so ask. Greens are mostly 30x24 m ovals because photo detection found few. There are no fairway polygons (the game draws turf from the aerial). Elevation is SRTM, flattened inside the course. About 12,900 trees fill the forest hill; check that it runs smoothly on his phone. Next: compare against the 84 stills and refine greens and bunkers. Notes in `tools/ph_notes.md`.
+- **PGA West Stadium:** railroad-tie and rock walls, stadium mounds on 18 and a desert tree mix are done. The tee views on 4, 6 and 13 look heavier with water or sand than his photos; the layouts were checked against the satellite and are right, and the difference is the phone's narrow view. Left as is unless he asks.
+- **Pineapple Valley hole 18:** a big tree blocks the tee view. Cause not found yet.
+- **Sand Canyon:** Jeff was out photographing it on Dec 13; no photos have arrived.
+- **Possible new courses** suggested on Dec 13: La Purisima, Old Macdonald, Spanish Bay, Ojai Valley Inn, Pelican Hill, Bayonet & Black Horse, Poppy Hills, Harding Park, Half Moon Bay, Rancho Park, Brookside.
+- **Seasons:** add season options course by course over time.
+- Jeff passed for now on round stats, shot replay, a friends challenge, a daily challenge and penalty-drop options.
+
+## 10. Recent changes (Dec 13 to 14)
+
+- PGA West: walls, mounding on 18, tree mix.
+- Removed the in-game sound button. The HUD, club picker and meter fade out while the ball is in the air.
+- Palm Hills added to the hidden International section with a Blue/Yellow/White/Red scorecard (Blue 6,887 yds, White 6,034).
+- Smaller right-side buttons, so Menu no longer hides behind the club arrow. The Redo Easter egg moved to five taps on the hole number.
+
+## 11. Working with Jeff
+
+- He reads on his phone. Keep replies short, lead with the answer, and send screenshots of changes when they help.
+- No em dashes and no horizontal divider lines in anything written. Run an anti-AI-writing check on written deliverables.
+- Never share a new doc with anyone before he has reviewed it.
+- Only place bridges that appear in his photos. No geese, ever.
+- Mountain and tree visuals matter more than sound (Angeles National's mountain views especially).
+- Default to the Blue tees, no tee picker. Keep the international courses hidden.
+- He wants a clean, uncluttered play screen. Ask before adding buttons to it.
+- If image generation is ever needed, use Nano Banana Pro, never ElevenLabs.
