@@ -2,7 +2,7 @@
 
 This file is for a new Claude chat to continue the West Coast Golf project without having seen the old chat. Read it top to bottom once. Everything you need is either written here or in the GitHub repo.
 
-Last updated: Dec 14, 2026.
+Last updated: Dec 14, 2026 (evening): Firecliff and PGA West Mountain added; data now downloads directly.
 
 ## 1. What the project is
 
@@ -12,7 +12,7 @@ The look comes from real data: hole layouts from OpenStreetMap (or traced by han
 
 ## 2. Where everything lives
 
-- **Live game:** a Claude artifact titled "West Coast Golf", slug `38f39920-115f-4815-8d05-62c387c9e0ed`, shared publicly. URL: https://claude.ai/artifact/82tjicTzmXYVcpGVigrkMa (code view: https://claude.ai/code/artifact/38f39920-115f-4815-8d05-62c387c9e0ed). Latest version when this was written: `1797206054-b149`.
+- **Live game:** a Claude artifact titled "West Coast Golf", slug `38f39920-115f-4815-8d05-62c387c9e0ed`, shared publicly. URL: https://claude.ai/artifact/82tjicTzmXYVcpGVigrkMa (code view: https://claude.ai/code/artifact/38f39920-115f-4815-8d05-62c387c9e0ed). Latest version when this was written: `1797314608-b22d`.
 - **Source code:** GitHub repo `eaglerockavenue/Real-course-golf`, branch `main`. Everything is committed there: the game, course data, imagery, tools, test scripts and this file.
 - **Full code:** too big to paste here. `game.js` is about 760 KB because some course data (houses, palms, walls) is inline, and the built `index.html` is about 810 KB. Read it from the repo.
 
@@ -62,7 +62,7 @@ Decisions Jeff made (keep them):
 - **Central Coast & Ojai:** Soule Park (soule), Sandpiper (sand), Morro Bay (mb), Pacific Grove (pg), Dairy Creek (dc, 9 holes).
 - **Orange County:** Coyote Hills (ch), Monarch Beach Golf Links (mbl).
 - **Inland Empire & San Diego:** Oak Quarry (oak), Goose Creek (gc), Aviara (av), The Crossings at Carlsbad (cx), Torrey Pines South (tps), Torrey Pines North (tpn), Steele Canyon (stc), Maderas (mad), Rams Hill (rh).
-- **Palm Springs Desert:** PGA West Stadium (pgw).
+- **Palm Springs Desert:** PGA West Stadium (pgw), PGA West Mountain (pwm), Desert Willow Firecliff (dwf).
 - **Northern California:** Pebble Beach (pb), Spyglass Hill (spy), Pasatiempo (pt), Yocha Dehe (yd), Northwood (nw).
 - **Oregon & Washington:** Bandon Dunes (bd), Pacific Dunes (pd), Bandon Trails (bt), Sheep Ranch (sr), Chambers Bay (cb), Gamble Sands (gs).
 - **International (hidden):** Pineapple Valley (pv), Black Mountain (bm), Palm Hills (ph), Fuji Classic (fuji), Kawana Fuji (kw), Jack's Point (jp), Te Arai Links South (ta), Fairmont Banff Springs (bs).
@@ -80,7 +80,7 @@ How we use them: render the same view in the game (tee, fairway, green, map) wit
 
 ### Packs provided so far
 
-- Course photo packs: Bandon Trails, Banff Springs, The Crossings at Carlsbad, Dairy Creek (9 holes), Monarch Beach, Pasatiempo, Pebble Beach, PGA West Stadium, Rams Hill, Sheep Ranch, Soule Park, Spyglass Hill, Steele Canyon, Te Arai Links, Torrey Pines North, Torrey Pines South, Yocha Dehe. Oak Quarry came as a tee-box PDF.
+- Course photo packs: Bandon Trails, Banff Springs, Desert Willow Firecliff, PGA West Mountain, The Crossings at Carlsbad, Dairy Creek (9 holes), Monarch Beach, Pasatiempo, Pebble Beach, PGA West Stadium, Rams Hill, Sheep Ranch, Soule Park, Spyglass Hill, Steele Canyon, Te Arai Links, Torrey Pines North, Torrey Pines South, Yocha Dehe. Oak Quarry came as a tee-box PDF.
 - Every-shot packs: Black Mountain, Pineapple Valley (holes 2 to 18; hole 1 was not played), Palm Hills (84 stills, 5 shots missing where the video was cut).
 
 ## 7. Adding or rebuilding a course
@@ -92,7 +92,20 @@ Course data per key K:
 - Imagery: `assets/K_aerial.jpg` (extent set by `aerial: [x0, x1, y0, y1]` in metres), `K_mid.jpg/.json` (6 km ring), `K_far.jpg/.json` (14.4 km ring), `K_trees.json` (x, y, radius triples).
 - Card: `cards/K.jpg`, 480x330. Settings: the `COURSES` entry in `game.js`. Scorecard: `tools/cards_wa.json` (par, si, tee names, yards per tee).
 
-Data gathering happens in Jeff's Chrome through the Claude in Chrome tools, because the workspace shell cannot reach OSM, imagery or elevation hosts:
+**Since Dec 14 the workspace can reach the data hosts directly** (Jeff allowed api.openstreetmap.org, server.arcgisonline.com,
+elevation.nationalmap.gov and s3.amazonaws.com in Settings, Capabilities). Use `tools/fetch_direct.py` (no Chrome needed):
+
+- `python3 fetch_direct.py osm K lat0 lon0 x0 x1 y0 y1` writes `K_feat.json` for mk_geo.py.
+- `... aerial K lat0 lon0 x0 x1 y0 y1 mpp` writes `aerial/K_raw.png` and `assets/K_aerial.jpg` (Esri, reprojected to local metres).
+- `... elev K lat0 lon0 x0 x1 y0 y1 4` writes `elev_K.txt` (USGS 3DEP, keeps the grid in /tmp/K_elev.npy). The 3DEP export
+  silently widens the box to keep square pixels, so the script asks in Web Mercator with f=json and samples by the extent it reports.
+- `... rings K lat0 lon0` writes the mid and far backdrops (then run bake_mid3.py K).
+- After that: teefit / teeridge.py (fills dips between tee pads) / bunkerclip / fixC / capgreens, gen_trees_strict.py, roofs.py for houses.
+
+Chrome screenshots stopped working on Dec 14 (script injection times out on every page), so the old route below is a fallback only.
+Chrome JS still runs and can read same-origin images as pixel statistics (that is how the Mountain Course hole diagrams were read).
+
+Old route, Chrome:
 
 1. Load the helpers in a tab: `eval(await (await fetch('https://raw.githubusercontent.com/eaglerockavenue/Real-course-golf/main/tools/pd_tab.js')).text())`. Overpass is banned for us. Fetch OSM from `api.openstreetmap.org/api/0.6/map.json` in small bbox tiles, and use nominatim to find the course.
 2. Imagery: Esri via `drawImg` (pd_tab.js) or Google satellite tiles. Google is sharper and greener but teal-tinted; correct it roughly with R*1.1+6 and B*0.62. Elevation: USGS 3DEP via `addGrid` and `ring` in the US, terrarium tiles abroad.
@@ -113,6 +126,9 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 
 ## 9. Open to-dos
 
+- **PGA West Mountain:** confirm the routing of holes 3, 4, 5, 8 and 10 to 13 with Jeff; refine greens (ovals) against the pack.
+- **Firecliff:** tee 14 shows a smeared bank from the forward tee pad edge; the mid backdrop SW of the course reads as a pale hill.
+
 - **Bandon Trails:** Jeff mentioned "the Trails tasks". The course is built (Coore & Crenshaw, OSM holes) and its full photo pack was provided, but the repo history shows no hole-by-hole photo pass against that pack. The exact list he meant could not be recovered from the old chat, so ask him what he wants changed, then compare all 18 holes against the pack.
 - **Palm Hills (ph):** live since Dec 13. Holes were placed by hand from the club's yardage book (https://www.palmhills-golf.com/wp-content/uploads/2025/03/c1.webp to c18.webp) and the satellite photo. The back nine matches the book well (11 over the pond, water in the middle of 12, water by 13's green, 14 doglegs left around the creek). The front nine routing in the west end is a best reading and may be wrong; Jeff may have played it on his Hua Hin trip, so ask. Greens are mostly 30x24 m ovals because photo detection found few. There are no fairway polygons (the game draws turf from the aerial). Elevation is SRTM, flattened inside the course. About 12,900 trees fill the forest hill; check that it runs smoothly on his phone. Next: compare against the 84 stills and refine greens and bunkers. Notes in `tools/ph_notes.md`.
 - **PGA West Stadium:** railroad-tie and rock walls, stadium mounds on 18 and a desert tree mix are done. The tee views on 4, 6 and 13 look heavier with water or sand than his photos; the layouts were checked against the satellite and are right, and the difference is the phone's narrow view. Left as is unless he asks.
@@ -122,7 +138,17 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - **Seasons:** add season options course by course over time.
 - Jeff passed for now on round stats, shot replay, a friends challenge, a daily challenge and penalty-drop options.
 
-## 10. Recent changes (Dec 13 to 14)
+## 10. Recent changes (Dec 14 evening)
+
+- Desert Willow Firecliff (dwf) added: OSM holes, 18/18 autoplay. New course option `carries: 1` keeps desert sand and scrub
+  across forced carries (desert mode no longer paints a 26 m turf strip along the hole line).
+- PGA West Mountain (pwm) added: routing hand-traced (see tools/pwm_notes.md; holes 3, 4, 5, 8 and 10 to 13 are a best reading,
+  ask Jeff). Uses scrub + desert + carries + turfNorm 0.42, houses from roofs.py.
+- 32 unused files (DeBell reference photos, two old images) removed from the live artifact to stay under its 512-file cap.
+  They are still in the repo. The artifact holds about 500 files now, so check the count before adding a course.
+- Default tee: neither new course has Blue tees, so White is the default on both.
+
+## 10b. Changes Dec 13 to 14
 
 - PGA West: walls, mounding on 18, tree mix.
 - Removed the in-game sound button. The HUD, club picker and meter fade out while the ball is in the air.
