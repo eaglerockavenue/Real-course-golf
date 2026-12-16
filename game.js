@@ -468,7 +468,7 @@ const COURSES = {
       17: [{ type: 'bridge', at: [-358, -40], ang: 114, len: 8, w: 2.4, stone: 1 }, { type: 'stones', color: 0xbdb6a8, pts: [[-335.6,14.1,0.91],[-333.6,16.4,0.83],[-344.8,11.0,1.07],[-339.2,4.5,0.57],[-351.1,-7.4,0.95],[-340.1,1.2,0.98],[-344.4,-15.8,0.7],[-348.1,2.2,0.73],[-358.5,-29.3,1.01],[-363.1,-41.0,1.04],[-356.8,-23.6,1.05],[-350.8,-30.6,0.54],[-366.6,-46.7,1.06],[-371.2,-57.0,0.86],[-357.1,-45.0,0.52],[-364.6,-60.8,0.87],[-366.7,-63.9,0.84],[-374.5,-76.7,0.72],[-378.1,-67.3,0.51],[-375.8,-80.6,0.63],[-386.9,-89.8,0.81],[-376.8,-84.5,0.8],[-390.9,-99.1,0.89],[-377.6,-85.0,0.84],[-386.6,-106.1,0.66],[-393.1,-105.7,0.57],[-393.5,-107.5,0.73],[-390.2,-116.3,0.67],[-403.1,-145.1,0.77],[-400.5,-138.2,0.9],[-396.2,-128.9,0.67],[-401.9,-126.1,1.02],[-406.4,-149.1,0.73],[-405.8,-149.1,0.54],[-411.6,-158.6,0.82],[-423.7,-164.0,1.07]] }, { type: 'trees', kind: 'pepper', pts: [[-330, -40, 12], [-332, -100, 11]] }, { type: 'trees', kind: 'syc', pts: [[-320, -70, 16], [-395, -60, 15], [-400, -30, 14]] }],
       18: [{ type: 'stones', color: 0xbdb6a8, pts: [[-272.5,297.6,0.62],[-270.3,290.5,0.46],[-272.0,277.6,0.78],[-272.0,279.2,0.55],[-270.3,289.2,0.35],[-261.1,253.9,0.54],[-259.7,264.3,0.52],[-265.1,274.2,0.62],[-262.3,257.6,0.79],[-265.0,274.5,0.46],[-251.2,251.9,0.71],[-249.0,248.1,0.39],[-246.2,246.9,0.7],[-249.3,243.5,0.73],[-242.4,243.1,0.56],[-238.1,240.5,0.53],[-227.5,235.8,0.73],[-226.3,234.3,0.76],[-230.1,236.6,0.81],[-236.6,235.5,0.58]] }, { type: 'bridge', at: [-262, 262], ang: 30, len: 7, w: 2.4, stone: 1 }, { type: 'trees', kind: 'syc', pts: [[-280, 230, 17], [-292, 270, 16], [-300, 310, 18], [-180, 300, 16], [-170, 260, 15]] }],
       14: [{ type: 'palms', h: 13, pts: [[-520, -282], [-530, -290], [-545, -284], [-498, -276]] }, { type: 'plants', kind: 'opuntia', r: 1.1, dense: 1.6, pts: [[-560, -165, 3], [-540, -160, 3], [-520, -158, 3], [-500, -158, 3]] }, { type: 'trees', kind: 'pepper', pts: [[-600, -175, 12], [-640, -180, 11]] }, { type: 'trees', kind: 'syc', pts: [[-470, -255, 15], [-450, -230, 16]] }],
-      13: [{ type: 'creek', w: 2.0, pts: [[-712, -250], [-716, -268], [-714, -286], [-718, -304], [-722, -322]] }, { type: 'stones', color: 0xbdb6a8, pts: [[-715.6,-254.7,0.65],[-717.4,-265.6,0.59],[-711.0,-253.9,0.41],[-717.7,-262.3,0.73],[-709.5,-251.5,0.69],[-711.9,-285.1,0.46],[-711.6,-284.2,0.75],[-716.9,-279.5,0.62],[-712.1,-279.4,0.6],[-716.8,-281.5,0.68],[-714.1,-295.6,0.59],[-712.9,-290.6,0.48],[-715.1,-302.0,0.6],[-715.6,-302.0,0.54],[-714.2,-297.3,0.67],[-723.8,-320.8,0.57],[-718.2,-316.6,0.42],[-716.8,-311.4,0.71],[-716.4,-307.7,0.65],[-724.3,-320.2,0.45]] }, { type: 'trees', kind: 'euc', pts: [[-900, -308, 22], [-860, -310, 24], [-820, -306, 21]] }, { type: 'trees', kind: 'pepper', pts: [[-740, -250, 12], [-760, -320, 11]] }],
+      13: [{ type: 'coyote', pts: [[-695, -324], [-679, -309]] }, { type: 'creek', w: 2.0, pts: [[-712, -250], [-716, -268], [-714, -286], [-718, -304], [-722, -322]] }, { type: 'stones', color: 0xbdb6a8, pts: [[-715.6,-254.7,0.65],[-717.4,-265.6,0.59],[-711.0,-253.9,0.41],[-717.7,-262.3,0.73],[-709.5,-251.5,0.69],[-711.9,-285.1,0.46],[-711.6,-284.2,0.75],[-716.9,-279.5,0.62],[-712.1,-279.4,0.6],[-716.8,-281.5,0.68],[-714.1,-295.6,0.59],[-712.9,-290.6,0.48],[-715.1,-302.0,0.6],[-715.6,-302.0,0.54],[-714.2,-297.3,0.67],[-723.8,-320.8,0.57],[-718.2,-316.6,0.42],[-716.8,-311.4,0.71],[-716.4,-307.7,0.65],[-724.3,-320.2,0.45]] }, { type: 'trees', kind: 'euc', pts: [[-900, -308, 22], [-860, -310, 24], [-820, -306, 21]] }, { type: 'trees', kind: 'pepper', pts: [[-740, -250, 12], [-760, -320, 11]] }],
       9: [{ type: 'plants', kind: 'opuntia', r: 1.1, dense: 1.6, pts: [[-44, 5, 3], [-56, 20, 3], [-67, 34, 3], [-79, 49, 3], [-91, 64, 3]] }, { type: 'trees', kind: 'syc', pts: [[-71, 176, 15], [-85, 202, 16], [-96, 222, 14], [-112, 242, 15], [-140, 268, 16]] }] },
     name: 'Coyote Hills', place: 'Fullerton, CA', by: 'Cal Olson & Payne Stewart (1996)', hazard: 'Penalty area', aerial: [-1120, 1120, -460, 460] },
   jp: { trees3d: 1, hq: 1, hqLook: 'forest', mid: 1, scrub: 1, haze: '#c4ced8', treeStyle: { pine: 0.25, euc: 0, oak: 0.25, hMul: 0.8 },
@@ -1659,7 +1659,7 @@ function addPondReeds(hole, bb) {
       if (sd) for (let k = 0; k < 2; k++) { const dx = p[0] - sd.c[0], dy = p[1] - sd.c[1], L = Math.hypot(dx, dy) || 1, o = 2.5 + r() * 6; list.push({ x: p[0] + dx / L * o + (r() - 0.5) * 3, y: p[1] + dy / L * o + (r() - 0.5) * 3, r: 0.45 + r() * 0.4, kind: 'grass', shrub: true }); } } }
   if (list.length) addTreeCards(holeGroup, list, r);
 }
-let WALLS = [], FALLS = [];
+let WALLS = [], FALLS = [], CRITTERS = [];
 function flagMaterial() { const C = COURSES[S.course];
   if (!C.flagCheck) return new THREE.MeshLambertMaterial({ color: C.flag || 0xe0612f, side: THREE.DoubleSide });
   const c = document.createElement('canvas'); c.width = 120; c.height = 80; const g = c.getContext('2d'); g.fillStyle = '#f4f2ea'; g.fillRect(0, 0, 120, 80);
@@ -2054,6 +2054,15 @@ function buildExtras(hole) {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.28), new THREE.MeshLambertMaterial({ map: new THREE.CanvasTexture(c), transparent: true, alphaTest: 0.4, side: THREE.DoubleSide }));
       const [x, y] = ex.at; m.position.set(x, height(x, y) - ZB + 0.14, -y); m.rotation.y = ex.rot || 0; m.castShadow = true; holeGroup.add(m); }
     if (ex.type === 'tufts') { const r = seeded(57); addTreeCards(holeGroup, resample(ex.pts, ex.step || 2).flatMap(p => [0, 1].map(() => ({ x: p[0] + (r() - 0.5) * (ex.w || 2), y: p[1] + (r() - 0.5) * (ex.w || 2), r: (ex.r || 0.8) * (0.7 + r() * 0.6), kind: ex.kind || 'pampas', tint: ex.tint, shrub: true }))), r); }
+    if (ex.type === 'coyote') {
+      // a coyote from Jeff's video that trots between two points, pauses, and turns back (9-frame walk cycle in assets/coyote.png)
+      const tex = new THREE.TextureLoader().load('assets/coyote.png'); tex.repeat.set(1 / 3, 1 / 3);
+      const Wc = ex.w || 1.35, Hc = Wc * 175 / 256, mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide, color: 0xeee6da, fog: true });
+      const geo = new THREE.PlaneGeometry(Wc, Hc); geo.translate(0, Hc / 2 - 0.04, 0); const m = new THREE.Mesh(geo, mat); m.castShadow = true;
+      const sh = new THREE.Mesh(new THREE.CircleGeometry(0.5, 16), new THREE.MeshBasicMaterial({ color: 0x1e2614, transparent: true, opacity: 0.28, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.scale.set(1.25, 0.45, 1);
+      holeGroup.add(m); holeGroup.add(sh); const pts = ex.pts, len = Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]);
+      CRITTERS.push({ m, sh, tex, pts, len, speed: ex.speed || 1.1, pause: ex.pause || 2.2, t0: performance.now() });
+    }
     if (ex.type === 'falls') {
       // a stepped stone cascade into the pond, from the player's photos
       const [x, y] = ex.at, ang = Math.atan2(ex.face[0] - x, -(ex.face[1] - y)), z0 = ex.z0 !== undefined ? ex.z0 : height(x, y) - ZB, H = ex.h, Wd = ex.w;
@@ -2261,7 +2270,7 @@ function buildHole(hi, extra) {
   for (const hl of HILLS) for (const p of hl.poly) if (lineDist(p[0], p[1], hole.line).d < 140) pts.push(p);
   const bb = bboxOf(pts, COURSES[S.course].holePad || 115); bb.x0 = Math.max(bb.x0, E.X0 + 1); bb.x1 = Math.min(bb.x1, E.X1 - 1); bb.y0 = Math.max(bb.y0, E.Y0 + 1); bb.y1 = Math.min(bb.y1, E.Y1 - 1);
   if (holeGroup) { scene.remove(holeGroup); holeGroup.traverse(o => { if (o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); if (o.material) for (const mm of [].concat(o.material)) if (!mm.userData.keep) { if (mm.map) mm.map.dispose(); mm.dispose(); } }); }
-  holeGroup = new THREE.Group(); scene.add(holeGroup); FALLS = [];
+  holeGroup = new THREE.Group(); scene.add(holeGroup); FALLS = []; CRITTERS = [];
   tuckCanyon(bb);
   const paint = paintHole(hole, bb);
   const step = COURSES[S.course].meshStep || 3; const nx = Math.ceil((bb.x1 - bb.x0) / step) + 1, ny = Math.ceil((bb.y1 - bb.y0) / step) + 1;
@@ -2414,6 +2423,22 @@ function sfx(kind, k = 1) {
   if (kind === 'cup') { for (let i = 0; i < 3; i++) blip(c, { f: 2100 - i * 260, dur: 0.09, vol: 0.18 - i * 0.04, at: i * 0.075 }); blip(c, { f: 220, f2: 140, dur: 0.18, vol: 0.25, at: 0.24 }); }
   if (kind === 'lip') { blip(c, { f: 1900, dur: 0.07, vol: 0.16 }); blip(c, { f: 1500, dur: 0.06, vol: 0.1, at: 0.09 }); }
   if (kind === 'cheer') { hiss(c, { dur: 1.6, vol: 0.12, f: 1400, q: 0.5, attack: 0.25 }); }
+}
+// critters: walk out along the path, pause, walk back; billboard toward the camera and mirror to face the way it walks
+function critterTick(now) {
+  for (const c of CRITTERS) {
+    const walk = c.len / c.speed, cyc = 2 * (walk + c.pause), t = ((now - c.t0) / 1000) % cyc;
+    let u, dir, moving = true;
+    if (t < walk) { u = t / walk; dir = 1; } else if (t < walk + c.pause) { u = 1; dir = 1; moving = false; }
+    else if (t < 2 * walk + c.pause) { u = 1 - (t - walk - c.pause) / walk; dir = -1; } else { u = 0; dir = -1; moving = false; }
+    const [a, b] = c.pts, x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u, z = height(x, y) - ZB;
+    c.m.position.set(x, z, -y); c.sh.position.set(x, z + 0.03, -y);
+    const dx = camera.position.x - x, dz = camera.position.z + y; c.m.rotation.y = Math.atan2(dx, dz); c.sh.rotation.z = Math.atan2(b[1] - a[1], b[0] - a[0]);
+    // which way is it walking on screen? compare the walk direction with the camera's right vector
+    const mx = (b[0] - a[0]) * dir, mz = -(b[1] - a[1]) * dir, rx = dz, rz = -dx, right = mx * rx + mz * rz > 0;
+    const f = moving ? Math.floor(now / 95) % 9 : 4, col = f % 3, row = 2 - Math.floor(f / 3);
+    c.tex.repeat.x = right ? 1 / 3 : -1 / 3; c.tex.offset.set(right ? col / 3 : (col + 1) / 3, row / 3);
+  }
 }
 // ambience: wind that follows the wind speed, and birds now and then
 function ambience(on) {
@@ -3048,7 +3073,7 @@ function frame(now) {
       if (P.res.holed && !P.cupped && P.t >= pts[pts.length - 1][3]) { P.cupped = 1; sfx('cup'); }
       if (P.t >= pts[pts.length - 1][3] + 0.9) { S.play = null; finishShot(P); }
     }
-    birdTick(now); cur.cloth.rotation.y = Math.atan2(S.wind[1], S.wind[0]) + Math.sin(now / 300) * 0.15; for (const t of FALLS) t.offset.y = (now / 700) % 1;
+    birdTick(now); cur.cloth.rotation.y = Math.atan2(S.wind[1], S.wind[0]) + Math.sin(now / 300) * 0.15; for (const t of FALLS) t.offset.y = (now / 700) % 1; critterTick(now);
     const dcam = camera.position.distanceTo(ball.position); const bs = clamp(dcam / 14, 1, 9); ball.scale.set(bs, bs, bs); ballShadow.scale.set(bs, bs, bs);
     const sc = clamp(camera.position.distanceTo(cur.flag.position) / 45, 1, 14); cur.flag.scale.set(sc, sc, sc);
     GTIME.value = now / 1000; if (WATERMAT) WATERMAT.uniforms.uTime.value = now / 1000; if (OCEANMAT) OCEANMAT.uniforms.uTime.value = now / 1000; if (S.mode === 'aim' || S.mode === 'meter') updateGrass();
