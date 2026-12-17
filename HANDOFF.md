@@ -165,3 +165,10 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - Default to the Blue tees, no tee picker. Keep the international courses hidden.
 - He wants a clean, uncluttered play screen. Ask before adding buttons to it.
 - If image generation is ever needed, use Nano Banana Pro, never ElevenLabs.
+
+### Moorpark CC photo pass (Dec 16)
+- Jeff's photos: all of Creekside 1 to 9 (signs + tee/green panos), plus a few Ridgeline signs (6, 7, 9). He did not play Ridgeline or Canyon Crest fully.
+- Creekside tees from the stone signs: Black/Blue/White/Red/Yellow, default Blue. Ridgeline and Canyon Crest have no tee sets yet (only 3 Ridgeline signs).
+- New `pylons` extra (transmission lines from OSM power=line, tools/mp_power.json): twin tan H-frame 220kV runs, a gray lattice run, a 66kV pole line; towers merged into one mesh per run (mergeG helper), wires as LineSegments with sag.
+- `bridge` now takes `truss: 1` (brown steel truss sides, like the Creekside cart bridges). Three OSM cart bridges placed.
+- Water tanks from OSM storage_tank, agave field and pampas at Creekside 5 tee, two fan palms between Creekside 8 green and 9 tee, tree mix now pepper-heavy with sycamores. All shared via MP_X on mpr/mpc/mpk.
