@@ -149,8 +149,9 @@ def dem(lat0, lon0, X0, Y0, nx, ny, S, chunk=1500):
     jobs = [(r0, c0) for r0 in range(0, Hd, chunk) for c0 in range(0, Wd, chunk)]
     with cf.ThreadPoolExecutor(4) as ex:
         for r0, c0, a in ex.map(lambda j: piece(*j), jobs): out[r0:r0 + a.shape[0], c0:c0 + a.shape[1]] = a
-    bad = (out < -1000) | ~np.isfinite(out)
-    if bad.any(): out[bad] = np.median(out[~bad])
+    # no-data (open ocean, -3.4e38 / 3.4e38 or odd negatives) becomes sea level
+    bad = ~np.isfinite(out) | (out < -60) | (out > 9000)
+    if bad.any(): out[bad] = 0.0 if (bad.mean() < 0.9) else np.median(out[~bad]) if (~bad).any() else 0.0
     gx, gy = np.meshgrid(X0 + np.arange(nx) * S, Y0 + np.arange(ny) * S); la, lo = toLL(gx, gy)
     ci = ((mx(lo) - MX0) / px_m - 0.5).astype(np.float32); ri = ((MY1 - my(la)) / px_m - 0.5).astype(np.float32)
     z = cv2.remap(out, ci, ri, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
