@@ -67,7 +67,7 @@ const COURSE_SECTIONS = [
   ['Palm Springs Desert', ['pgw', 'pwm', 'srk', 'dwf']],
   ['Northern California', ['pb', 'spy', 'pt', 'yd', 'nw']],
   ['Oregon & Washington', ['bd', 'pd', 'bt', 'sr', 'cb', 'gs']],
-  ['International', ['pv', 'bm', 'ph', 'fuji', 'kw', 'jp', 'ta', 'bs'], 'intl']];
+  ['International', ['pv', 'bm', 'ph', 'nik', 'fuji', 'kw', 'jp', 'ta', 'bs'], 'intl']];
 // the overseas courses are an Easter egg: tap the menu title five times to show or hide them
 // a section is open when the player opened it, or by default when it holds the selected course
 // a hero snapshot for each region heading in the menu (rendered from the course, see heroes/)
@@ -170,6 +170,9 @@ const COURSES = {
   lv: { trees3d: 1, mid: 1, lush: 1, haze: '#c6d3de', treeStyle: { pine: 0.35, euc: 0.25, hMul: 1 }, name: 'Los Verdes', place: 'Rancho Palos Verdes, CA', by: 'William F. Bell (1964)', aerial: [-639.0, 641.0, -1041.0, 1039.0] },
   tr: { trees3d: 1, mid: 1, waste: 1, shrubMax: 2.2, nativeClear: 10, haze: '#b9c2c8', treeStyle: { pine: 0.1, euc: 0.14, oak: 0.3, pepper: 0.12, hMul: 1 }, name: 'Tierra Rejada', place: 'Moorpark, CA', by: 'Robert E. Cupp (1999)', hazard: 'Penalty area', aerial: [-928.0, 928.25, -981.25, 978.75] },
   av: { trees3d: 1, extras: {3: [{type: 'falls', at: [-407.0, -186.8], face: [-403, -178], w: 3.5, h: 2, rock: 13219994}], 11: [{type: 'falls', at: [506.4, -88.4], face: [509, -104], w: 4, h: 2.2, rock: 13219994}, {type: 'bougain', rel: 1, colors: [14172188, 15229982, 12724778], pts: [[12, -14], [17, -14], [22, -13], [27, -12], [32, -12], [37, -11], [42, -11], [47, -12]]}], 12: [{type: 'falls', at: [540.0, 139.5], face: [523, 126], w: 5, h: 2.4, rock: 13219994}], 14: [{type: 'bougain', rel: 1, colors: [14708766, 13777954, 15245344], pts: [[8, -9], [12, -10], [16, -11], [20, -12], [8, 9], [12, 10]]}], 5: [{type: 'bougain', rel: 1, pts: [[-6, -26], [-2, -27], [2, -27], [6, -26]], colors: [12851244, 14166576, 11540298]}], 18: [{type: 'falls', at: [306, -682], face: [311, -696], w: 4, h: 2.2, rock: 13219994}]}, scrub: 1, scrubCorr: 1, pondRocks: 1, pondRockColor: 0xb9a888, rockColor: 0xc9b89a, mid: 1, lush: 1, haze: '#c6d3de', treeStyle: { pine: 0.3, euc: 0.45, syc: 0.05, hMul: 1.35, allMul: 1.25 }, photoPalms: 1, name: 'Aviara', place: 'Carlsbad, CA', by: 'Arnold Palmer & Ed Seay (1991)', hazard: 'Penalty area', aerial: [-699.0, 786.0, -1401.0, 951.0] },
+  nik: { trees3d: 1, hq: 1, mid: 1, lush: 1, turf: ['rgba(86,124,58,0.32)', 'rgba(206,214,188,1)'], stripes: 1.8, haze: '#c4d2da', sand: 'rgba(218,200,164,0.9)',
+    treeStyle: { pine: 0, euc: 0.15, oak: 0.85, autumn: 0, wide: 1.3, hMul: 1.05 }, tees: { names: ['Blue'], def: 0, yards: [[573, 183, 431, 328, 207, 519, 503, 237, 490, 376, 161, 491, 548, 150, 436, 227, 338, 559]] },
+    name: 'Nikanti', place: 'Nakhon Pathom, Thailand', by: 'Pirapon Namatra (2014)', hazard: 'Penalty area', aerial: [-640, 640, -780, 660] },
   ph: { trees3d: 1, hq: 1, mid: 1, lush: 1, forest: 1, pondRocks: 1, turf: ['rgba(86,118,58,0.32)', 'rgba(206,212,188,1)'], stripes: 1.8, haze: '#b9cbd8', sand: 'rgba(214,190,150,0.9)',
     treeStyle: { pine: 0, euc: 0.1, oak: 0.9, autumn: 0, wide: 1.4, hMul: 1.1 }, tees: { names: ['Blue', 'Yellow', 'White', 'Red'], def: 0, yards: [[401,507,194,408,361,364,547,175,402,432,162,552,393,384,174,574,441,416],[369,456,175,374,337,356,499,141,377,403,146,528,364,342,151,548,406,386],[341,435,159,356,316,335,483,128,357,378,139,508,353,321,151,528,371,375],[301,393,129,319,260,272,432,107,310,365,128,434,311,292,128,486,344,338]] },
     name: 'Palm Hills', place: 'Cha-am · Hua Hin, Thailand', by: 'Max Wexler (1992)', hazard: 'Penalty area', aerial: [-1480, 1440, -830, 830] },

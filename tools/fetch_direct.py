@@ -158,6 +158,26 @@ def dem(lat0, lon0, X0, Y0, nx, ny, S, chunk=1500):
     print('dem', (nx, ny), 'S', S, 'src', (Wd, Hd), 'z', round(float(z.min()), 1), round(float(z.max()), 1))
     return z
 
+TERR = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'
+def dem_terrarium(lat0, lon0, X0, Y0, nx, ny, S, z=14):
+    """Outside the US: Mapzen terrarium tiles (SRTM-based, ~30 m). Same grid convention as dem()."""
+    KX, toLL, _ = ctx(lat0, lon0)
+    gx, gy = np.meshgrid(X0 + np.arange(nx) * S, Y0 + np.arange(ny) * S); la, lo = toLL(gx, gy); px, py = merc(la, lo, z)
+    tx0, tx1 = int(px.min() // 256), int(px.max() // 256); ty0, ty1 = int(py.min() // 256), int(py.max() // 256)
+    mos = np.zeros(((ty1 - ty0 + 1) * 256, (tx1 - tx0 + 1) * 256), np.float32)
+    def one(j):
+        tx, ty = j; r = get(TERR.format(z=z, x=tx, y=ty)); assert r is not None, 'terrarium tile failed'
+        a = np.asarray(Image.open(io.BytesIO(r.content)).convert('RGB')).astype(np.float32)
+        return j, a[..., 0] * 256 + a[..., 1] + a[..., 2] / 256 - 32768
+    with cf.ThreadPoolExecutor(8) as ex:
+        for (tx, ty), a in ex.map(one, [(tx, ty) for ty in range(ty0, ty1 + 1) for tx in range(tx0, tx1 + 1)]):
+            mos[(ty - ty0) * 256:(ty - ty0 + 1) * 256, (tx - tx0) * 256:(tx - tx0 + 1) * 256] = a
+    out = cv2.remap(mos, (px - tx0 * 256 - 0.5).astype(np.float32), (py - ty0 * 256 - 0.5).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    print('terrarium', (nx, ny), 'S', S, 'z', round(float(out.min()), 1), round(float(out.max()), 1))
+    return out
+
+if os.environ.get('DEM') == 'terrarium': dem = dem_terrarium  # e.g. DEM=terrarium python3 fetch_direct.py elev ...
+
 def elev(K, lat0, lon0, x0, x1, y0, y1, S=4):
     from hi_elev import write_elev
     nx = int((x1 - x0) / S) + 1; ny = int((y1 - y0) / S) + 1
