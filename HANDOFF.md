@@ -179,8 +179,10 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - Coyote Hills 18: stream with a tiny waterfall in front of the green (creek extra with new `rs` rock scale and `plants` density options; falls extra takes `rs`). New course option `creeks: [{ pts, w }]` makes the stream a penalty area.
 - Moorpark barrancas: new course option `obZones` (MP_OB, 104 polygons from DEM troughs minus aerial turf, within 85 m of a hole) returns 'ob' after real fairway polygons and before the mown corridor; scrub fills them (0.9 density) and nativeClear skips them. Applied to all three nines; Jeff confirmed only Creekside (e.g. hole 2).
 
-- **Built but not published (artifact at 507 of 512 files):** Nikanti `nik`, Half Moon Bay Ocean `hmo`, La Purisima `lpg`. Each needs 9 files.
-  Waiting on Jeff's answer about merging each course's small data files into one per course to free slots.
+- **Dec 18: one data file per course.** build.py packs geo, elev and the small asset json (far, trees, mid, greens) into
+  `data/<src key>.json`; game.js `getPack()` loads it. The live artifact went from 507 to 301 files (cap 512); each new course now
+  adds 5 files (aerial, far.jpg, mid.jpg, card, data json). Publish in calls of at most 256 paths (files plus remove together).
+  Nikanti, Half Moon Bay Ocean and La Purisima are live.
 - **SilverRock `srk`:** live. East lakes traced from the photo (OSM's lake covered fairways 10-12); hole 12 tees from the east bank.
 - **Nikanti `nik`:** no hole-by-hole card in the pack; one Blue tee set from the vlog HUD yardages (13 holes) and mapped lengths.
 - **Half Moon Bay Ocean `hmo`:** OSM refs are "Ocean N" / "Old N" (retagged before mk_geo). Holes 4 and 18 keep the mapped back

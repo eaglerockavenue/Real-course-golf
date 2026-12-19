@@ -535,14 +535,15 @@ function teeLine(h, key) {
   const rest = []; let acc = 0; for (let i = 1; i < line.length; i++) { acc += dist2(line[i - 1], line[i]); if (acc > s + 5) rest.push(line[i]); }
   if (!rest.length) rest.push(line[line.length - 1]); return [best ? best.slice(0, 2) : [p[0], p[1]], ...rest];
 }
-// course text data lives in data/geo_K.txt and data/elev_K.txt and is fetched the first time a course is opened
-const TXT = {};
-async function getTxt(name) {
-  if (TXT[name]) return TXT[name];
-  for (let i = 0; i < 3; i++) { try { const r = await fetch(`data/${name}.txt`); if (r.ok) return (TXT[name] = await r.text()); } catch (e) { } await new Promise(res => setTimeout(res, 600 * (i + 1))); }
-  throw new Error('Could not load ' + name);
+// each course's data lives in one file, data/<src key>.json: { geo: {course: text}, elev, far, trees, mid?, greens? },
+// fetched the first time a course is opened
+const TXT = {}, PACK = {};
+async function getPack(key) {
+  if (PACK[key]) return PACK[key];
+  for (let i = 0; i < 3; i++) { try { const r = await fetch(`data/${key}.json`); if (r.ok) return (PACK[key] = await r.json()); } catch (e) { } await new Promise(res => setTimeout(res, 600 * (i + 1))); }
+  throw new Error('Could not load ' + key);
 }
-const courseTxt = key => Promise.all([getTxt('geo_' + key), getTxt('elev_' + (COURSES[key].src || key))]);
+const courseTxt = async key => { const s = COURSES[key].src || key, p = await getPack(s); TXT['geo_' + key] = p.geo[key]; TXT['elev_' + s] = p.elev; };
 function buildFeatures(key) {
   D = parseGeo(TXT['geo_' + key]);
   E = parseElev(TXT['elev_' + (COURSES[key].src || key)]);
@@ -1047,16 +1048,16 @@ function photoMaterial(tex, detail, isMid, frostMask) {
 function loadImage(src) { return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('Could not load ' + src)); im.src = src; }); }
 async function loadAssets(ck) {
   const key = COURSES[ck].src || ck;
-  const [aer, far, farH, trees] = await Promise.all([loadImage(`assets/${key}_aerial.jpg`), loadImage(`assets/${key}_far.jpg`), fetch(`assets/${key}_far.json`).then(r => r.json()), fetch(`assets/${key}_trees.json`).then(r => r.json())]);
+  const [aer, far, PK] = await Promise.all([loadImage(`assets/${key}_aerial.jpg`), loadImage(`assets/${key}_far.jpg`), getPack(key)]), farH = PK.far, trees = PK.trees;
   const pc = document.createElement('canvas'); pc.width = aer.width; pc.height = aer.height; const pg = pc.getContext('2d', { willReadFrequently: true }); pg.drawImage(aer, 0, 0);
   let px = null; try { px = pg.getImageData(0, 0, aer.width, aer.height).data; } catch (e) { px = null; }
   let mid = null;
-  if (COURSES[ck].mid) { try { const [mi, mh] = await Promise.all([loadImage(`assets/${key}_mid.jpg`), fetch(`assets/${key}_mid.json`).then(r => r.json())]);
+  if (COURSES[ck].mid) { try { const mi = await loadImage(`assets/${key}_mid.jpg`), mh = PK.mid; if (!mh) throw new Error('no mid');
     const GW = COURSES[ck].greenWash; let miU = mi; if (GW) { const wc = document.createElement('canvas'); wc.width = mi.width; wc.height = mi.height; const wg = wc.getContext('2d'); wg.drawImage(mi, 0, 0); washCtx(wg, wc.width, wc.height, GW, COURSES[ck].washMul); miU = wc; }
     const c = document.createElement('canvas'); c.width = 512; c.height = 512; const cg = c.getContext('2d', { willReadFrequently: true }); cg.drawImage(miU, 0, 0, 512, 512);
     let mpx = null; try { mpx = cg.getImageData(0, 0, 512, 512).data; } catch (e) { }
     mid = { img: miU, h: mh, px: mpx }; } catch (e) { mid = null; } }
-  let gd = null; try { const r = await fetch(`assets/${key}_greens.json`); if (r.ok) gd = await r.json(); } catch (e) { gd = null; }
+  const gd = PK.greens || null;
   let farU = far; if (COURSES[ck].greenWash) { const wc = document.createElement('canvas'); wc.width = far.width; wc.height = far.height; const wg = wc.getContext('2d'); wg.drawImage(far, 0, 0); washCtx(wg, wc.width, wc.height, COURSES[ck].greenWash, COURSES[ck].washMul); farU = wc; }
   return { aer, far: farU, farH, trees, px, mid, gd };
 }
