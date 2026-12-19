@@ -206,3 +206,10 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - **The Lido `lid` (Sand Valley):** OSM holes named "Lido - N" (the whole resort is mapped: Sand Valley, Mammoth Dunes, Sedge Valley,
   Commons, Sandbox; the tiled download for it is svx_feat.json, origin 44.1750, -89.8600). The Esri aerial is from grow-in, so the
   turf is pale: `greenWash` plus removing an 868,000 m2 OSM "bunker" (the whole sand site). No photo pack yet; Jeff will send one.
+
+## Dec 19: hidden Las Vegas section ('intl', same five taps as International)
+- bhg Bali Hai (OSM BALI). Teefit pushed 9 and 11 onto other holes' tees, so both were put back. 2 in 5 trees are swapped for palm extras. Card has all four tees, Bali is the default.
+- cas Cascata: card is Black only (other tees not found per hole). Its hills come out yellow.
+- psn Snow Mountain (Black, Yellow), psu Sun Mountain (4 tees), pwf Wolf (Tournament, Black default, Yellow). OSM tags each hole with golf:course:name.
+- Pipeline script: /home/claude/pipe/run.sh K lat lon x0 x1 y0 y1 "course name". It handles teefit reverts and retries rings. add_entry.py adds a desert COURSES entry.
+- Title card heroes/vg.jpg comes from Bali Hai 16. Peaks are guesses: Mt Charleston W with snow, Sheep Range N.
