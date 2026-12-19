@@ -66,7 +66,7 @@ const COURSE_SECTIONS = [
   ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'cx', 'tps', 'tpn', 'stc', 'mad', 'rh']],
   ['Palm Springs Desert', ['pgw', 'pwm', 'srk', 'dwf']],
   ['Northern California', ['pb', 'spy', 'hmo', 'pt', 'yd', 'nw']],
-  ['Oregon & Washington', ['bd', 'pd', 'bt', 'sr', 'cb', 'gs', 'prn']],
+  ['Oregon & Washington', ['bd', 'pd', 'bt', 'sr', 'cb', 'gs', 'prn', 'pfz']],
   ['Wisconsin', ['ehl', 'wss']],
   ['International', ['pv', 'bm', 'ph', 'nik', 'fuji', 'kw', 'jp', 'ta', 'bs'], 'intl']];
 // the overseas courses are an Easter egg: tap the menu title five times to show or hide them
@@ -483,6 +483,16 @@ const COURSES = {
       [338, 500, 180, 290, 383, 369, 123, 548, 380, 328, 380, 271, 308, 125, 478, 441, 158, 400],
       [277, 421, 153, 243, 315, 369, 105, 468, 314, 328, 338, 234, 236, 105, 423, 441, 136, 350]] },
     name: 'Pronghorn Nicklaus', place: 'Bend, OR', by: 'Jack Nicklaus (2004)', hazard: 'Penalty area', aerial: [-780, 770, -880, 870] },
+  pfz: { trees3d: 1, hq: 1, mid: 1, desert: 1, scrub: 1, carries: 1, desertColor: 'rgba(150,150,122,0.72)', haze: '#cfd6dc', teePaint: 'rgba(98,140,58,0.85)',
+    peaks: [{ from: 232, to: 300, d: 42000, lo: 900, hi: 1900, snow: 1350, base: '#7d8794', seed: 5, massifs: [[0.2, 0.05, 1.0], [0.74, 0.05, 1.0], [0.8, 0.045, 0.96], [0.86, 0.05, 0.92]] }],
+    oakTint: [0.5, 0.6, 0.42], treeStyle: { pine: 0.55, oak: 0.45, hMul: 0.85 },
+    tees: { names: ['Tips', 'Black', 'Rust', 'Gold', 'Silver'], def: 1, yards: [
+      [435, 568, 468, 158, 412, 423, 496, 187, 676, 492, 181, 500, 472, 312, 515, 218, 377, 566],
+      [376, 541, 431, 138, 399, 410, 467, 168, 629, 458, 172, 473, 447, 300, 452, 209, 326, 538],
+      [360, 530, 386, 126, 364, 364, 438, 155, 577, 404, 152, 462, 403, 295, 435, 163, 310, 507],
+      [337, 496, 362, 115, 330, 317, 352, 135, 545, 373, 132, 439, 348, 288, 419, 130, 277, 471],
+      [275, 424, 299, 106, 282, 241, 313, 106, 502, 345, 87, 396, 316, 235, 340, 120, 257, 384]] },
+    name: 'Pronghorn Fazio', place: 'Bend, OR', by: 'Tom Fazio (2006)', hazard: 'Penalty area', aerial: [-500, 600, -900, 950] },
   dwf: { trees3d: 1, hq: 1, mid: 1, desert: 1, scrub: 1, carries: 1, desertColor: 'rgba(204,184,146,0.7)', haze: '#d6d4cc', teePaint: 'rgba(104,138,62,0.82)', flag: 0xf2c81e,
     peaks: [{ from: 262, to: 322, d: 18000, lo: 700, hi: 900, snow: 1450, base: '#8a7f84', seed: 3, massifs: [[0.55, 0.1, 0.6]] }, { from: 150, to: 262, d: 14000, lo: 520, hi: 700, snow: 99999, base: '#8d7f7a', seed: 7, massifs: [[0.45, 0.12, 0.35]] }, { from: -25, to: 95, d: 16000, lo: 380, hi: 420, snow: 99999, base: '#9a8c84', seed: 11 }],
     oakTint: [0.66, 0.74, 0.44], treeStyle: { pine: 0.02, euc: 0.12, pepper: 0.4, oak: 0.46, hMul: 0.72 },

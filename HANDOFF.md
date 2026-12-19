@@ -195,6 +195,8 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - **Dec 19 courses:** Annandale `ann` (canopy trees: `tools/canopy_trees.py` for grey-blue aerials), Pronghorn Nicklaus `prn`
   (Black default, sage desert, Cascade peaks), Erin Hills `ehl` and Whistling Straits `wss` (new Wisconsin section; Straits holes
   picked by hole name, Lake Michigan as `ocean.level 177.2`), LACC North `lan` (holes picked by start point; White default).
-- **Pronghorn Fazio `pfz`: on hold.** OSM maps only 2 Fazio holes, and the pack's "Stracka flyover" frames show a different,
-  Florida-style course (lakes and subdivisions), so they can't be used for routing. Needs a routing map. A wide aerial and OSM
-  features are downloaded (origin 44.1888, -121.1815, bbox -500..600, -900..950). The course lies west of the Nicklaus course.
+- **Pronghorn Fazio `pfz`:** live as a best reading (tools/mk_pfz.py, HOLES list). Sure: 1 (lake left of the tee, per the golfer still),
+  15-18 (OSM lines), 17 split greens, 18 around the island pond. Best reading: 2-14 (turf strips on the aerial, walking order,
+  OB fence on 3-5 and 14-16). The pack's Stracka "flyover" frames show a different, Florida-style course; don't use them.
+  The scorecard PDF (juniperpreserve.com/wp-content/uploads/2023/08/PRHF-SC.pdf) has a tiny routing diagram; if Jeff sends a
+  screenshot, re-route 2-14 against it. Greens are mostly 561 m2 ovals (photo detection found few).
