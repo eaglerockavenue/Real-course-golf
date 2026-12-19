@@ -68,7 +68,7 @@ const COURSE_SECTIONS = [
   ['Northern California', ['pb', 'spy', 'hmo', 'pt', 'yd', 'nw']],
   ['Oregon & Washington', ['bd', 'pd', 'bt', 'omd', 'sr', 'cb', 'gs', 'prn', 'pfz']],
   ['Wisconsin', ['ehl', 'wss', 'lid'], 'intl'],
-  ['Las Vegas', ['bhg', 'cas', 'psn', 'pwf'], 'intl'],
+  ['Las Vegas', ['bhg', 'cas', 'psn', 'psu', 'pwf'], 'intl'],
   ['International', ['pv', 'bm', 'ph', 'nik', 'fuji', 'kw', 'jp', 'ta', 'bs'], 'intl']];
 // the overseas courses are an Easter egg: tap the menu title five times to show or hide them
 // a section is open when the player opened it, or by default when it holds the selected course
@@ -579,6 +579,15 @@ const COURSES = {
       [398, 369, 540, 192, 396, 499, 470, 177, 446, 517, 359, 181, 527, 452, 162, 407, 441, 476],
       [382, 333, 524, 181, 376, 480, 410, 165, 431, 490, 325, 167, 487, 438, 138, 367, 361, 428]] },
     name: 'Paiute Wolf', short: 'Wolf', place: 'Las Vegas, NV', by: 'Pete Dye (2001)', hazard: 'Penalty area', aerial: [-950, 950, -500, 500] },
+  psu: { trees3d: 1, hq: 1, mid: 1, desert: 1, scrub: 1, carries: 1, desertColor: 'rgba(196,174,140,0.7)', haze: '#d8d3c8', teePaint: 'rgba(104,138,62,0.82)', flag: 0xf2c81e,
+    peaks: [{ from: 230, to: 295, d: 30000, lo: 800, hi: 1300, snow: 1000, base: '#86808a', seed: 3, massifs: [[0.5, 0.1, 0.8]] }, { from: 330, to: 359, d: 15000, lo: 600, hi: 880, snow: 820, base: '#8a8086', seed: 5 }, { from: 0, to: 60, d: 15000, lo: 600, hi: 900, snow: 830, base: '#8a8086', seed: 9 }, { from: 60, to: 115, d: 12000, lo: 380, hi: 560, snow: 99999, base: '#958579', seed: 11 }],
+    oakTint: [0.66, 0.74, 0.44], treeStyle: { pine: 0.05, euc: 0.15, pepper: 0.4, oak: 0.4, hMul: 0.75 },
+    tees: { names: ["Black", "Yellow", "White", "Red"], def: 0, yards: [
+      [454, 379, 558, 206, 389, 436, 530, 204, 449, 358, 545, 465, 426, 219, 365, 527, 198, 404],
+      [418, 356, 537, 184, 366, 409, 501, 170, 416, 332, 530, 431, 410, 189, 338, 500, 157, 387],
+      [399, 310, 504, 138, 358, 370, 466, 140, 385, 308, 479, 401, 381, 168, 309, 459, 137, 362],
+      [382, 289, 458, 123, 315, 348, 392, 118, 346, 277, 442, 369, 345, 144, 274, 400, 110, 333]] },
+    name: 'Paiute Sun Mountain', short: 'Sun Mountain', place: 'Las Vegas, NV', by: 'Pete Dye (1996)', hazard: 'Penalty area', aerial: [-1050, 1050, -500, 500] },
   pd: { trees3d: 1, hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c8d4dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 0.9, shore: 1 },
     tees: { names: ['Black', 'Green', 'Gold'], def: 0, yards: [
       [370, 368, 499, 463, 199, 316, 464, 400, 406, 206, 148, 529, 444, 145, 539, 338, 208, 591],
