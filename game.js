@@ -61,7 +61,7 @@ function vnoise(x, y) { const i = Math.floor(x), j = Math.floor(y), fx = x - i, 
 const COURSE_SECTIONS = [
   ['Los Angeles', ['an', 'lcf', 'cc', 'eat', 'mar', 'deb', 'ike', 'lv']],
   ['Ventura County & Santa Clarita', ['rc', 'tr', 'mpr', 'mpc', 'mpk', 'scv', 'scd', 'scm']],
-  ['Central Coast & Ojai', ['soule', 'sand', 'mb', 'pg', 'dc']],
+  ['Central Coast & Ojai', ['soule', 'sand', 'lpg', 'mb', 'pg', 'dc']],
   ['Orange County', ['ch', 'mbl']],
   ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'cx', 'tps', 'tpn', 'stc', 'mad', 'rh']],
   ['Palm Springs Desert', ['pgw', 'pwm', 'srk', 'dwf']],
@@ -409,6 +409,14 @@ const COURSES = {
       [447,  392,  369,  152,  326,  441,  130,  266,  365,  394,  388,  353,  177,  347,  366,  161,  478,  385],
       [335,  368,  369,  122,  326,  441,  130,  225,  323,  394,  354,  353,  177,  347,  286,  111,  440,  325]] },
     name: 'Yocha Dehe Golf Club', short: 'Yocha Dehe', place: 'Brooks, CA', by: 'Brad Bell (2008)', hazard: 'Penalty area', aerial: [-850, 900, -700, 950] },
+  lpg: { trees3d: 1, hq: 1, mid: 1, haze: '#cdd0cc', teePaint: 'rgba(104,138,62,0.82)', treeStyle: { pine: 0.12, euc: 0.18, oak: 0.7, hMul: 1.0 },
+    tees: { names: ['Black', 'Blue', 'Combo', 'White', 'Red'], def: 1, yards: [
+      [542, 432, 158, 340, 433, 566, 427, 437, 227, 465, 389, 609, 169, 366, 532, 436, 167, 410],
+      [529, 403, 130, 321, 400, 540, 400, 405, 201, 438, 371, 587, 149, 366, 503, 395, 145, 387],
+      [510, 403, 130, 321, 344, 527, 360, 375, 201, 400, 371, 570, 149, 366, 503, 350, 145, 350],
+      [510, 365, 130, 321, 344, 527, 360, 375, 175, 400, 345, 570, 145, 320, 460, 350, 140, 350],
+      [447, 337, 98, 274, 344, 457, 353, 353, 165, 365, 329, 558, 123, 304, 458, 340, 118, 340]] },
+    name: 'La Purisima Golf Course', short: 'La Purisima', place: 'Lompoc, CA', by: 'Robert Muir Graves (1986)', hazard: 'Penalty area', aerial: [-950, 950, -520, 520] },
   dc: { trees3d: 1, hq: 1, mid: 1, waste: 1, haze: '#d0cfc6', treeStyle: { pine: 0, euc: 0, oak: 0.85, syc: 0.15, hMul: 1 },
     tees: { names: ['Black', 'Bruiser', 'Blue', 'White', 'Gold'], def: 0, yards: [
       [500, 438, 372, 164, 549, 206, 310, 500, 184],

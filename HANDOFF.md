@@ -100,6 +100,7 @@ elevation.nationalmap.gov and s3.amazonaws.com in Settings, Capabilities). Use `
 - `... elev K lat0 lon0 x0 x1 y0 y1 4` writes `elev_K.txt` (USGS 3DEP, keeps the grid in /tmp/K_elev.npy). The 3DEP export
   silently widens the box to keep square pixels, so the script asks in Web Mercator with f=json and samples by the extent it reports.
 - `... rings K lat0 lon0` writes the mid and far backdrops (then run bake_mid3.py K).
+- Outside the US, run `elev` with `DEM=terrarium` (AWS terrarium tiles, about 10 m outside the US; Nikanti used it).
 - After that: teefit / teeridge.py (fills dips between tee pads) / bunkerclip / fixC / capgreens, gen_trees_strict.py, roofs.py for houses.
 
 Chrome screenshots stopped working on Dec 14 (script injection times out on every page), so the old route below is a fallback only.
@@ -177,3 +178,12 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - Sand Canyon (scv/scd/scm): `chaparral: 1` scrub cards, denser (`scrubDense` on scv, `wasteDense`/`dryEdge`/`darkShrub` on scd/scm), dry grass tint toned down from orange.
 - Coyote Hills 18: stream with a tiny waterfall in front of the green (creek extra with new `rs` rock scale and `plants` density options; falls extra takes `rs`). New course option `creeks: [{ pts, w }]` makes the stream a penalty area.
 - Moorpark barrancas: new course option `obZones` (MP_OB, 104 polygons from DEM troughs minus aerial turf, within 85 m of a hole) returns 'ob' after real fairway polygons and before the mown corridor; scrub fills them (0.9 density) and nativeClear skips them. Applied to all three nines; Jeff confirmed only Creekside (e.g. hole 2).
+
+- **Built but not published (artifact at 507 of 512 files):** Nikanti `nik`, Half Moon Bay Ocean `hmo`, La Purisima `lpg`. Each needs 9 files.
+  Waiting on Jeff's answer about merging each course's small data files into one per course to free slots.
+- **SilverRock `srk`:** live. East lakes traced from the photo (OSM's lake covered fairways 10-12); hole 12 tees from the east bank.
+- **Nikanti `nik`:** no hole-by-hole card in the pack; one Blue tee set from the vlog HUD yardages (13 holes) and mapped lengths.
+- **Half Moon Bay Ocean `hmo`:** OSM refs are "Ocean N" / "Old N" (retagged before mk_geo). Holes 4 and 18 keep the mapped back
+  tees (teefit pushed them onto the 3 and 17 greens), so they play short of the Black card. Hole 18 tee shot crosses a ravine.
+- **La Purisima `lpg`:** OSM complete (par and handicap match the card). Five tee sets incl. Combo; Blue default.
+- **Pelican Hill Ocean South `phs`:** waiting for a routing map; aerial, 1 m DEM and rings already downloaded (origin 33.5900, -117.8400).
