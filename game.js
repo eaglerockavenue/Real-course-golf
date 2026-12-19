@@ -61,7 +61,7 @@ function vnoise(x, y) { const i = Math.floor(x), j = Math.floor(y), fx = x - i, 
 const COURSE_SECTIONS = [
   ['Los Angeles', ['an', 'lcf', 'ann', 'lan', 'cc', 'eat', 'mar', 'deb', 'ike', 'lv']],
   ['Ventura County & Santa Clarita', ['rc', 'tr', 'mpr', 'mpc', 'mpk', 'scv', 'scd', 'scm']],
-  ['Central Coast & Ojai', ['soule', 'sand', 'lpg', 'mb', 'pg', 'dc']],
+  ['Central Coast & Ojai', ['soule', 'ovi', 'sand', 'lpg', 'mb', 'pg', 'dc']],
   ['Orange County', ['ch', 'mbl']],
   ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'cx', 'tps', 'tpn', 'stc', 'mad', 'rh']],
   ['Palm Springs Desert', ['pgw', 'pwm', 'srk', 'dwf']],
@@ -230,6 +230,13 @@ const COURSES = {
       { type: 'tufts', kind: 'pampas', step: 3, w: 3, r: 0.9, pts: [[238, 214], [236, 223]] },
       { type: 'tufts', kind: 'pampas', step: 3, w: 3, r: 0.9, pts: [[208, 220], [196, 208], [182, 203], [168, 197]] }] },
     treeStyle: { pine: 0.08, euc: 0.14, oak: 0.34, syc: 0.14, hMul: 1.15 }, name: 'Maderas', place: 'Poway, CA', by: 'Johnny Miller & Robert Muir Graves (1999)', hazard: 'Barranca', aerial: [-553.18, 556.11, -766.16, 758.09] },
+  ovi: { trees3d: 1, hq: 1, mid: 1, haze: '#c6ccd2', teePaint: 'rgba(104,138,62,0.82)', treeStyle: { pine: 0.08, euc: 0.12, oak: 0.55, syc: 0.17, pepper: 0.08, hMul: 1.15 },
+    tees: { names: ['Blue', 'White', 'Thomas', 'Red'], def: 0, yards: [
+      [373, 358, 115, 297, 440, 312, 392, 128, 517, 419, 227, 487, 405, 203, 571, 203, 403, 442],
+      [371, 330, 105, 274, 433, 299, 379, 119, 499, 404, 181, 458, 399, 186, 510, 179, 385, 397],
+      [354, 275, 98, 165, 460, 294, 350, 103, 498, 367, 133, 458, 364, 152, 450, 165, 275, 402],
+      [354, 275, 98, 126, 414, 294, 350, 103, 434, 367, 133, 436, 364, 152, 484, 145, 275, 402]] },
+    name: 'Ojai Valley Inn', place: 'Ojai, CA', by: 'George C. Thomas Jr. & Billy Bell (1923)', hazard: 'Penalty area', aerial: [-700, 700, -850, 850] },
   soule: { trees3d: 1, hq: 1, mid: 1, haze: '#c6ccd2', teePaint: 'rgba(104,138,62,0.82)', treeStyle: { pine: 0.08, euc: 0.12, oak: 0.55, syc: 0.17, pepper: 0.08, hMul: 1.15 },
     tees: { names: ['Oak', 'Orange', 'Avocado', 'Lime', 'Lemon'], def: 0, yards: [
       [393, 395, 140, 512, 490, 242, 429, 426, 350, 160, 551, 427, 370, 427, 461, 172, 410, 501],

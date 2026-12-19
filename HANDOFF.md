@@ -201,3 +201,5 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
   The scorecard PDF (juniperpreserve.com/wp-content/uploads/2023/08/PRHF-SC.pdf) has a tiny routing diagram; if Jeff sends a
   screenshot, re-route 2-14 against it. Greens are mostly 561 m2 ovals (photo detection found few).- **Old Macdonald `omd`:** OSM holes (the Old Mac set is the one with handicaps and no names; Sheep Ranch and Pacific Dunes share
   the map). Ocean at 1.8 m, Black default like the other Bandon courses. The golfer-view PDF calls 13 a par 3; the card says par 4.
+- **Ojai Valley Inn `ovi`:** OSM has hole lines for 1-10 only but all 18 greens and 19 tees; lines for 11-18 were inferred (tee chosen
+  by card length from its green and nearness to the previous green). Hole 4 keeps its mapped tee (teefit put it on 3's green).
