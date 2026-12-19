@@ -22,6 +22,6 @@ for l in L:
     print(n, 'tee moved', round(delta), 'm', q); out.append(enc(name, [q] + rest))
 ci = [i for i, l in enumerate(out) if l[0] == 'C'][0]; P = Polygon(pts(out[ci]))
 for q in add: P = P.union(Point(q).buffer(22))
-P = P.buffer(0).simplify(2); out[ci] = enc('C', [(round(x), round(y)) for x, y in list(P.exterior.coords)[:-1]])
+P = P.buffer(0).simplify(2); P = max(P.geoms, key=lambda g: g.area) if P.geom_type == "MultiPolygon" else P; out[ci] = enc('C', [(round(x), round(y)) for x, y in list(P.exterior.coords)[:-1]])
 out += [enc('T', [q]) for q in add]
 open(f'/home/claude/rc/geo_{K}.txt', 'w').write('\n'.join(out) + '\n')

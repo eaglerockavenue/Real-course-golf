@@ -115,7 +115,7 @@ for q in kept['F']:
         if D_.geom_type == 'MultiPolygon': D_ = max(D_.geoms, key=lambda g: g.area)
         D_ = D_.simplify(0.4)
         newF.append(keyhole(list(D_.exterior.coords)[:-1], [list(r.coords)[:-1] for r in D_.interiors]))
-        kept['R'].extend(list(g.exterior.coords)[:-1] for g in hs)
+        kept['R'].extend(list(q.exterior.coords)[:-1] for g in hs for q in (g.geoms if hasattr(g, 'geoms') else [g]))
     else: newF.append(q)
 kept['F'] = newF
 for f in F:
