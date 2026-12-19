@@ -67,7 +67,7 @@ const COURSE_SECTIONS = [
   ['Palm Springs Desert', ['pgw', 'pwm', 'srk', 'dwf']],
   ['Northern California', ['pb', 'spy', 'hmo', 'pt', 'yd', 'nw']],
   ['Oregon & Washington', ['bd', 'pd', 'bt', 'sr', 'cb', 'gs', 'prn']],
-  ['Wisconsin', ['ehl']],
+  ['Wisconsin', ['ehl', 'wss']],
   ['International', ['pv', 'bm', 'ph', 'nik', 'fuji', 'kw', 'jp', 'ta', 'bs'], 'intl']];
 // the overseas courses are an Easter egg: tap the menu title five times to show or hide them
 // a section is open when the player opened it, or by default when it holds the selected course
@@ -504,6 +504,15 @@ const COURSES = {
       [516, 336, 402, 395, 403, 188, 551, 415, 147, 449, 355, 396, 170, 507, 350, 193, 434, 622],
       [485, 318, 366, 387, 359, 176, 503, 363, 142, 421, 315, 382, 162, 473, 299, 159, 385, 557]] },
     name: 'Erin Hills', place: 'Erin, WI', by: 'Michael Hurdzan, Dana Fry & Ron Whitten (2006)', hazard: 'Penalty area', aerial: [-900, 900, -760, 780] },
+  wss: { ocean: { level: 177.2 }, seaZ: 177.5, trees3d: 1, hq: 1, mid: 1, noGold: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c9d3dc', treeStyle: { pine: 0.3, euc: 0, oak: 0.7, hMul: 1.0 },
+    tees: { names: ['Black', 'Blue', 'Green', 'White', 'White/Red', 'Red'], def: 1, yards: [
+      [493, 597, 188, 494, 603, 409, 221, 506, 442, 391, 645, 163, 402, 396, 503, 568, 249, 520],
+      [405, 533, 180, 451, 563, 378, 205, 470, 412, 376, 563, 138, 389, 360, 464, 545, 223, 487],
+      [370, 521, 166, 414, 543, 360, 185, 429, 384, 334, 544, 118, 364, 346, 429, 535, 197, 424],
+      [361, 508, 154, 404, 527, 352, 172, 405, 371, 320, 519, 99, 336, 332, 402, 513, 165, 420],
+      [361, 447, 154, 354, 459, 282, 132, 405, 371, 320, 479, 99, 336, 332, 367, 513, 131, 380],
+      [325, 447, 111, 354, 459, 282, 132, 355, 347, 304, 479, 89, 319, 271, 367, 412, 131, 380]] },
+    name: 'Whistling Straits', short: 'The Straits', place: 'Haven, WI', by: 'Pete Dye (1998)', hazard: 'Penalty area', aerial: [-450, 450, -1760, 1780] },
   pd: { trees3d: 1, hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c8d4dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 0.9, shore: 1 },
     tees: { names: ['Black', 'Green', 'Gold'], def: 0, yards: [
       [370, 368, 499, 463, 199, 316, 464, 400, 406, 206, 148, 529, 444, 145, 539, 338, 208, 591],
