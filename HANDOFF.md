@@ -189,3 +189,12 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
   tees (teefit pushed them onto the 3 and 17 greens), so they play short of the Black card. Hole 18 tee shot crosses a ravine.
 - **La Purisima `lpg`:** OSM complete (par and handicap match the card). Five tee sets incl. Combo; Blue default.
 - **Pelican Hill Ocean South `phs`:** waiting for a routing map; aerial, 1 m DEM and rings already downloaded (origin 33.5900, -117.8400).
+- **Dec 19 offline fix:** once a phone has saved all courses (flag `rcg_offline_all`, or a saved-files cache of 100+ entries),
+  `keepOfflineFresh()` re-saves new or renamed files whenever it is online and prunes replaced data files. A course that is not
+  saved returns to the menu with a note; start-up falls back to any saved course. Tested with tools in /home/claude/offtest.py.
+- **Dec 19 courses:** Annandale `ann` (canopy trees: `tools/canopy_trees.py` for grey-blue aerials), Pronghorn Nicklaus `prn`
+  (Black default, sage desert, Cascade peaks), Erin Hills `ehl` and Whistling Straits `wss` (new Wisconsin section; Straits holes
+  picked by hole name, Lake Michigan as `ocean.level 177.2`), LACC North `lan` (holes picked by start point; White default).
+- **Pronghorn Fazio `pfz`: on hold.** OSM maps only 2 Fazio holes, and the pack's "Stracka flyover" frames show a different,
+  Florida-style course (lakes and subdivisions), so they can't be used for routing. Needs a routing map. A wide aerial and OSM
+  features are downloaded (origin 44.1888, -121.1815, bbox -500..600, -900..950). The course lies west of the Nicklaus course.
