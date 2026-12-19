@@ -199,4 +199,5 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
   15-18 (OSM lines), 17 split greens, 18 around the island pond. Best reading: 2-14 (turf strips on the aerial, walking order,
   OB fence on 3-5 and 14-16). The pack's Stracka "flyover" frames show a different, Florida-style course; don't use them.
   The scorecard PDF (juniperpreserve.com/wp-content/uploads/2023/08/PRHF-SC.pdf) has a tiny routing diagram; if Jeff sends a
-  screenshot, re-route 2-14 against it. Greens are mostly 561 m2 ovals (photo detection found few).
+  screenshot, re-route 2-14 against it. Greens are mostly 561 m2 ovals (photo detection found few).- **Old Macdonald `omd`:** OSM holes (the Old Mac set is the one with handicaps and no names; Sheep Ranch and Pacific Dunes share
+  the map). Ocean at 1.8 m, Black default like the other Bandon courses. The golfer-view PDF calls 13 a par 3; the card says par 4.

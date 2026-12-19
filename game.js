@@ -66,7 +66,7 @@ const COURSE_SECTIONS = [
   ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'cx', 'tps', 'tpn', 'stc', 'mad', 'rh']],
   ['Palm Springs Desert', ['pgw', 'pwm', 'srk', 'dwf']],
   ['Northern California', ['pb', 'spy', 'hmo', 'pt', 'yd', 'nw']],
-  ['Oregon & Washington', ['bd', 'pd', 'bt', 'sr', 'cb', 'gs', 'prn', 'pfz']],
+  ['Oregon & Washington', ['bd', 'pd', 'bt', 'omd', 'sr', 'cb', 'gs', 'prn', 'pfz']],
   ['Wisconsin', ['ehl', 'wss']],
   ['International', ['pv', 'bm', 'ph', 'nik', 'fuji', 'kw', 'jp', 'ta', 'bs'], 'intl']];
 // the overseas courses are an Easter egg: tap the menu title five times to show or hide them
@@ -528,6 +528,14 @@ const COURSES = {
       [361, 447, 154, 354, 459, 282, 132, 405, 371, 320, 479, 99, 336, 332, 367, 513, 131, 380],
       [325, 447, 111, 354, 459, 282, 132, 355, 347, 304, 479, 89, 319, 271, 367, 412, 131, 380]] },
     name: 'Whistling Straits', short: 'The Straits', place: 'Haven, WI', by: 'Pete Dye (1998)', hazard: 'Penalty area', aerial: [-450, 450, -1760, 1780] },
+  omd: { ocean: { level: 1.8 }, seaZ: 2.5, trees3d: 1, hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c8d4dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 0.9, shore: 1 },
+    tees: { names: ['Black', 'Green', 'Gold', 'Orange', 'Royal Blue'], def: 0, yards: [
+      [341, 181, 375, 504, 160, 555, 363, 181, 416, 465, 445, 237, 346, 370, 535, 455, 546, 469],
+      [304, 162, 345, 472, 134, 520, 345, 170, 352, 440, 399, 205, 319, 297, 482, 433, 515, 426],
+      [275, 139, 312, 441, 121, 467, 322, 152, 343, 383, 390, 164, 253, 254, 424, 408, 397, 413],
+      [242, 106, 244, 391, 100, 401, 311, 130, 284, 369, 344, 149, 247, 238, 340, 326, 391, 372],
+      [213, 102, 217, 283, 100, 354, 195, 121, 231, 278, 250, 91, 220, 184, 313, 270, 343, 275]] },
+    name: 'Old Macdonald', place: 'Bandon, OR', by: 'Tom Doak & Jim Urbina (2010)', hazard: 'Penalty area', aerial: [-800, 620, -760, 760] },
   pd: { trees3d: 1, hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c8d4dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 0.9, shore: 1 },
     tees: { names: ['Black', 'Green', 'Gold'], def: 0, yards: [
       [370, 368, 499, 463, 199, 316, 464, 400, 406, 206, 148, 529, 444, 145, 539, 338, 208, 591],
