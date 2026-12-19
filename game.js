@@ -59,7 +59,7 @@ function vnoise(x, y) { const i = Math.floor(x), j = Math.floor(y), fx = x - i, 
 /* ---------------- courses ---------------- */
 // course picker sections (menu), in display order
 const COURSE_SECTIONS = [
-  ['Los Angeles', ['an', 'lcf', 'ann', 'cc', 'eat', 'mar', 'deb', 'ike', 'lv']],
+  ['Los Angeles', ['an', 'lcf', 'ann', 'lan', 'cc', 'eat', 'mar', 'deb', 'ike', 'lv']],
   ['Ventura County & Santa Clarita', ['rc', 'tr', 'mpr', 'mpc', 'mpk', 'scv', 'scd', 'scm']],
   ['Central Coast & Ojai', ['soule', 'sand', 'lpg', 'mb', 'pg', 'dc']],
   ['Orange County', ['ch', 'mbl']],
@@ -199,6 +199,11 @@ const COURSES = {
       [319, 264, 352, 356, 143, 308, 375, 285, 147, 306, 309, 183, 449, 294, 97, 369, 251, 502],
       [291, 264, 352, 356, 112, 308, 375, 269, 143, 306, 309, 164, 449, 294, 89, 266, 233, 461]] },
     name: 'Annandale Golf Club', short: 'Annandale', place: 'Pasadena, CA', by: 'William Watson & William P. Bell (1906) · Silva 2007, Origins 2026', hazard: 'Penalty area', aerial: [-650, 650, -820, 820] },
+  lan: { trees3d: 1, lush: 1, hq: 1, mid: 1, haze: '#c4cacd', treeStyle: { pine: 0.15, euc: 0.15, oak: 0.5, syc: 0.2, hMul: 1.1 },
+    tees: { names: ['U.S. Open', 'White'], def: 1, yards: [
+      [590, 497, 419, 228, 480, 330, 284, 537, 171, 409, 290, 380, 507, 623, 124, 542, 520, 492],
+      [509, 428, 375, 199, 440, 320, 219, 504, 165, 374, 225, 362, 431, 532, 121, 437, 412, 413]] },
+    name: 'LACC North', place: 'Los Angeles, CA', by: 'George C. Thomas Jr. (1921) · Gil Hanse restoration', hazard: 'Penalty area', aerial: [-1250, 170, -370, 1200] },
   cc: { trees3d: 1, lush: 1, treeStyle: { pine: 0.2, euc: 0.14, oak: 0.24, syc: 0.16, hMul: 1.2 }, name: 'Chevy Chase CC', short: 'Chevy Chase', place: 'Glendale, CA', by: 'William P. & William F. Bell (1925) · 9 holes', hazard: 'Penalty area', aerial: [-358.75, 387.5, -409.0, 425.0] },
   mad: { trees3d: 1, seasons: { day: { label: 'Afternoon' }, frost: { label: 'Frosty morning', holeLook: { 1: 'frost', 2: 'frost', 3: 'mfog', 4: 'mfog' }, frost: 1, frostHoles: { 1: 1, 2: 1, 3: 0.3, 4: 0.3 } } }, hq: 1, pathPaint: { red: 0, holes: [1, 5, 10, 11, 14, 16] }, scrub: 1, flagCheck: 1, rockColor: 0xc4a07c, mist: 1,
     bridgeAt: [[[-302, -3], [-287, -16], 'wood']],
