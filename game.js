@@ -65,7 +65,7 @@ const COURSE_SECTIONS = [
   ['Orange County', ['ch', 'mbl']],
   ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'cx', 'tps', 'tpn', 'stc', 'mad', 'rh']],
   ['Palm Springs Desert', ['pgw', 'pwm', 'srk', 'dwf']],
-  ['Northern California', ['pb', 'spy', 'pt', 'yd', 'nw']],
+  ['Northern California', ['pb', 'spy', 'hmo', 'pt', 'yd', 'nw']],
   ['Oregon & Washington', ['bd', 'pd', 'bt', 'sr', 'cb', 'gs']],
   ['International', ['pv', 'bm', 'ph', 'nik', 'fuji', 'kw', 'jp', 'ta', 'bs'], 'intl']];
 // the overseas courses are an Easter egg: tap the menu title five times to show or hide them
@@ -386,6 +386,13 @@ const COURSES = {
       [523,  292,  124,  302,  128,  322,  462,  301,  351,  317,  457,  123,  352,  483,  95,  396,  295,  332],
       [488,  241,  83,  271,  124,  269,  401,  294,  299,  270,  420,  95,  322,  427,  83,  296,  265,  305]] },
     name: 'Spyglass Hill', place: 'Pebble Beach, CA', by: 'Robert Trent Jones Sr. (1966)', hazard: 'Penalty area', aerial: [-1000, 1000, -650, 650] },
+  hmo: { duneSand: {}, ocean: { level: 1.8 }, seaZ: 2.5, trees3d: 1, hq: 1, mid: 1, noGold: 1, gorse: 1, haze: '#c8d4de', treeStyle: { pine: 0.7, euc: 0.15, oak: 0.15, hMul: 1.0, shore: 1 },
+    tees: { names: ['Black', 'Blue', 'White', 'Gold'], def: 1, yards: [
+      [394, 344, 150, 526, 465, 386, 172, 526, 180, 565, 437, 220, 431, 527, 411, 403, 184, 533],
+      [376, 332, 140, 481, 431, 365, 155, 500, 166, 539, 422, 195, 409, 506, 385, 381, 149, 527],
+      [360, 297, 118, 446, 408, 351, 143, 475, 156, 517, 412, 164, 386, 475, 357, 360, 129, 527],
+      [316, 297, 101, 429, 381, 311, 132, 441, 137, 468, 364, 146, 328, 450, 336, 316, 111, 397]] },
+    name: 'Half Moon Bay Ocean', place: 'Half Moon Bay, CA', by: 'Arthur Hills (1997)', hazard: 'Penalty area', aerial: [-800, 850, -600, 640] },
   pb: { duneSand: {}, treeFix: [{ at: [-90, -298], r0: 32, remove: 1 }], ocean: { level: 1.8 }, kelp: 1, seaZ: 2.5, trees3d: 1, hq: 1, mid: 1, noGold: 1, haze: '#c6d2dc', treeStyle: { pine: 0.6, euc: 0, oak: 0.4, hMul: 1.05, shore: 1 },
     tees: { names: ['Blue',  'Gold',  'White',  'Green',  'Red'], def: 0, yards: [
       [378,  509,  397,  333,  189,  498,  107,  416,  483,  444,  370,  202,  401,  559,  393,  400,  182,  541],
