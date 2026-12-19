@@ -67,7 +67,7 @@ const COURSE_SECTIONS = [
   ['Palm Springs Desert', ['pgw', 'pwm', 'srk', 'dwf']],
   ['Northern California', ['pb', 'spy', 'hmo', 'pt', 'yd', 'nw']],
   ['Oregon & Washington', ['bd', 'pd', 'bt', 'omd', 'sr', 'cb', 'gs', 'prn', 'pfz']],
-  ['Wisconsin', ['ehl', 'wss']],
+  ['Wisconsin', ['ehl', 'wss', 'lid']],
   ['International', ['pv', 'bm', 'ph', 'nik', 'fuji', 'kw', 'jp', 'ta', 'bs'], 'intl']];
 // the overseas courses are an Easter egg: tap the menu title five times to show or hide them
 // a section is open when the player opened it, or by default when it holds the selected course
@@ -543,6 +543,13 @@ const COURSES = {
       [242, 106, 244, 391, 100, 401, 311, 130, 284, 369, 344, 149, 247, 238, 340, 326, 391, 372],
       [213, 102, 217, 283, 100, 354, 195, 121, 231, 278, 250, 91, 220, 184, 313, 270, 343, 275]] },
     name: 'Old Macdonald', place: 'Bandon, OR', by: 'Tom Doak & Jim Urbina (2010)', hazard: 'Penalty area', aerial: [-800, 620, -760, 760] },
+  lid: { greenWash: 'rgba(80,126,52,0.72)', washMul: 'rgb(214,220,196)', trees3d: 1, hq: 1, mid: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c9d2da', treeStyle: { pine: 0.8, euc: 0, oak: 0.2, hMul: 1.0 },
+    tees: { names: ['Tips', 'Navy', 'White', 'Green'], def: 1, yards: [
+      [418, 460, 173, 602, 373, 506, 535, 257, 374, 448, 482, 475, 359, 154, 438, 244, 623, 466],
+      [403, 441, 168, 550, 361, 500, 526, 236, 364, 401, 446, 450, 341, 143, 422, 216, 610, 449],
+      [375, 396, 157, 523, 338, 467, 472, 212, 344, 385, 427, 416, 319, 128, 402, 202, 550, 422],
+      [354, 382, 144, 503, 271, 417, 435, 183, 325, 367, 346, 365, 292, 113, 389, 179, 534, 391]] },
+    name: 'The Lido', short: 'The Lido', place: 'Sand Valley, Nekoosa, WI', by: 'Tom Doak & Brian Schneider, after C.B. Macdonald (2023)', hazard: 'Penalty area', aerial: [-500, 500, -800, 800] },
   pd: { trees3d: 1, hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c8d4dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 0.9, shore: 1 },
     tees: { names: ['Black', 'Green', 'Gold'], def: 0, yards: [
       [370, 368, 499, 463, 199, 316, 464, 400, 406, 206, 148, 529, 444, 145, 539, 338, 208, 591],

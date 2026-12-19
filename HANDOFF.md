@@ -203,3 +203,6 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
   the map). Ocean at 1.8 m, Black default like the other Bandon courses. The golfer-view PDF calls 13 a par 3; the card says par 4.
 - **Ojai Valley Inn `ovi`:** OSM has hole lines for 1-10 only but all 18 greens and 19 tees; lines for 11-18 were inferred (tee chosen
   by card length from its green and nearness to the previous green). Hole 4 keeps its mapped tee (teefit put it on 3's green).
+- **The Lido `lid` (Sand Valley):** OSM holes named "Lido - N" (the whole resort is mapped: Sand Valley, Mammoth Dunes, Sedge Valley,
+  Commons, Sandbox; the tiled download for it is svx_feat.json, origin 44.1750, -89.8600). The Esri aerial is from grow-in, so the
+  turf is pale: `greenWash` plus removing an 868,000 m2 OSM "bunker" (the whole sand site). No photo pack yet; Jeff will send one.
