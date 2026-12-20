@@ -218,3 +218,8 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - The card now has Navy, White and Green, the official card with the Macdonald hole names. Navy is the default.
 - The satellite image is from the construction years and was nearly all sand. tools/lid_paint.py repaints it from the geometry: green fairways, greens, tees and a 22 m corridor along each hole line, golden fescue between holes, a few sandy waste patches, and natural sand outside the course. The original image is in aerial/lid_aerial_orig.jpg (not shipped).
 - The mid and far wash is darker so the pine tree line reads on the horizon.
+
+## Dec 19: The Links at Spanish Bay (spb), Central Coast section
+- Found by the hole ids inside OSM relation 4073921 (MPCC Dunes and Shore share the bounding box). run.sh accepts "@ids", which reads /tmp/K_ids.json.
+- Card has Blue, Gold, White, Green and Red; Blue is the default. Ocean level 1.8 is copied from Half Moon Bay.
+- Teefit moved tee 1 onto another hole and was reverted. Tee 18 moved 31 m to reach 582 yds.
