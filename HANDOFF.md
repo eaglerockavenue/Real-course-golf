@@ -213,3 +213,8 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - psn Snow Mountain (Black, Yellow), psu Sun Mountain (4 tees), pwf Wolf (Tournament, Black default, Yellow). OSM tags each hole with golf:course:name.
 - Pipeline script: /home/claude/pipe/run.sh K lat lon x0 x1 y0 y1 "course name". It handles teefit reverts and retries rings. add_entry.py adds a desert COURSES entry.
 - Title card heroes/vg.jpg comes from Bali Hai 16. Peaks are guesses: Mt Charleston W with snow, Sheep Range N.
+
+## Dec 19 (evening): Lido refresh from Jeff's photo pack
+- The card now has Navy, White and Green, the official card with the Macdonald hole names. Navy is the default.
+- The satellite image is from the construction years and was nearly all sand. tools/lid_paint.py repaints it from the geometry: green fairways, greens, tees and a 22 m corridor along each hole line, golden fescue between holes, a few sandy waste patches, and natural sand outside the course. The original image is in aerial/lid_aerial_orig.jpg (not shipped).
+- The mid and far wash is darker so the pine tree line reads on the horizon.

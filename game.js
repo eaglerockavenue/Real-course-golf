@@ -544,12 +544,11 @@ const COURSES = {
       [242, 106, 244, 391, 100, 401, 311, 130, 284, 369, 344, 149, 247, 238, 340, 326, 391, 372],
       [213, 102, 217, 283, 100, 354, 195, 121, 231, 278, 250, 91, 220, 184, 313, 270, 343, 275]] },
     name: 'Old Macdonald', place: 'Bandon, OR', by: 'Tom Doak & Jim Urbina (2010)', hazard: 'Penalty area', aerial: [-800, 620, -760, 760] },
-  lid: { greenWash: 'rgba(80,126,52,0.72)', washMul: 'rgb(214,220,196)', trees3d: 1, hq: 1, mid: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c9d2da', treeStyle: { pine: 0.8, euc: 0, oak: 0.2, hMul: 1.0 },
-    tees: { names: ['Tips', 'Navy', 'White', 'Green'], def: 1, yards: [
-      [418, 460, 173, 602, 373, 506, 535, 257, 374, 448, 482, 475, 359, 154, 438, 244, 623, 466],
-      [403, 441, 168, 550, 361, 500, 526, 236, 364, 401, 446, 450, 341, 143, 422, 216, 610, 449],
-      [375, 396, 157, 523, 338, 467, 472, 212, 344, 385, 427, 416, 319, 128, 402, 202, 550, 422],
-      [354, 382, 144, 503, 271, 417, 435, 183, 325, 367, 346, 365, 292, 113, 389, 179, 534, 391]] },
+  lid: { greenWash: 'rgba(52,80,44,0.8)', washMul: 'rgb(176,186,164)', trees3d: 1, hq: 1, mid: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c9d2da', treeStyle: { pine: 0.8, euc: 0, oak: 0.2, hMul: 1.0 },
+    tees: { names: ['Navy', 'White', 'Green'], def: 0, yards: [
+      [406, 432, 168, 548, 359, 500, 523, 236, 356, 409, 444, 447, 340, 143, 410, 215, 611, 443],
+      [375, 393, 158, 529, 335, 457, 471, 212, 336, 392, 425, 412, 318, 128, 386, 201, 552, 424],
+      [350, 371, 144, 501, 273, 407, 439, 181, 317, 375, 344, 366, 292, 113, 373, 178, 535, 384]] },
     name: 'The Lido', short: 'The Lido', place: 'Sand Valley, Nekoosa, WI', by: 'Tom Doak & Brian Schneider, after C.B. Macdonald (2023)', hazard: 'Penalty area', aerial: [-500, 500, -800, 800] },
   bhg: { trees3d: 1, hq: 1, mid: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#d8d2c6', flag: 0xf2c81e,
     peaks: [{ from: 268, to: 322, d: 18000, lo: 700, hi: 1050, snow: 900, base: '#8a8088', seed: 3, massifs: [[0.6, 0.1, 0.7]] }, { from: 150, to: 215, d: 16000, lo: 420, hi: 620, snow: 99999, base: '#8f8078', seed: 7 }, { from: 45, to: 105, d: 14000, lo: 330, hi: 470, snow: 99999, base: '#94857c', seed: 11 }],
