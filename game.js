@@ -61,7 +61,7 @@ function vnoise(x, y) { const i = Math.floor(x), j = Math.floor(y), fx = x - i, 
 const COURSE_SECTIONS = [
   ['Los Angeles', ['an', 'lcf', 'ann', 'lan', 'cc', 'eat', 'mar', 'deb', 'ike', 'lv']],
   ['Ventura County & Santa Clarita', ['rc', 'tr', 'mpr', 'mpc', 'mpk', 'scv', 'scd', 'scm']],
-  ['Central Coast & Ojai', ['soule', 'ovi', 'sand', 'lpg', 'mb', 'spb', 'pg', 'dc']],
+  ['Central Coast & Ojai', ['soule', 'ovi', 'sand', 'lpg', 'mb', 'spb', 'cyp', 'pg', 'dc']],
   ['Orange County', ['orc', 'ch', 'mbl']],
   ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'cx', 'tps', 'tpn', 'stc', 'mad', 'rh']],
   ['Palm Springs Desert', ['pgw', 'pwm', 'srk', 'dwf']],
@@ -606,6 +606,12 @@ const COURSES = {
       [344,  372,  343,  348,  139,  473,  149,  352,  495,  291,  133,  328,  339,  483,  173,  492,  366,  365],
       [298,  313,  312,  312,  119,  438,  124,  326,  449,  269,  113,  293,  316,  444,  147,  442,  320,  311]] },
     name: 'Old Ranch Country Club', short: 'Old Ranch', place: 'Seal Beach, CA', by: 'Ted Robinson (1967, rebuilt 2001)', hazard: 'Penalty area', aerial: [-900, 900, -600, 600] },
+  cyp: { duneSand: {}, ocean: { level: 1.8 }, seaZ: 2.5, trees3d: 1, hq: 1, mid: 1, haze: '#c8d4de', teePaint: 'rgba(96,140,62,0.82)',
+    peaks: [{ from: 20, to: 75, d: 45000, lo: 300, hi: 520, snow: 99999, base: '#8d97a4', seed: 5 }],
+    treeStyle: { pine: 0.6, euc: 0, oak: 0.4, hMul: 1.0, shore: 1 },
+    tees: { names: ['Blue'], def: 0, yards: [
+      [420,  549,  156,  383,  491,  521,  170,  369,  289,  476,  440,  404,  366,  393,  135,  233,  386,  343]] },
+    name: 'Cypress Point Club', short: 'Cypress Point', place: 'Pebble Beach, CA', by: 'Alister MacKenzie (1928)', hazard: 'Penalty area', aerial: [-1050, 1050, -720, 720] },
   pd: { trees3d: 1, hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c8d4dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 0.9, shore: 1 },
     tees: { names: ['Black', 'Green', 'Gold'], def: 0, yards: [
       [370, 368, 499, 463, 199, 316, 464, 400, 406, 206, 148, 529, 444, 145, 539, 338, 208, 591],

@@ -228,3 +228,7 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - Card has Black, Gold, Silver and Bronze from the club's site; Gold is the default. Hole 5's handicap is set to 17 because the site lists 13 twice.
 - Holes come from the ids inside OSM way 40630560. Teefit pushed tee 18 back 97 m onto the 15th green, so it was reverted; 18 plays 307 yds against 413 on the card.
 - gen_trees_strict found only 38 trees, so canopy_trees.py was used instead (2,344 trees).
+
+## Dec 21: Cypress Point (cyp), Central Coast section
+- OSM has no hole 5, so I traced it by hand from the aerial: it starts beside the 4th green and curves NE to the green by the 6th tee, 427 yds against 491 on the card. Hole 16 sits outside the club polygon and was added by id.
+- The card has Blue only (6,524). Golf Digest's "Every Hole at Cypress Point" flyover exists but can't be downloaded here; Jeff could send stills.
