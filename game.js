@@ -64,7 +64,7 @@ const COURSE_SECTIONS = [
   ['Central Coast & Ojai', ['soule', 'ovi', 'sand', 'lpg', 'mb', 'spb', 'cyp', 'pg', 'dc']],
   ['Orange County', ['orc', 'ch', 'mbl']],
   ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'cx', 'tps', 'tpn', 'stc', 'mad', 'rh']],
-  ['Palm Springs Desert', ['pgw', 'pwm', 'srk', 'dwf']],
+  ['Palm Springs Desert', ['pgw', 'pwm', 'srk', 'dwf', 'iwc']],
   ['Northern California', ['pb', 'spy', 'hmo', 'pt', 'yd', 'nw']],
   ['Oregon & Washington', ['bd', 'pd', 'bt', 'omd', 'sr', 'cb', 'gs', 'prn', 'pfz']],
   ['Wisconsin', ['ehl', 'wss', 'lid'], 'intl'],
@@ -612,6 +612,15 @@ const COURSES = {
     tees: { names: ['Blue'], def: 0, yards: [
       [420,  549,  156,  383,  491,  521,  170,  369,  289,  476,  440,  404,  366,  393,  135,  233,  386,  343]] },
     name: 'Cypress Point Club', short: 'Cypress Point', place: 'Pebble Beach, CA', by: 'Alister MacKenzie (1928)', hazard: 'Penalty area', aerial: [-1050, 1050, -720, 720] },
+  iwc: { trees3d: 1, hq: 1, mid: 1, desert: 1, scrub: 1, carries: 1, desertColor: 'rgba(204,184,146,0.7)', haze: '#d6d4cc', teePaint: 'rgba(104,138,62,0.82)', flag: 0xf2c81e,
+    peaks: [{ from: 150, to: 255, d: 4500, lo: 450, hi: 850, snow: 99999, base: '#8d7f7a', seed: 7, massifs: [[0.5, 0.12, 0.5]] }, { from: 270, to: 325, d: 22000, lo: 800, hi: 1150, snow: 1000, base: '#8a7f84', seed: 3, massifs: [[0.55, 0.1, 0.6]] }, { from: -25, to: 80, d: 18000, lo: 380, hi: 440, snow: 99999, base: '#9a8c84', seed: 11 }],
+    oakTint: [0.66, 0.74, 0.44], treeStyle: { pine: 0.02, euc: 0.12, pepper: 0.4, oak: 0.46, hMul: 0.72 },
+    tees: { names: ['Cabernet', 'Blue', 'Yellow', 'White'], def: 1, yards: [
+      [364,  415,  400,  501,  487,  237,  445,  331,  442,  431,  367,  258,  376,  507,  471,  180,  438,  388],
+      [364,  372,  375,  491,  413,  205,  424,  320,  421,  411,  348,  248,  334,  507,  446,  165,  425,  373],
+      [354,  329,  361,  456,  413,  170,  383,  320,  353,  411,  348,  248,  334,  494,  416,  165,  411,  373],
+      [354,  329,  361,  456,  348,  170,  383,  268,  353,  397,  319,  235,  283,  494,  358,  142,  411,  351]] },
+    name: 'Indian Wells Golf Resort Celebrity', short: 'IW Celebrity', place: 'Indian Wells, CA', by: 'Clive Clark (2006)', hazard: 'Penalty area', aerial: [-800, 800, -480, 480] },
   pd: { trees3d: 1, hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c8d4dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 0.9, shore: 1 },
     tees: { names: ['Black', 'Green', 'Gold'], def: 0, yards: [
       [370, 368, 499, 463, 199, 316, 464, 400, 406, 206, 148, 529, 444, 145, 539, 338, 208, 591],

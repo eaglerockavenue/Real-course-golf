@@ -232,3 +232,7 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 ## Dec 21: Cypress Point (cyp), Central Coast section
 - OSM has no hole 5, so I traced it by hand from the aerial: it starts beside the 4th green and curves NE to the green by the 6th tee, 427 yds against 491 on the card. Hole 16 sits outside the club polygon and was added by id.
 - The card has Blue only (6,524). Golf Digest's "Every Hole at Cypress Point" flyover exists but can't be downloaded here; Jeff could send stills.
+
+## Dec 21: Indian Wells Golf Resort Celebrity (iwc), Palm Springs Desert section
+- OSM ways are named "Celebrity N"; their ids are in /tmp/iwc_ids.json. The card comes from the resort's own scorecard PDF: Cabernet, Blue, Yellow, White, with Blue the default (6,642).
+- Peaks: the Santa Rosas 4.5 km south, snowy San Jacinto to the NW, Little San Bernardinos to the N.
