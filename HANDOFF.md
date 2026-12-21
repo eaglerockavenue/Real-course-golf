@@ -223,3 +223,8 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - Found by the hole ids inside OSM relation 4073921 (MPCC Dunes and Shore share the bounding box). run.sh accepts "@ids", which reads /tmp/K_ids.json.
 - Card has Blue, Gold, White, Green and Red; Blue is the default. Ocean level 1.8 is copied from Half Moon Bay.
 - Teefit moved tee 1 onto another hole and was reverted. Tee 18 moved 31 m to reach 582 yds.
+
+## Dec 21: Old Ranch Country Club (orc), Seal Beach, Orange County section
+- Card has Black, Gold, Silver and Bronze from the club's site; Gold is the default. Hole 5's handicap is set to 17 because the site lists 13 twice.
+- Holes come from the ids inside OSM way 40630560. Teefit pushed tee 18 back 97 m onto the 15th green, so it was reverted; 18 plays 307 yds against 413 on the card.
+- gen_trees_strict found only 38 trees, so canopy_trees.py was used instead (2,344 trees).
