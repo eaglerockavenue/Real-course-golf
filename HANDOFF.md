@@ -236,3 +236,8 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 ## Dec 21: Indian Wells Golf Resort Celebrity (iwc), Palm Springs Desert section
 - OSM ways are named "Celebrity N"; their ids are in /tmp/iwc_ids.json. The card comes from the resort's own scorecard PDF: Cabernet, Blue, Yellow, White, with Blue the default (6,642).
 - Peaks: the Santa Rosas 4.5 km south, snowy San Jacinto to the NW, Little San Bernardinos to the N.
+
+## Dec 22: Angeles National, bigger real-terrain backdrop
+- The far backdrop is now 27 km in radius at a 150 m grid (it was 15 km), so the San Gabriel crest ridges show behind the course. Made with /home/claude/pipe/an_far.py, origin 34.26810945, -118.3290581. The old files are in pipe/an_bak.
+- I tried drawn peaks first (as at Indian Wells), but they looked cut-out against AN's clear sky, so I took them out.
+- Indian Wells looks dramatic because its Santa Rosas sit inside the standard 7.2 km real-terrain ring, and the drawn range at 4.5 km adds to that.
