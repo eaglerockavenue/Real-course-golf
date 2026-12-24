@@ -246,3 +246,7 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - Card in metres converted to yards (×1.0936); tees are named 61/55/48/42 as on the card, and 61 is the default.
 - Elevation comes from terrarium (DEM=terrarium). Its coastal land sits at 0, which flooded the 4th and 17th tees, so tools/lof_land.py lifts land below 0.6 m to about 3.4 m wherever the aerial isn't blue. It writes /tmp/K_elev.npy, because teeridge reads that file. The ocean level is 0.3.
 - No trees (assets/lof_trees.json is []). The far backdrop is 27 km (tools/big_far.py with terrarium z12); the camera's far plane is 16 km, so ridges beyond that get clipped.
+
+## Dec 23: La Cañada card fix
+- The lcf card in game.js held another course's numbers (403/478/155...). It's now the real par-70 card from golfpass: Blue 5,783, White 5,576, Gold 5,230 (golfpass labels that row Red). Pars and handicaps in geo_lcf.txt already matched.
+- Tee 1 moved back to -28,-111 (now 145 yds against 171) and tee 10 to -28,-144 (437 against 455). Both stop short of the lodge footprint. Hole 14 stays at 197 yds against 328: teefit's spot was blind behind a hill, so I reverted it.
