@@ -241,3 +241,8 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - The far backdrop is now 27 km in radius at a 150 m grid (it was 15 km), so the San Gabriel crest ridges show behind the course. Made with /home/claude/pipe/an_far.py, origin 34.26810945, -118.3290581. The old files are in pipe/an_bak.
 - I tried drawn peaks first (as at Indian Wells), but they looked cut-out against AN's clear sky, so I took them out.
 - Indian Wells looks dramatic because its Santa Rosas sit inside the standard 7.2 km real-terrain ring, and the drawn range at 4.5 km adds to that.
+
+## Dec 23: Lofoten Links (lof), International section (hidden)
+- Card in metres converted to yards (×1.0936); tees are named 61/55/48/42 as on the card, and 61 is the default.
+- Elevation comes from terrarium (DEM=terrarium). Its coastal land sits at 0, which flooded the 4th and 17th tees, so tools/lof_land.py lifts land below 0.6 m to about 3.4 m wherever the aerial isn't blue. It writes /tmp/K_elev.npy, because teeridge reads that file. The ocean level is 0.3.
+- No trees (assets/lof_trees.json is []). The far backdrop is 27 km (tools/big_far.py with terrarium z12); the camera's far plane is 16 km, so ridges beyond that get clipped.

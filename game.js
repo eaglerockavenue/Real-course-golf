@@ -69,7 +69,7 @@ const COURSE_SECTIONS = [
   ['Oregon & Washington', ['bd', 'pd', 'bt', 'omd', 'sr', 'cb', 'gs', 'prn', 'pfz']],
   ['Wisconsin', ['ehl', 'wss', 'lid'], 'intl'],
   ['Las Vegas', ['bhg', 'cas', 'psn', 'psu', 'pwf'], 'intl'],
-  ['International', ['pv', 'bm', 'ph', 'nik', 'fuji', 'kw', 'jp', 'ta', 'bs'], 'intl']];
+  ['International', ['pv', 'bm', 'ph', 'nik', 'fuji', 'kw', 'jp', 'ta', 'bs', 'lof'], 'intl']];
 // the overseas courses are an Easter egg: tap the menu title five times to show or hide them
 // a section is open when the player opened it, or by default when it holds the selected course
 // a hero snapshot for each region heading in the menu (rendered from the course, see heroes/)
@@ -621,6 +621,13 @@ const COURSES = {
       [354,  329,  361,  456,  413,  170,  383,  320,  353,  411,  348,  248,  334,  494,  416,  165,  411,  373],
       [354,  329,  361,  456,  348,  170,  383,  268,  353,  397,  319,  235,  283,  494,  358,  142,  411,  351]] },
     name: 'Indian Wells Golf Resort Celebrity', short: 'IW Celebrity', place: 'Indian Wells, CA', by: 'Clive Clark (2006)', hazard: 'Penalty area', aerial: [-800, 800, -480, 480] },
+  lof: { ocean: { level: 0.3 }, seaZ: 1.0, trees3d: 1, hq: 1, mid: 1, haze: '#c4ccd6', teePaint: 'rgba(96,140,62,0.82)', fog: [2500, 60000, 40000],
+    tees: { names: ['61', '55', '48', '42'], def: 0, yards: [
+      [329,  151,  459,  410,  376,  163,  526,  566,  351,  375,  419,  243,  523,  417,  349,  470,  160,  375],
+      [314,  147,  332,  341,  340,  159,  491,  521,  328,  344,  390,  220,  478,  357,  309,  440,  143,  360],
+      [297,  121,  313,  302,  295,  142,  425,  454,  284,  299,  309,  163,  420,  353,  299,  340,  126,  311],
+      [214,  106,  292,  259,  248,  92,  425,  428,  284,  257,  255,  107,  384,  282,  255,  340,  117,  265]] },
+    name: 'Lofoten Links', short: 'Lofoten', place: 'Gimsøya, Norway', by: 'Jeremy Turner (2015)', hazard: 'Penalty area', aerial: [-700, 700, -620, 620] },
   pd: { trees3d: 1, hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c8d4dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 0.9, shore: 1 },
     tees: { names: ['Black', 'Green', 'Gold'], def: 0, yards: [
       [370, 368, 499, 463, 199, 316, 464, 400, 406, 206, 148, 529, 444, 145, 539, 338, 208, 591],
