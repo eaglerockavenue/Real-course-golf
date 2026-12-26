@@ -250,3 +250,8 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 ## Dec 23: La Cañada card fix
 - The lcf card in game.js held another course's numbers (403/478/155...). It's now the real par-70 card from golfpass: Blue 5,783, White 5,576, Gold 5,230 (golfpass labels that row Red). Pars and handicaps in geo_lcf.txt already matched.
 - Tee 1 moved back to -28,-111 (now 145 yds against 171) and tee 10 to -28,-144 (437 against 455). Both stop short of the lodge footprint. Hole 14 stays at 197 yds against 328: teefit's spot was blind behind a hill, so I reverted it.
+
+## Dec 26: Pelican Hill Ocean South (phs), Orange County section
+- Holes come from Jeff's GolfTraxx-based GeoJSON (18 lines, all within 1% of the Black card). OSM's Pelican Hill holes are all Ocean North, so they were dropped from phs_feat.json and the 18 lines added with ids 6000000001-18. The new origin is 33.5842, -117.8494; the old Dec 18 files are in pipe/phs_old.
+- The USGS DEM had 4,000 m spikes over the ocean in the SW; those were set to -3 in /tmp/phs_elev.npy. OSM has almost no South greens or fairways, so tools/phs_aug.py adds oval greens (sized from the GeoJSON front and back points), turf-detected fairways and a C boundary. It also adds T at each hole start, since there are no OSM tees and teefit wasn't run.
+- Trees come from canopy_trees, with trees within 16 m of hole lines removed. The card has Black, Blue, White, Red; Blue is the default. Hole 13 uses the left green.
