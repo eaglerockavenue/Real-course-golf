@@ -65,15 +65,16 @@ const COURSE_SECTIONS = [
   ['Orange County', ['orc', 'phs', 'ch', 'mbl']],
   ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'cx', 'tps', 'tpn', 'stc', 'mad', 'rh']],
   ['Palm Springs Desert', ['pgw', 'pwm', 'srk', 'dwf', 'iwc']],
+  ['Arizona', ['wkp']],
   ['Northern California', ['pb', 'spy', 'hmo', 'pt', 'yd', 'nw']],
-  ['Oregon & Washington', ['bd', 'pd', 'bt', 'omd', 'sr', 'cb', 'gs', 'prn', 'pfz']],
+  ['Oregon & Washington', ['bd', 'pd', 'bt', 'omd', 'sr', 'cb', 'gs', 'wvg', 'prn', 'pfz']],
   ['Wisconsin', ['ehl', 'wss', 'lid'], 'intl'],
   ['Las Vegas', ['bhg', 'cas', 'psn', 'psu', 'pwf'], 'intl'],
   ['International', ['pv', 'bm', 'ph', 'nik', 'fuji', 'kw', 'jp', 'ta', 'bs', 'lof'], 'intl']];
 // the overseas courses are an Easter egg: tap the menu title five times to show or hide them
 // a section is open when the player opened it, or by default when it holds the selected course
 // a hero snapshot for each region heading in the menu (rendered from the course, see heroes/)
-const SEC_HERO = { 'Las Vegas': 'vg', 'Wisconsin': 'wi', 'Los Angeles': 'la', 'Ventura County & Santa Clarita': 've', 'Central Coast & Ojai': 'cc', 'Orange County': 'oc', 'Inland Empire & San Diego': 'ie', 'Palm Springs Desert': 'ds', 'Northern California': 'mb', 'Oregon & Washington': 'no', 'International': 'in' };
+const SEC_HERO = { 'Las Vegas': 'vg', 'Wisconsin': 'wi', 'Los Angeles': 'la', 'Ventura County & Santa Clarita': 've', 'Central Coast & Ojai': 'cc', 'Orange County': 'oc', 'Inland Empire & San Diego': 'ie', 'Palm Springs Desert': 'ds', 'Arizona': 'az', 'Northern California': 'mb', 'Oregon & Washington': 'no', 'International': 'in' };
 const SEC_STATE = {}; const secOpen = (t, hasSel) => (t in SEC_STATE ? SEC_STATE[t] : hasSel);
 // Moorpark transmission lines (OSM power=line): twin H-frame 220kV runs, a lattice run and a 66kV pole line, as seen in Jeff's photos
 const MP_PYL = [{"k":"hframe","pts":[[-380,-2136],[-379,-1941],[-387,-1611],[-394,-1263],[-401,-820],[-823,-820],[-1569,-820],[-1885,-821],[-2116,-820],[-2118,-588],[-2120,-287],[-2116,173],[-2425,499],[-2548,625]]},{"k":"hframe","pts":[[-417,-2340],[-359,-2340],[-360,-2165],[-359,-1867],[-365,-1638],[-371,-1301],[-379,-820],[-396,-321],[-399,130],[-371,639],[-353,951],[-354,1205],[-355,1502],[-372,1824],[-212,2239],[-132,2445],[-81,2816]]},{"k":"hframe","pts":[[-457,-2360],[-340,-2360],[-337,-2125],[-338,-1865],[-343,-1633],[-350,-1306],[-361,-815],[-371,-322],[-374,-133],[-378,129],[-351,638],[-333,950],[-334,1206],[-335,1502],[-352,1821],[-192,2230],[-113,2441],[-61,2808]]},{"k":"pole","pts":[[-466,-2453],[-459,-2482],[-380,-2481],[-330,-2472],[-292,-2472],[-294,-2418],[-294,-2367],[-294,-2314],[-294,-2253],[-294,-2191],[-294,-2120],[-313,-2100],[-313,-2060],[-314,-2005],[-312,-1948],[-312,-1875],[-315,-1806],[-313,-1745],[-314,-1683],[-314,-1625],[-316,-1579],[-315,-1242],[-315,-1154],[-316,-1105],[-317,-991],[-316,-920],[-316,-845],[-317,-787],[-316,-734],[-315,-654],[-315,-581],[-318,-503],[-316,-433],[-415,-380],[-419,-333],[-426,-237],[-434,112],[-418,409],[-415,509],[-298,545],[-298,721]]},{"k":"lattice","pts":[[-41,2813],[-94,2436],[-177,2222],[-327,1834],[-316,1501],[-316,1235],[-318,948],[-331,658],[-363,131],[-355,-264],[-343,-807],[-334,-1314],[-324,-1675],[-320,-1864],[-322,-2182],[-322,-2445]]}];
@@ -637,6 +638,22 @@ const COURSES = {
       [407,  306,  312,  134,  308,  380,  164,  513,  423,  425,  329,  141,  113,  471,  355,  187,  542,  419],
       [393,  306,  310,  120,  284,  336,  150,  426,  398,  385,  300,  113,  109,  411,  287,  146,  528,  391]] },
     name: 'Pelican Hill Ocean South', short: 'Pelican Hill South', place: 'Newport Coast, CA', by: 'Tom Fazio (1991)', hazard: 'Penalty area', aerial: [-1300, 1300, -850, 850] },
+  wvg: { trees3d: 1, hq: 1, mid: 1, desert: 1, desertColor: 'rgba(196,178,124,0.7)', haze: '#d4d2c8', teePaint: 'rgba(96,140,62,0.82)',
+    peaks: [{ from: 75, to: 150, d: 35000, lo: 900, hi: 1300, snow: 1050, base: '#8a8f9c', seed: 5, massifs: [[0.45, 0.12, 0.5]] }, { from: 280, to: 340, d: 30000, lo: 250, hi: 380, snow: 99999, base: '#9a968c', seed: 9 }],
+    tees: { names: ['Gold',  'Black',  'Blue',  'White'], def: 2, yards: [
+      [470,  410,  575,  390,  515,  210,  625,  255,  480,  610,  180,  435,  505,  175,  515,  195,  470,  585],
+      [405,  360,  535,  350,  460,  180,  535,  200,  430,  580,  155,  405,  435,  135,  470,  175,  400,  550],
+      [380,  345,  505,  330,  435,  165,  510,  180,  405,  525,  145,  380,  410,  125,  460,  155,  360,  520],
+      [355,  315,  475,  295,  395,  140,  490,  170,  390,  485,  120,  350,  375,  100,  430,  150,  335,  475]] },
+    name: 'Wine Valley Golf Club', short: 'Wine Valley', place: 'Walla Walla, WA', by: 'Dan Hixson (2009)', hazard: 'Penalty area', aerial: [-950, 950, -880, 880] },
+  wkp: { trees3d: 1, hq: 1, mid: 1, desert: 1, scrub: 1, carries: 1, desertColor: 'rgba(190,166,128,0.7)', haze: '#d8d2c6', teePaint: 'rgba(104,138,62,0.82)', flag: 0xf2c81e,
+    peaks: [{ from: 25, to: 65, d: 26000, lo: 1300, hi: 1900, snow: 1800, base: '#8d8088', seed: 3, massifs: [[0.5, 0.08, 0.7]] }, { from: 245, to: 305, d: 11000, lo: 500, hi: 760, snow: 99999, base: '#937f74', seed: 7 }, { from: 110, to: 150, d: 30000, lo: 700, hi: 1050, snow: 99999, base: '#8f7d78', seed: 11 }, { from: 165, to: 205, d: 9000, lo: 260, hi: 420, snow: 99999, base: '#9a7f70', seed: 5 }],
+    oakTint: [0.66, 0.74, 0.44], treeStyle: { pine: 0.02, euc: 0.1, pepper: 0.45, oak: 0.43, hMul: 0.7 },
+    tees: { names: ['Saguaro',  'Purple',  'White'], def: 1, yards: [
+      [469,  336,  416,  631,  178,  442,  331,  515,  137,  337,  197,  476,  470,  538,  255,  328,  402,  508],
+      [443,  299,  383,  609,  159,  406,  305,  498,  130,  322,  194,  461,  457,  527,  233,  315,  372,  490],
+      [426,  288,  362,  595,  146,  380,  290,  482,  121,  306,  176,  423,  417,  513,  209,  290,  358,  470]] },
+    name: 'We-Ko-Pa Saguaro', short: 'We-Ko-Pa Saguaro', place: 'Fort McDowell, AZ', by: 'Bill Coore & Ben Crenshaw (2006)', hazard: 'Penalty area', aerial: [-900, 900, -950, 950] },
   pd: { trees3d: 1, hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c8d4dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 0.9, shore: 1 },
     tees: { names: ['Black', 'Green', 'Gold'], def: 0, yards: [
       [370, 368, 499, 463, 199, 316, 464, 400, 406, 206, 148, 529, 444, 145, 539, 338, 208, 591],

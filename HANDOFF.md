@@ -255,3 +255,7 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - Holes come from Jeff's GolfTraxx-based GeoJSON (18 lines, all within 1% of the Black card). OSM's Pelican Hill holes are all Ocean North, so they were dropped from phs_feat.json and the 18 lines added with ids 6000000001-18. The new origin is 33.5842, -117.8494; the old Dec 18 files are in pipe/phs_old.
 - The USGS DEM had 4,000 m spikes over the ocean in the SW; those were set to -3 in /tmp/phs_elev.npy. OSM has almost no South greens or fairways, so tools/phs_aug.py adds oval greens (sized from the GeoJSON front and back points), turf-detected fairways and a C boundary. It also adds T at each hole start, since there are no OSM tees and teefit wasn't run.
 - Trees come from canopy_trees, with trees within 16 m of hole lines removed. The card has Black, Blue, White, Red; Blue is the default. Hole 13 uses the left green.
+
+## Dec 26: Wine Valley (wvg, Oregon & Washington) and We-Ko-Pa Saguaro (wkp, new Arizona section)
+- Wine Valley card comes from the scorecard image in Jeff's pack. It's par 72 / Gold 7,600; the pack text says par 73 / 7,523, but the card shows hole 5 (515) is a par 4. Tees are Gold, Black, Blue, White, with Blue the default. Tee 15 was reverted (plays 532 against 515). Trees are cleared ([]); the 4,661 the generator found were field patches.
+- We-Ko-Pa: OSM golf:course:name "Saguaro". Card has Saguaro, Purple, White, with Purple the default. Tee 18 was reverted (484 against 508). The Arizona title card is heroes/az.jpg from hole 15.
