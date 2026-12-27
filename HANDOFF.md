@@ -321,3 +321,5 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 
 ## Dec 27: Monterey Peninsula section
 - New section ['Monterey Peninsula', pb, spy, spb, cyp, ppy, byn, bkh] placed before Northern California (now prg, hmo, pt, yd, nw). spb and cyp moved out of Central Coast & Ojai. Title cards: Monterey Peninsula keeps mb.jpg (Pebble); Northern California gets heroes/nc.jpg (Half Moon Bay Ocean, 18th).
+
+## Dec 27: Wolf Creek moved into Las Vegas (hidden, 'intl'); Nevada section and heroes/nv.jpg removed.
