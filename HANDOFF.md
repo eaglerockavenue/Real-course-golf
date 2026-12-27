@@ -267,3 +267,9 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - Card: Black/Yellow/Blue/White, Blue default. Night golf/floodlights not modeled.
 - Hoiana Shores, Legend Da Nang Norman, Laguna Lang Co: no hole routing in OSM. Need routing packages or hand tracing.
 - Dec 26: GFIT was stale on bnh (1 fit for 18 greens) and phs (5 for 19), so added greens took the wrong height. pipe/refit.py re-measures; run it after adding greens, then capgreens.
+
+## Poppy Hills (ppy), Northern California after spy (Dec 26)
+- OSM holes by id (/tmp/ppy_ids.json; Spyglass holes nearby are the named 6887941xx ones). Origin 36.5824,-121.9384, extents [-700,450,-650,1150].
+- Card Black/Blue/White/Orange/Green, Blue default. Teefit moves 7-68 m kept.
+- Trees: canopy_trees (100, 6 m, reach 90) = 12,945; strict version saved in pipe/ppy_trees_strict.json.
+- Look: hqLook overcast, muted grade, softer sand, ocean in the far ring.
