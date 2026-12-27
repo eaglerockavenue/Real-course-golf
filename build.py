@@ -8,7 +8,7 @@ import os
 os.makedirs('data', exist_ok=True)
 def ship(name):
     return open(name).read().strip()
-for k in ['rc', 'an', 'scv', 'scd', 'scm', 'mpr', 'mpc', 'mpk', 'lv', 'tr', 'av', 'bm', 'pv', 'ph', 'ike', 'lcf', 'cc', 'mad', 'soule', 'sand', 'oak', 'deb', 'mar', 'eat', 'fuji', 'nw', 'bd', 'gc', 'ch', 'jp', 'kw', 'bt', 'pd', 'cb', 'gs', 'pg', 'mb', 'mbl', 'rh', 'sr', 'cx', 'ta', 'bs', 'tps', 'tpn', 'stc', 'spy', 'pb', 'yd', 'dc', 'pt', 'pgw', 'dwf', 'pwm', 'srk', 'nik', 'hmo', 'lpg', 'ann', 'prn', 'ehl', 'wss', 'lan', 'pfz', 'omd', 'ovi', 'lid', 'bhg', 'cas', 'psn', 'pwf', 'psu', 'spb', 'orc', 'cyp', 'iwc', 'lof', 'phs', 'wvg', 'wkp', 'bnh', 'ppy', 'prg', 'wkc']:
+for k in ['rc', 'an', 'scv', 'scd', 'scm', 'mpr', 'mpc', 'mpk', 'lv', 'tr', 'av', 'bm', 'pv', 'ph', 'ike', 'lcf', 'cc', 'mad', 'soule', 'sand', 'oak', 'deb', 'mar', 'eat', 'fuji', 'nw', 'bd', 'gc', 'ch', 'jp', 'kw', 'bt', 'pd', 'cb', 'gs', 'pg', 'mb', 'mbl', 'rh', 'sr', 'cx', 'ta', 'bs', 'tps', 'tpn', 'stc', 'spy', 'pb', 'yd', 'dc', 'pt', 'pgw', 'dwf', 'pwm', 'srk', 'nik', 'hmo', 'lpg', 'ann', 'prn', 'ehl', 'wss', 'lan', 'pfz', 'omd', 'ovi', 'lid', 'bhg', 'cas', 'psn', 'pwf', 'psu', 'spb', 'orc', 'cyp', 'iwc', 'lof', 'phs', 'wvg', 'wkp', 'bnh', 'ppy', 'prg', 'wkc', 'wcm']:
     geo = ship(f'geo_{k}.txt')
     if os.path.exists(f'elev_{k}.txt') and k != 'sc' and not k.startswith('sc') and k != 'mp':
         ship(f'elev_{k}.txt')
@@ -38,6 +38,8 @@ for s, ks in packs.items():
     assert 'far' in P and 'trees' in P, s
     out_s = json.dumps(P, separators=(',', ':')); fn = f'data/{s}.json'; want.add(f'{s}.json')
     if not os.path.exists(fn) or open(fn).read() != out_s: open(fn, 'w').write(out_s)
+    import gzip; gz = gzip.compress(out_s.encode(), 9, mtime=0); fp = f'data/{s}.pack'; want.add(f'{s}.pack')
+    if not os.path.exists(fp) or open(fp, 'rb').read() != gz: open(fp, 'wb').write(gz)
 for f in os.listdir('data'):
     if f not in want: os.remove('data/' + f)
 # files a phone needs to play every course offline: [path, bytes]
@@ -54,7 +56,7 @@ for f in sorted(os.listdir('cards')):
 for f in sorted(os.listdir('heroes')) if os.path.isdir('heroes') else []:
     off.append(['heroes/' + f, os.path.getsize('heroes/' + f)])
 for f in sorted(os.listdir('data')):
-    off.append(['data/' + f, os.path.getsize('data/' + f)])
+    if f.endswith('.pack'): off.append(['data/' + f, os.path.getsize('data/' + f)])
 off.append(['vendor/three.min.js', os.path.getsize('vendor/three.min.js')])
 g = g.replace("/* ---------------- courses ---------------- */", "/* ---------------- courses ---------------- */\nconst HOLE_META = " + json.dumps(meta, separators=(',', ':')) + ";\nconst OFFLINE_FILES = " + json.dumps(off, separators=(',', ':')) + ";")
 for name, three in [('index.html', 'vendor/three.min.js'), ('test.html', 'node_modules/three/build/three.min.js')]:

@@ -66,6 +66,7 @@ const COURSE_SECTIONS = [
   ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'cx', 'tps', 'tpn', 'stc', 'mad', 'rh']],
   ['Palm Springs Desert', ['pgw', 'pwm', 'srk', 'dwf', 'iwc']],
   ['Arizona', ['wkp', 'wkc']],
+  ['Nevada', ['wcm']],
   ['Northern California', ['pb', 'spy', 'ppy', 'prg', 'hmo', 'pt', 'yd', 'nw']],
   ['Oregon & Washington', ['bd', 'pd', 'bt', 'omd', 'sr', 'cb', 'gs', 'wvg', 'prn', 'pfz']],
   ['Wisconsin', ['ehl', 'wss', 'lid'], 'intl'],
@@ -75,7 +76,7 @@ const COURSE_SECTIONS = [
 // the overseas courses are an Easter egg: tap the menu title five times to show or hide them
 // a section is open when the player opened it, or by default when it holds the selected course
 // a hero snapshot for each region heading in the menu (rendered from the course, see heroes/)
-const SEC_HERO = { 'Las Vegas': 'vg', 'Wisconsin': 'wi', 'Los Angeles': 'la', 'Ventura County & Santa Clarita': 've', 'Central Coast & Ojai': 'cc', 'Orange County': 'oc', 'Inland Empire & San Diego': 'ie', 'Palm Springs Desert': 'ds', 'Arizona': 'az', 'Northern California': 'mb', 'Oregon & Washington': 'no', 'International': 'in', 'Vietnam': 'vn' };
+const SEC_HERO = { 'Las Vegas': 'vg', 'Wisconsin': 'wi', 'Los Angeles': 'la', 'Ventura County & Santa Clarita': 've', 'Central Coast & Ojai': 'cc', 'Orange County': 'oc', 'Inland Empire & San Diego': 'ie', 'Palm Springs Desert': 'ds', 'Arizona': 'az', 'Nevada': 'nv', 'Northern California': 'mb', 'Oregon & Washington': 'no', 'International': 'in', 'Vietnam': 'vn' };
 const SEC_STATE = {}; const secOpen = (t, hasSel) => (t in SEC_STATE ? SEC_STATE[t] : hasSel);
 // Moorpark transmission lines (OSM power=line): twin H-frame 220kV runs, a lattice run and a 66kV pole line, as seen in Jeff's photos
 const MP_PYL = [{"k":"hframe","pts":[[-380,-2136],[-379,-1941],[-387,-1611],[-394,-1263],[-401,-820],[-823,-820],[-1569,-820],[-1885,-821],[-2116,-820],[-2118,-588],[-2120,-287],[-2116,173],[-2425,499],[-2548,625]]},{"k":"hframe","pts":[[-417,-2340],[-359,-2340],[-360,-2165],[-359,-1867],[-365,-1638],[-371,-1301],[-379,-820],[-396,-321],[-399,130],[-371,639],[-353,951],[-354,1205],[-355,1502],[-372,1824],[-212,2239],[-132,2445],[-81,2816]]},{"k":"hframe","pts":[[-457,-2360],[-340,-2360],[-337,-2125],[-338,-1865],[-343,-1633],[-350,-1306],[-361,-815],[-371,-322],[-374,-133],[-378,129],[-351,638],[-333,950],[-334,1206],[-335,1502],[-352,1821],[-192,2230],[-113,2441],[-61,2808]]},{"k":"pole","pts":[[-466,-2453],[-459,-2482],[-380,-2481],[-330,-2472],[-292,-2472],[-294,-2418],[-294,-2367],[-294,-2314],[-294,-2253],[-294,-2191],[-294,-2120],[-313,-2100],[-313,-2060],[-314,-2005],[-312,-1948],[-312,-1875],[-315,-1806],[-313,-1745],[-314,-1683],[-314,-1625],[-316,-1579],[-315,-1242],[-315,-1154],[-316,-1105],[-317,-991],[-316,-920],[-316,-845],[-317,-787],[-316,-734],[-315,-654],[-315,-581],[-318,-503],[-316,-433],[-415,-380],[-419,-333],[-426,-237],[-434,112],[-418,409],[-415,509],[-298,545],[-298,721]]},{"k":"lattice","pts":[[-41,2813],[-94,2436],[-177,2222],[-327,1834],[-316,1501],[-316,1235],[-318,948],[-331,658],[-363,131],[-355,-264],[-343,-807],[-334,-1314],[-324,-1675],[-320,-1864],[-322,-2182],[-322,-2445]]}];
@@ -690,6 +691,13 @@ const COURSES = {
       [442,  358,  125,  407,  160,  262,  426,  116,  280,  315,  301,  309,  390,  122,  326,  260,  96,  400],
       [310,  311,  106,  360,  126,  238,  357,  92,  182,  304,  292,  229,  337,  88,  310,  184,  67,  332]] },
     name: 'Poppy Ridge Golf Course', short: 'Poppy Ridge', place: 'Livermore, CA', by: 'Rees Jones (1996), new 18-hole layout 2025', hazard: 'Penalty area', aerial: [-320, 820, -580, 870] },
+  wcm: { trees3d: 1, hq: 1, mid: 1, desert: 1, scrub: 1, carries: 1, desertColor: 'rgba(184,116,80,0.78)', grade: 'contrast(1.07) saturate(0.92) brightness(0.93) sepia(0.16)', haze: '#c4ccd6', fog: [3000, 40000, 26000], hqCoolFog: 1, teePaint: 'rgba(92,140,60,0.82)', sand: 'rgba(240,236,226,0.9)',
+    oakTint: [0.66, 0.74, 0.44], treeStyle: { pine: 0.02, euc: 0.1, pepper: 0.45, oak: 0.43, hMul: 0.7 },
+    tees: { names: ['Challenger', 'Champions', 'Masters'], def: 1, yards: [
+      [579,  445,  227,  383,  490,  447,  302,  248,  390,  472,  215,  560,  350,  444,  125,  393,  562,  307],
+      [504,  429,  175,  307,  469,  442,  281,  217,  303,  446,  193,  544,  341,  411,  116,  377,  527,  295],
+      [467,  385,  175,  279,  453,  414,  263,  152,  271,  367,  166,  490,  301,  367,  113,  346,  511,  278]] },
+    name: 'Wolf Creek Golf Club', short: 'Wolf Creek', place: 'Mesquite, NV', by: 'Dennis Rider (2000)', hazard: 'Penalty area', aerial: [-720, 720, -900, 900] },
   pd: { trees3d: 1, hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c8d4dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 0.9, shore: 1 },
     tees: { names: ['Black', 'Green', 'Gold'], def: 0, yards: [
       [370, 368, 499, 463, 199, 316, 464, 400, 406, 206, 148, 529, 444, 145, 539, 338, 208, 591],
@@ -754,7 +762,12 @@ function teeLine(h, key) {
 const TXT = {}, PACK = {};
 async function getPack(key) {
   if (PACK[key]) return PACK[key];
-  for (let i = 0; i < 3; i++) { try { const r = await fetch(`data/${key}.json`); if (r.ok) return (PACK[key] = await r.json()); } catch (e) { } if (!navigator.onLine) break; await new Promise(res => setTimeout(res, 600 * (i + 1))); }
+  for (let i = 0; i < 3; i++) { try {
+    // compressed pack first (gzip, unpacked here); a server that already unpacked it is fine too. Older browsers use the .json
+    if (typeof DecompressionStream !== 'undefined') { const r = await fetch(`data/${key}.pack`); if (r.ok) { const b = new Uint8Array(await r.arrayBuffer());
+      const txt = (b[0] === 0x1f && b[1] === 0x8b) ? await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text() : new TextDecoder().decode(b);
+      return (PACK[key] = JSON.parse(txt)); } }
+    const r = await fetch(`data/${key}.json`); if (r.ok) return (PACK[key] = await r.json()); } catch (e) { } if (!navigator.onLine) break; await new Promise(res => setTimeout(res, 600 * (i + 1))); }
   throw new Error('Could not load ' + key);
 }
 const courseTxt = async key => { const s = COURSES[key].src || key, p = await getPack(s); TXT['geo_' + key] = p.geo[key]; TXT['elev_' + s] = p.elev; };

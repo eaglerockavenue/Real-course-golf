@@ -286,3 +286,16 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - Copied wkp look, but: far backdrop extended to 16 km (big_far.py, 200 m grid; old 7.2 km saved in pipe/wkc_far_7k.*), fog [3000,40000,26000] + hqCoolFog so real ridges show, and the drawn peaks removed (they showed as a white cutout once the fog thinned).
 - Saguaro (wkp) still has the old 7.2 km backdrop and default fog, so its horizon is flat. Same fix would apply (+~1.3 MB hosted).
 - Aerial/mid saved at q80.
+
+## Wolf Creek (wcm), new Nevada section (visible) after Arizona (Dec 26)
+- OSM holes have no par tags: ids 697659660..697660172 (/tmp/wcm_ids.json). Origin 36.83721,-114.05743, extents [-720,720,-900,900].
+- Card from Jeff's pack (GolfPass): Challenger/Champions/Masters, Champions default. No hole handicaps found, so si is all 0 (the game hides Hcp when 0).
+- Teefit moved 9 back 82 m and 12 forward 73 m to match the card; checked on the aerial. Hole 6 move reverted.
+- Look: wkc-style desert, 16 km backdrop (big_far), long cool fog. Aerial/mid/far warmed toward red rock (non-grass pixels R*.97 G*.78 B*.68); originals in pipe/wcm_orig.
+- Nevada title card heroes/nv.jpg from hole 12.
+
+## Dec 26: course data packs
+- build.py now also writes data/K.pack (gzip of data/K.json, mtime 0). getPack loads .pack via DecompressionStream (checks gzip magic, so an already-unpacked response also works) and falls back to .json.
+- OFFLINE_FILES lists only .pack. 36 MB of json -> 13.5 MB packs.
+- Hosted copy: .json files removed, packs uploaded (no .json fallback there). GitHub Pages keeps both.
+- Backups of the pre-change build.py/game.js in pipe/*_prepack.*
