@@ -273,3 +273,4 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - Card Black/Blue/White/Orange/Green, Blue default. Teefit moves 7-68 m kept.
 - Trees: canopy_trees (100, 6 m, reach 90) = 12,945; strict version saved in pipe/ppy_trees_strict.json.
 - Look: hqLook overcast, muted grade, softer sand, ocean in the far ring.
+- Hosted copy hit its 256 MiB cap on Dec 26. Recompressed 14 aerials >2.4 MB to q82 (originals in pipe/orig_jpg). ~4 MB headroom left; next course needs more room (q80 on all large aerial/mid/far frees ~16 MB).
