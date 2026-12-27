@@ -70,11 +70,12 @@ const COURSE_SECTIONS = [
   ['Oregon & Washington', ['bd', 'pd', 'bt', 'omd', 'sr', 'cb', 'gs', 'wvg', 'prn', 'pfz']],
   ['Wisconsin', ['ehl', 'wss', 'lid'], 'intl'],
   ['Las Vegas', ['bhg', 'cas', 'psn', 'psu', 'pwf'], 'intl'],
-  ['International', ['pv', 'bm', 'ph', 'nik', 'fuji', 'kw', 'jp', 'ta', 'bs', 'lof'], 'intl']];
+  ['International', ['pv', 'bm', 'ph', 'nik', 'fuji', 'kw', 'jp', 'ta', 'bs', 'lof'], 'intl'],
+  ['Vietnam', ['bnh'], 'intl']];
 // the overseas courses are an Easter egg: tap the menu title five times to show or hide them
 // a section is open when the player opened it, or by default when it holds the selected course
 // a hero snapshot for each region heading in the menu (rendered from the course, see heroes/)
-const SEC_HERO = { 'Las Vegas': 'vg', 'Wisconsin': 'wi', 'Los Angeles': 'la', 'Ventura County & Santa Clarita': 've', 'Central Coast & Ojai': 'cc', 'Orange County': 'oc', 'Inland Empire & San Diego': 'ie', 'Palm Springs Desert': 'ds', 'Arizona': 'az', 'Northern California': 'mb', 'Oregon & Washington': 'no', 'International': 'in' };
+const SEC_HERO = { 'Las Vegas': 'vg', 'Wisconsin': 'wi', 'Los Angeles': 'la', 'Ventura County & Santa Clarita': 've', 'Central Coast & Ojai': 'cc', 'Orange County': 'oc', 'Inland Empire & San Diego': 'ie', 'Palm Springs Desert': 'ds', 'Arizona': 'az', 'Northern California': 'mb', 'Oregon & Washington': 'no', 'International': 'in', 'Vietnam': 'vn' };
 const SEC_STATE = {}; const secOpen = (t, hasSel) => (t in SEC_STATE ? SEC_STATE[t] : hasSel);
 // Moorpark transmission lines (OSM power=line): twin H-frame 220kV runs, a lattice run and a 66kV pole line, as seen in Jeff's photos
 const MP_PYL = [{"k":"hframe","pts":[[-380,-2136],[-379,-1941],[-387,-1611],[-394,-1263],[-401,-820],[-823,-820],[-1569,-820],[-1885,-821],[-2116,-820],[-2118,-588],[-2120,-287],[-2116,173],[-2425,499],[-2548,625]]},{"k":"hframe","pts":[[-417,-2340],[-359,-2340],[-360,-2165],[-359,-1867],[-365,-1638],[-371,-1301],[-379,-820],[-396,-321],[-399,130],[-371,639],[-353,951],[-354,1205],[-355,1502],[-372,1824],[-212,2239],[-132,2445],[-81,2816]]},{"k":"hframe","pts":[[-457,-2360],[-340,-2360],[-337,-2125],[-338,-1865],[-343,-1633],[-350,-1306],[-361,-815],[-371,-322],[-374,-133],[-378,129],[-351,638],[-333,950],[-334,1206],[-335,1502],[-352,1821],[-192,2230],[-113,2441],[-61,2808]]},{"k":"pole","pts":[[-466,-2453],[-459,-2482],[-380,-2481],[-330,-2472],[-292,-2472],[-294,-2418],[-294,-2367],[-294,-2314],[-294,-2253],[-294,-2191],[-294,-2120],[-313,-2100],[-313,-2060],[-314,-2005],[-312,-1948],[-312,-1875],[-315,-1806],[-313,-1745],[-314,-1683],[-314,-1625],[-316,-1579],[-315,-1242],[-315,-1154],[-316,-1105],[-317,-991],[-316,-920],[-316,-845],[-317,-787],[-316,-734],[-315,-654],[-315,-581],[-318,-503],[-316,-433],[-415,-380],[-419,-333],[-426,-237],[-434,112],[-418,409],[-415,509],[-298,545],[-298,721]]},{"k":"lattice","pts":[[-41,2813],[-94,2436],[-177,2222],[-327,1834],[-316,1501],[-316,1235],[-318,948],[-331,658],[-363,131],[-355,-264],[-343,-807],[-334,-1314],[-324,-1675],[-320,-1864],[-322,-2182],[-322,-2445]]}];
@@ -654,6 +655,14 @@ const COURSES = {
       [443,  299,  383,  609,  159,  406,  305,  498,  130,  322,  194,  461,  457,  527,  233,  315,  372,  490],
       [426,  288,  362,  595,  146,  380,  290,  482,  121,  306,  176,  423,  417,  513,  209,  290,  358,  470]] },
     name: 'We-Ko-Pa Saguaro', short: 'We-Ko-Pa Saguaro', place: 'Fort McDowell, AZ', by: 'Bill Coore & Ben Crenshaw (2006)', hazard: 'Penalty area', aerial: [-900, 900, -950, 950] },
+  bnh: { trees3d: 1, hq: 1, mid: 1, lush: 1, haze: '#c9d2cc', teePaint: 'rgba(92,140,60,0.82)', fog: [2500, 50000, 32000],
+    treeStyle: { pine: 0.05, euc: 0.35, pepper: 0.1, oak: 0.5, hMul: 1.15 },
+    tees: { names: ['Black', 'Yellow', 'Blue', 'White'], def: 2, yards: [
+      [453,  257,  455,  547,  708,  472,  443,  192,  478,  339,  581,  225,  471,  608,  472,  217,  466,  473],
+      [409,  222,  420,  512,  683,  434,  404,  177,  391,  297,  524,  212,  414,  562,  436,  189,  433,  442],
+      [397,  210,  356,  463,  578,  419,  395,  174,  375,  285,  513,  170,  352,  519,  421,  182,  404,  403],
+      [362,  178,  340,  446,  539,  386,  348,  154,  328,  253,  494,  130,  327,  505,  386,  129,  395,  322]] },
+    name: 'Ba Na Hills Golf Club', short: 'Ba Na Hills', place: 'Da Nang, Vietnam', by: 'Luke Donald (2016)', hazard: 'Penalty area', aerial: [-950, 950, -900, 900] },
   pd: { trees3d: 1, hq: 1, mid: 1, gorse: 1, teePaint: 'rgba(104,138,62,0.82)', haze: '#c8d4dc', treeStyle: { pine: 1, euc: 0, oak: 0, hMul: 0.9, shore: 1 },
     tees: { names: ['Black', 'Green', 'Gold'], def: 0, yards: [
       [370, 368, 499, 463, 199, 316, 464, 400, 406, 206, 148, 529, 444, 145, 539, 338, 208, 591],

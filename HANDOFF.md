@@ -259,3 +259,10 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 ## Dec 26: Wine Valley (wvg, Oregon & Washington) and We-Ko-Pa Saguaro (wkp, new Arizona section)
 - Wine Valley card comes from the scorecard image in Jeff's pack. It's par 72 / Gold 7,600; the pack text says par 73 / 7,523, but the card shows hole 5 (515) is a par 4. Tees are Gold, Black, Blue, White, with Blue the default. Tee 15 was reverted (plays 532 against 515). Trees are cleared ([]); the 4,661 the generator found were field patches.
 - We-Ko-Pa: OSM golf:course:name "Saguaro". Card has Saguaro, Purple, White, with Purple the default. Tee 18 was reverted (484 against 508). The Arizona title card is heroes/az.jpg from hole 15.
+
+## Ba Na Hills (bnh), hidden Vietnam section (Dec 26)
+- OSM GC way 1120439042, origin 16.0128,108.0540, extents [-950,950,-900,900], DEM terrarium.
+- Teefit moved tees 169-531 m, so the pre-teefit geo was restored. Plays within ~10 yds of the card except 8, 16, 17.
+- OSM had only 1 green and 1 fairway: pipe/aug.py (general version of phs_aug) added oval greens + fairways from hole lines, then capgreens, then trees cleared off holes (6,076 left).
+- Card: Black/Yellow/Blue/White, Blue default. Night golf/floodlights not modeled.
+- Hoiana Shores, Legend Da Nang Norman, Laguna Lang Co: no hole routing in OSM. Need routing packages or hand tracing.
