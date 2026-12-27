@@ -323,3 +323,11 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - New section ['Monterey Peninsula', pb, spy, spb, cyp, ppy, byn, bkh] placed before Northern California (now prg, hmo, pt, yd, nw). spb and cyp moved out of Central Coast & Ojai. Title cards: Monterey Peninsula keeps mb.jpg (Pebble); Northern California gets heroes/nc.jpg (Half Moon Bay Ocean, 18th).
 
 ## Dec 27: Wolf Creek moved into Las Vegas (hidden, 'intl'); Nevada section and heroes/nv.jpg removed.
+
+## Ventana Canyon Mountain (vcm), Arizona after tnm (Dec 27)
+- Built from Jeff's routing package (copy in /home/claude/vcm_pkg/routing.geojson): pipe/vcm_feat.py drops OSM holes (they are the Canyon Course), adds the 18 lines (ids 7000000001+), the package's green/fairway/bunker/water polygons, and a 12 x 9 m tee box at each distinct tee point. OSM's raw features are in pipe/vcm_feat_osm.json.
+- Built with pipe/run_noteefit.sh (run.sh minus teefit/revert): the package's lines are traced from the yardage book and 4, 5, 7, 12, 14, 18 are well short of the card on purpose; teefit would drag tees onto roads.
+- New course option `cardYards: 1` (game.js): the header and fly card show the card yardage for the active tee (holeYds), and when the back-tee card is longer than the line, forward tees go at the card ratio along the line (teeLine). Only vcm uses it.
+- Card Black/Gold/Silver/Turquoise/Copper, Gold default. 16 km backdrop (Catalinas, 2,777 m), tnm look. Origin 32.3208,-110.8435, extents [-800,800,-950,950].
+- Also fixed tnm place: Scottsdale, AZ (was Fort McDowell, copied from wkc).
+- Canyon Course: OSM has it (ids 834745633..650), so it needs no package.

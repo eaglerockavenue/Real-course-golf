@@ -65,7 +65,7 @@ const COURSE_SECTIONS = [
   ['Orange County', ['orc', 'phs', 'ch', 'mbl']],
   ['Inland Empire & San Diego', ['oak', 'gc', 'av', 'cx', 'tps', 'tpn', 'stc', 'mad', 'rh']],
   ['Palm Springs Desert', ['pgw', 'pwm', 'srk', 'dwf', 'iwc']],
-  ['Arizona', ['wkp', 'wkc', 'tnm']],
+  ['Arizona', ['wkp', 'wkc', 'tnm', 'vcm']],
   ['Monterey Peninsula', ['pb', 'spy', 'spb', 'cyp', 'ppy', 'byn', 'bkh']],
   ['Northern California', ['prg', 'hmo', 'pt', 'yd', 'nw']],
   ['Oregon & Washington', ['bd', 'pd', 'bt', 'omd', 'sr', 'cb', 'gs', 'wvg', 'prn', 'pfz']],
@@ -673,7 +673,16 @@ const COURSES = {
       [400,  154,  502,  340,  419,  285,  172,  352,  465,  375,  460,  338,  196,  495,  275,  222,  422,  348],
       [370,  150,  466,  328,  389,  275,  140,  314,  440,  337,  451,  331,  173,  475,  229,  213,  405,  335],
       [300,  114,  456,  256,  335,  261,  105,  308,  415,  280,  402,  260,  144,  440,  221,  164,  370,  253]] },
-    name: 'Troon North Monument', short: 'Troon North Monument', place: 'Fort McDowell, AZ', by: 'Tom Weiskopf & Jay Morrish (1990)', hazard: 'Penalty area', aerial: [-1540, 1540, -830, 830] },
+    name: 'Troon North Monument', short: 'Troon North Monument', place: 'Scottsdale, AZ', by: 'Tom Weiskopf & Jay Morrish (1990)', hazard: 'Penalty area', aerial: [-1540, 1540, -830, 830] },
+  vcm: { cardYards: 1, trees3d: 1, hq: 1, mid: 1, desert: 1, scrub: 1, carries: 1, desertColor: 'rgba(198,184,156,0.7)', haze: '#c4ccd6', fog: [3000, 40000, 26000], hqCoolFog: 1, teePaint: 'rgba(104,138,62,0.82)', flag: 0xf2c81e,
+    oakTint: [0.66, 0.74, 0.44], treeStyle: { pine: 0.02, euc: 0.1, pepper: 0.45, oak: 0.43, hMul: 0.7 },
+    tees: { names: ['Black', 'Gold', 'Silver', 'Turquoise', 'Copper'], def: 1, yards: [
+      [422,  347,  107,  598,  392,  230,  454,  517,  414,  353,  445,  548,  292,  183,  435,  169,  403,  589],
+      [386,  336,  104,  512,  361,  208,  416,  474,  364,  337,  406,  509,  281,  154,  413,  139,  374,  564],
+      [353,  279,  98,  486,  332,  176,  370,  447,  350,  326,  377,  443,  255,  145,  335,  109,  349,  503],
+      [353,  279,  100,  486,  280,  141,  252,  447,  350,  239,  286,  426,  255,  145,  335,  109,  349,  503],
+      [299,  240,  67,  432,  280,  141,  252,  404,  260,  239,  286,  378,  209,  102,  263,  100,  295,  448]] },
+    name: 'Ventana Canyon Mountain', short: 'Ventana Mountain', place: 'Tucson, AZ', by: 'Tom Fazio (1984)', hazard: 'Penalty area', aerial: [-800, 800, -950, 950] },
   bnh: { trees3d: 1, hq: 1, mid: 1, lush: 1, haze: '#c9d2cc', teePaint: 'rgba(92,140,60,0.82)', fog: [2500, 50000, 32000],
     treeStyle: { pine: 0.05, euc: 0.35, pepper: 0.1, oak: 0.5, hMul: 1.15 },
     tees: { names: ['Black', 'Yellow', 'Blue', 'White'], def: 2, yards: [
@@ -779,7 +788,10 @@ let D, E, greens, bunkers, water, ponds, fairways, roughs, course, holes, teeBox
 function teeIdx(k) { const T = COURSES[k].tees; if (!T) return -1; return T.def; }
 // start each hole from the chosen tee: walk back from the green by the card yardage, then snap to the nearest mapped tee box
 function teeLine(h, key) {
-  const T = COURSES[key].tees; if (!T) return h.line; const line = h.line, L0 = lineLen(line), want = T.yards[teeIdx(key)][h.n - 1] / M2Y; if (!(want < L0 - 3)) return line;
+  const T = COURSES[key].tees; if (!T) return h.line; const line = h.line, L0 = lineLen(line); let want = T.yards[teeIdx(key)][h.n - 1] / M2Y;
+  // cardYards: the mapped line can be shorter than the card; then forward tees sit at the same share of the line as of the card
+  if (COURSES[key].cardYards) { const back = T.yards[0][h.n - 1] / M2Y; if (back > L0 + 3) want = want * L0 / back; }
+  if (!(want < L0 - 3)) return line;
   const s = L0 - want, p = pointAt(line, s); let best = null, bd = 22; for (const c of D.tees) { const d = dist2(c, p); if (d < bd) { bd = d; best = c; } }
   const rest = []; let acc = 0; for (let i = 1; i < line.length; i++) { acc += dist2(line[i - 1], line[i]); if (acc > s + 5) rest.push(line[i]); }
   if (!rest.length) rest.push(line[line.length - 1]); return [best ? best.slice(0, 2) : [p[0], p[1]], ...rest];
@@ -2900,6 +2912,8 @@ load();
 
 function toast(msg, ms = 1800, big) { const t = $('toast'); t.textContent = msg; t.className = big ? 'show big' : 'show'; clearTimeout(toast.h); toast.h = setTimeout(() => t.className = '', ms); }
 function yds(m) { return Math.round(m * M2Y); }
+// header yardage: the card's for courses flagged cardYards (their mapped lines run short of the card), else the measured line
+function holeYds(h, L) { const C = COURSES[S.course]; return C.cardYards && C.tees ? C.tees.yards[teeIdx(S.course)][h.n - 1] : yds(L ?? h.len); }
 function feet(m) { return Math.round(m * 3.281); }
 function distToPin() { return dist2(S.ball, cur.hole.pin); }
 function playsLike() {
@@ -3155,7 +3169,7 @@ function updateCamera(dt) {
 let fly = null;
 function flyover() {
   const h = cur.hole; S.mode = 'fly'; const L = h.len; fly = { t: 0, dur: clamp(L / 70, 3.2, 8.5) };
-  $('flyCard').innerHTML = `<b>Hole ${h.n}</b><span>${COURSES[S.course].name} · Par ${h.par} · ${yds(L)} yds${h.hcp ? ' · Hcp ' + h.hcp : ''}</span><small>Tap to skip</small>`; $('flyCard').classList.add('show'); document.body.classList.add('flying');
+  $('flyCard').innerHTML = `<b>Hole ${h.n}</b><span>${COURSES[S.course].name} · Par ${h.par} · ${holeYds(h, L)} yds${h.hcp ? ' · Hcp ' + h.hcp : ''}</span><small>Tap to skip</small>`; $('flyCard').classList.add('show'); document.body.classList.add('flying');
 }
 function flyTick(dt) {
   const h = cur.hole; fly.t += dt; const u = clamp(fly.t / fly.dur, 0, 1); const e = u * u * (3 - 2 * u); const L = h.len;
@@ -3194,7 +3208,7 @@ function totalVsPar() { let s = 0, p = 0, n = 0; S.scores[S.course].forEach((v, 
 function updateHUD() {
   { const row = $('shapeRow'); if (row) { const c = CLUBS[S.club]; row.style.display = c.putter || c.chip || S.lie === 'bunker' ? 'none' : 'flex'; row.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.s === (S.shape || 'straight'))); } }
   if (!cur) return; const h = cur.hole;
-  $('holeInfo').innerHTML = `<b>${h.n}</b><div><span>Par ${h.par} · ${yds(h.len)} yds</span><small class="cn">${COURSES[S.course].name}</small><small>Shot ${S.strokes + 1}${(() => { const t = totalVsPar(); return t.n ? ` · Round ${t.d > 0 ? '+' + t.d : t.d === 0 ? 'E' : t.d} thru ${t.n}` : ''; })()}</small></div>`;
+  $('holeInfo').innerHTML = `<b>${h.n}</b><div><span>Par ${h.par} · ${holeYds(h)} yds</span><small class="cn">${COURSES[S.course].name}</small><small>Shot ${S.strokes + 1}${(() => { const t = totalVsPar(); return t.n ? ` · Round ${t.d > 0 ? '+' + t.d : t.d === 0 ? 'E' : t.d} thru ${t.n}` : ''; })()}</small></div>`;
   const d = distToPin(); const onGreen = S.lie === 'green' || S.club === PUTTER;
   $('dist').innerHTML = onGreen ? `<b>${feet(d)} ft</b><span>to the cup · ${SURF[S.lie]?.name || ''}</span>` : `<b>${yds(d)} yds</b><span>plays ${yds(playsLike())} · ${SURF[S.lie]?.name || ''}${lieNote() ? ', ' + lieNote() : ''}</span>`;
   const c = CLUBS[S.club];
