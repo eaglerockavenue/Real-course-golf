@@ -318,3 +318,6 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - OSM holes 1558725236..253 (refs 1-18, no course name). Origin 36.62766,-121.82127, extents [-880,880,-800,800]. First elev try failed (USGS DEM image); rerun worked.
 - Card Black/Blue/Combo/White/Red, Blue default. Fit within 8 yds after a 22 m tee move on 7.
 - Copied byn look; canopy_trees (100, 7 m, reach 80) = 4,960. Aerial q80, mid/far q70.
+
+## Dec 27: Monterey Peninsula section
+- New section ['Monterey Peninsula', pb, spy, spb, cyp, ppy, byn, bkh] placed before Northern California (now prg, hmo, pt, yd, nw). spb and cyp moved out of Central Coast & Ojai. Title cards: Monterey Peninsula keeps mb.jpg (Pebble); Northern California gets heroes/nc.jpg (Half Moon Bay Ocean, 18th).
