@@ -274,3 +274,9 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - Trees: canopy_trees (100, 6 m, reach 90) = 12,945; strict version saved in pipe/ppy_trees_strict.json.
 - Look: hqLook overcast, muted grade, softer sand, ocean in the far ring.
 - Hosted copy hit its 256 MiB cap on Dec 26. Recompressed 14 aerials >2.4 MB to q82 (originals in pipe/orig_jpg). ~4 MB headroom left; next course needs more room (q80 on all large aerial/mid/far frees ~16 MB).
+
+## Poppy Ridge (prg), Northern California after ppy (Dec 26)
+- New 2025 18-hole layout. OSM has old and new holes; new ones are the 15731xxxxx ids plus hole 1 = 688534908 (/tmp/prg_ids.json). Aerial already shows the new layout.
+- Origin 37.6516,-121.6849, extents [-320,820,-580,870]. Teefit fixed short lines on 14 and 17; hole 5 move reverted.
+- Card Orange/Blue/White/Gold/Green, Blue default. 11 trees (open grassland). desert native + muted grade.
+- Freed 10.4 MB more by recompressing 53 aerial/mid/far photos >900 KB to q80 (originals in pipe/orig_jpg).
