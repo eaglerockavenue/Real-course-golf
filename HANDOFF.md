@@ -313,3 +313,8 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 
 ## Ventana Canyon (pending)
 - OSM has only ONE Ventana 18 (ids 834745633..650, pars 4,5,4,4,3,4,5,3,4 / 4,4,5,3,4,4,3,4,5) = the Canyon Course. The Mountain Course is not mapped. Card for Mountain saved as 'vcm' in cards_wa.json; Jeff asked whether to send a routing package or hand-trace.
+
+## Black Horse (bkh), Northern California after byn (Dec 27)
+- OSM holes 1558725236..253 (refs 1-18, no course name). Origin 36.62766,-121.82127, extents [-880,880,-800,800]. First elev try failed (USGS DEM image); rerun worked.
+- Card Black/Blue/Combo/White/Red, Blue default. Fit within 8 yds after a 22 m tee move on 7.
+- Copied byn look; canopy_trees (100, 7 m, reach 80) = 4,960. Aerial q80, mid/far q70.
