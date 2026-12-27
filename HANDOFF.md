@@ -299,3 +299,8 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - OFFLINE_FILES lists only .z.json. 36 MB of json -> 18.3 MB.
 - Hosted copy: plain .json removed, .z.json uploaded (no plain fallback there). GitHub Pages keeps both.
 - Backups of the pre-change build.py/game.js in pipe/*_prepack.*
+
+## Troon North Monument (tnm), Arizona after wkc (Dec 26)
+- OSM golf:course:name "Monument Course" (Pinnacle Course right next to it is also tagged). Origin 33.74327,-111.86190, extents [-1540,1540,-830,830].
+- Card from the 2023 scorecard in Jeff's pack: Black/Gold/Silver/Copper/Jade, Gold default. Flyover graphics show older yardages on 3, 9, 14; the card numbers are used.
+- Copied the wkc look (16 km backdrop, long cool fog, no drawn peaks) with a paler desertColor. Aerial/mid/far at q80. 9,384 trees.
