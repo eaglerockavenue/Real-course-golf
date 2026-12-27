@@ -280,3 +280,9 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - Origin 37.6516,-121.6849, extents [-320,820,-580,870]. Teefit fixed short lines on 14 and 17; hole 5 move reverted.
 - Card Orange/Blue/White/Gold/Green, Blue default. 11 trees (open grassland). desert native + muted grade.
 - Freed 10.4 MB more by recompressing 53 aerial/mid/far photos >900 KB to q80 (originals in pipe/orig_jpg).
+
+## We-Ko-Pa Cholla (wkc), Arizona after wkp (Dec 26)
+- OSM golf:course:name "Cholla". Origin 33.58354,-111.6961, extents [-840,840,-960,960]. Card Cholla/Purple/Composite/White/Green, Purple default. Hole 15 tee move reverted.
+- Copied wkp look, but: far backdrop extended to 16 km (big_far.py, 200 m grid; old 7.2 km saved in pipe/wkc_far_7k.*), fog [3000,40000,26000] + hqCoolFog so real ridges show, and the drawn peaks removed (they showed as a white cutout once the fog thinned).
+- Saguaro (wkp) still has the old 7.2 km backdrop and default fog, so its horizon is flat. Same fix would apply (+~1.3 MB hosted).
+- Aerial/mid saved at q80.
