@@ -266,3 +266,4 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - OSM had only 1 green and 1 fairway: pipe/aug.py (general version of phs_aug) added oval greens + fairways from hole lines, then capgreens, then trees cleared off holes (6,076 left).
 - Card: Black/Yellow/Blue/White, Blue default. Night golf/floodlights not modeled.
 - Hoiana Shores, Legend Da Nang Norman, Laguna Lang Co: no hole routing in OSM. Need routing packages or hand tracing.
+- Dec 26: GFIT was stale on bnh (1 fit for 18 greens) and phs (5 for 19), so added greens took the wrong height. pipe/refit.py re-measures; run it after adding greens, then capgreens.
