@@ -304,3 +304,12 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - OSM golf:course:name "Monument Course" (Pinnacle Course right next to it is also tagged). Origin 33.74327,-111.86190, extents [-1540,1540,-830,830].
 - Card from the 2023 scorecard in Jeff's pack: Black/Gold/Silver/Copper/Jade, Gold default. Flyover graphics show older yardages on 3, 9, 14; the card numbers are used.
 - Copied the wkc look (16 km backdrop, long cool fog, no drawn peaks) with a paler desertColor. Aerial/mid/far at q80. 9,384 trees.
+
+## Bayonet (byn), Northern California after ppy (Dec 26)
+- OSM hole refs are "Bayonet - N" (renamed to N in byn_feat.json before running run.sh with @ids). Origin 36.63226,-121.82053, extents [-900,900,-740,740].
+- Card Black/Blue/Combo/White/Red, Blue default. Fit within 18 yds; tees moved <=17 m.
+- Trees: canopy_trees (100, 7 m, reach 80) = 7,562; strict version in pipe/byn_trees_strict.json. Ocean in the far ring; muted grade.
+- Space: all mid/far backdrops recompressed to q70 (freed 21.5 MB; originals in pipe/orig_jpg). New courses: aerial q80, mid/far q70.
+
+## Ventana Canyon (pending)
+- OSM has only ONE Ventana 18 (ids 834745633..650, pars 4,5,4,4,3,4,5,3,4 / 4,4,5,3,4,4,3,4,5) = the Canyon Course. The Mountain Course is not mapped. Card for Mountain saved as 'vcm' in cards_wa.json; Jeff asked whether to send a routing package or hand-trace.
