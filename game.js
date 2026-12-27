@@ -763,10 +763,10 @@ const TXT = {}, PACK = {};
 async function getPack(key) {
   if (PACK[key]) return PACK[key];
   for (let i = 0; i < 3; i++) { try {
-    // compressed pack first (gzip, unpacked here); a server that already unpacked it is fine too. Older browsers use the .json
-    if (typeof DecompressionStream !== 'undefined') { const r = await fetch(`data/${key}.pack`); if (r.ok) { const b = new Uint8Array(await r.arrayBuffer());
-      const txt = (b[0] === 0x1f && b[1] === 0x8b) ? await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text() : new TextDecoder().decode(b);
-      return (PACK[key] = JSON.parse(txt)); } }
+    // compressed copy first: data/<key>.z.json is {z: base64 of the gzipped json}, a type every host serves. Older browsers use the plain .json
+    if (typeof DecompressionStream !== 'undefined') { const r = await fetch(`data/${key}.z.json`); if (r.ok) { const j = await r.json(); if (j && j.z) {
+      const bin = atob(j.z), b = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) b[k] = bin.charCodeAt(k);
+      return (PACK[key] = JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text())); } } }
     const r = await fetch(`data/${key}.json`); if (r.ok) return (PACK[key] = await r.json()); } catch (e) { } if (!navigator.onLine) break; await new Promise(res => setTimeout(res, 600 * (i + 1))); }
   throw new Error('Could not load ' + key);
 }

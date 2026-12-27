@@ -295,7 +295,7 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - Nevada title card heroes/nv.jpg from hole 12.
 
 ## Dec 26: course data packs
-- build.py now also writes data/K.pack (gzip of data/K.json, mtime 0). getPack loads .pack via DecompressionStream (checks gzip magic, so an already-unpacked response also works) and falls back to .json.
-- OFFLINE_FILES lists only .pack. 36 MB of json -> 13.5 MB packs.
-- Hosted copy: .json files removed, packs uploaded (no .json fallback there). GitHub Pages keeps both.
+- build.py also writes data/K.z.json = {"z": base64 of gzip(data/K.json)}. getPack loads it via DecompressionStream and falls back to the plain .json. (A first try with binary .pack files failed: the hosted copy serves unknown types as downloads that public-link visitors cannot fetch.)
+- OFFLINE_FILES lists only .z.json. 36 MB of json -> 18.3 MB.
+- Hosted copy: plain .json removed, .z.json uploaded (no plain fallback there). GitHub Pages keeps both.
 - Backups of the pre-change build.py/game.js in pipe/*_prepack.*

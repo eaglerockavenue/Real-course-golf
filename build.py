@@ -38,8 +38,8 @@ for s, ks in packs.items():
     assert 'far' in P and 'trees' in P, s
     out_s = json.dumps(P, separators=(',', ':')); fn = f'data/{s}.json'; want.add(f'{s}.json')
     if not os.path.exists(fn) or open(fn).read() != out_s: open(fn, 'w').write(out_s)
-    import gzip; gz = gzip.compress(out_s.encode(), 9, mtime=0); fp = f'data/{s}.pack'; want.add(f'{s}.pack')
-    if not os.path.exists(fp) or open(fp, 'rb').read() != gz: open(fp, 'wb').write(gz)
+    import gzip, base64; zs = json.dumps({'z': base64.b64encode(gzip.compress(out_s.encode(), 9, mtime=0)).decode()}, separators=(',', ':')); fp = f'data/{s}.z.json'; want.add(f'{s}.z.json')
+    if not os.path.exists(fp) or open(fp).read() != zs: open(fp, 'w').write(zs)
 for f in os.listdir('data'):
     if f not in want: os.remove('data/' + f)
 # files a phone needs to play every course offline: [path, bytes]
@@ -56,7 +56,7 @@ for f in sorted(os.listdir('cards')):
 for f in sorted(os.listdir('heroes')) if os.path.isdir('heroes') else []:
     off.append(['heroes/' + f, os.path.getsize('heroes/' + f)])
 for f in sorted(os.listdir('data')):
-    if f.endswith('.pack'): off.append(['data/' + f, os.path.getsize('data/' + f)])
+    if f.endswith('.z.json'): off.append(['data/' + f, os.path.getsize('data/' + f)])
 off.append(['vendor/three.min.js', os.path.getsize('vendor/three.min.js')])
 g = g.replace("/* ---------------- courses ---------------- */", "/* ---------------- courses ---------------- */\nconst HOLE_META = " + json.dumps(meta, separators=(',', ':')) + ";\nconst OFFLINE_FILES = " + json.dumps(off, separators=(',', ':')) + ";")
 for name, three in [('index.html', 'vendor/three.min.js'), ('test.html', 'node_modules/three/build/three.min.js')]:
