@@ -339,3 +339,18 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - Tried hqLook 'overcast' (Jeff's photos are a stormy day): reads as flat white fog, so kept the sunny sky.
 - **Whistling Straits (Dec 29, Jeff's photo of 17):** the Esri aerial is dormant/winter, so the dunes read as bleached tan. Recolored aerial (q80) and mid (q70) non-grass, non-water, non-sand pixels toward fescue olive-green; originals in pipe/wss_orig/. Tried juniper clumps from the aerial on 17 but they rendered beyond the green, so removed.
 - **Sand Canyon dry pond (Dec 29, per Jeff):** no water at Mountain 1's tee or beside 9's green, just tall reeds. Dropped the A pond at about (253, 40) from geo_scm/scv/scd (originals in pipe/geo_sc*.txt) and added reed rings (outline, 0.68x, 0.36x) as extras on scm holes 1 and 9.
+
+## Thailand section (Dec 30): new hidden section ['bm','pv','ph','srl','nik','sbs'], hero heroes/th.jpg (Santiburi 9)
+- Jeff asked for Nikanti, Black Mountain, Springfield and Santiburi; Pineapple Valley and Palm Hills (also Thailand) moved too. International keeps fuji, kw, jp, ta, bs, lof.
+- Outside the US the elevation needs DEM=terrarium (run.sh does not set it): `DEM=terrarium bash pipe/run.sh ...`.
+
+## Santiburi Samui (sbs)
+- OSM has all 18 holes (one course). Origin 9.56044, 99.97317, extents [-900,900,-760,760]. Esri has no imagery at 0.6 m here (grey "map data not available" tiles), so the aerial is 1.2 m/px.
+- Sea to the north: ocean { level: 0.5 }, seaZ 1. noGold; far/mid recolored to jungle green (originals pipe/th_orig/).
+- Coconut palms: 26 trees per hole (18-55 m off the line) swapped for 'palms' coconut extras on that hole; originals in pipe/sbs_trees_orig.json.
+- Card Gold/Blue/White/Red, Blue default.
+
+## Springfield Royal (srl), A Mountain + B Lake, hand traced
+- OSM has only the course outlines (A, B, C) and lakes: no holes, greens, tees or bunkers. Routing traced from the Esri aerial: pipe/srl_route.json (tee, bend, green per hole), converted by pipe/srl_feat.py (17 x 13 m green ellipses, tee boxes for each set by card ratio along the line, 36 m fairway corridors on par 4/5). Built with run_noteefit.sh "@ids".
+- Mountain is the north block (dry in the Esri image), Lake the south block with the reservoirs; Lake 9 ends on the island green by the clubhouse, Lake 5 is the par 3 over the lower lake. The west holes along the highway were assigned to Lake 1-2 by length; they may actually be the C (Valley) nine.
+- No bunkers (aerial detection picked the concrete lake rims, not the sand). Mountain turf greened along the hole corridors (original pipe/srl_aerial_orig.jpg). cardYards: 1. Origin 12.70881, 99.87086, extents [-1250,1250,-950,950].
