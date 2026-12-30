@@ -337,3 +337,4 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - Hills recolored from golden to olive-gray chaparral: far and mid fully, aerial non-turf pixels only (grass mask on g-r and g-b).
 - All three nines: noGold, chapHills, washFill olive, nativeGrassTint [0.62,0.64,0.5], mustard 0, fog [3000,40000,26000] + hqCoolFog, grade 'saturate(0.82) brightness(0.9) contrast(1.06)'.
 - Tried hqLook 'overcast' (Jeff's photos are a stormy day): reads as flat white fog, so kept the sunny sky.
+- **Whistling Straits (Dec 29, Jeff's photo of 17):** the Esri aerial is dormant/winter, so the dunes read as bleached tan. Recolored aerial (q80) and mid (q70) non-grass, non-water, non-sand pixels toward fescue olive-green; originals in pipe/wss_orig/. Tried juniper clumps from the aerial on 17 but they rendered beyond the green, so removed.
