@@ -331,3 +331,9 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - Card Black/Gold/Silver/Turquoise/Copper, Gold default. 16 km backdrop (Catalinas, 2,777 m), tnm look. Origin 32.3208,-110.8435, extents [-800,800,-950,950].
 - Also fixed tnm place: Scottsdale, AZ (was Fort McDowell, copied from wkc).
 - Canyon Course: OSM has it (ids 834745633..650), so it needs no package.
+
+## Sand Canyon look from Jeff's photos (Dec 29, Mountain 8 green and 9)
+- Origin 34.4108, -118.4089 (worked out from OSM; not recorded before). 16 km backdrop via big_far (max 1,635 m). Old 7.2 km far, mid and aerial in pipe/sc_far_7k/.
+- Hills recolored from golden to olive-gray chaparral: far and mid fully, aerial non-turf pixels only (grass mask on g-r and g-b).
+- All three nines: noGold, chapHills, washFill olive, nativeGrassTint [0.62,0.64,0.5], mustard 0, fog [3000,40000,26000] + hqCoolFog, grade 'saturate(0.82) brightness(0.9) contrast(1.06)'.
+- Tried hqLook 'overcast' (Jeff's photos are a stormy day): reads as flat white fog, so kept the sunny sky.
