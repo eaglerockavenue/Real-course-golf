@@ -354,3 +354,8 @@ Palm Hills had no golf data in OSM and was built by hand in `tools/mk_ph.py` (se
 - OSM has only the course outlines (A, B, C) and lakes: no holes, greens, tees or bunkers. Routing traced from the Esri aerial: pipe/srl_route.json (tee, bend, green per hole), converted by pipe/srl_feat.py (17 x 13 m green ellipses, tee boxes for each set by card ratio along the line, 36 m fairway corridors on par 4/5). Built with run_noteefit.sh "@ids".
 - Mountain is the north block (dry in the Esri image), Lake the south block with the reservoirs; Lake 9 ends on the island green by the clubhouse, Lake 5 is the par 3 over the lower lake. The west holes along the highway were assigned to Lake 1-2 by length; they may actually be the C (Valley) nine.
 - No bunkers (aerial detection picked the concrete lake rims, not the sand). Mountain turf greened along the hole corridors (original pipe/srl_aerial_orig.jpg). cardYards: 1. Origin 12.70881, 99.87086, extents [-1250,1250,-950,950].
+
+## Arizona National (azn), Arizona after vcm (Dec 30)
+- OSM has all 18 holes. Origin 32.30307, -110.78088, extents [-860,860,-620,620]. Card Black/Blue/White/Teal, Blue default; hole 10 is the men's par 4.
+- 16 km backdrop (big_far, max 2,778 m). Far/mid desaturated toward gray rock (far original pipe/azn_far_orig.jpg); noGold, desertColor rgba(150,146,134,0.7), grade. The near foothills still render warmer than Jeff's photos.
+- Ventana Canyon (vcc) NOT built: not enough room for a full separate course after azn. OSM has 13 of its 18 holes (missing 3, 4, 5, 6, 13); its holes reach x -960..874 in the vcm frame, past vcm's aerial [-800,800], so sharing vcm's pack means rebuilding vcm's aerial/elev/trees larger.
